@@ -19,13 +19,13 @@ Training and development are separate. The research catalog documents geographic
 
 ## Current release status
 
-The repository has 12 local training seeds, 12 development prompts and 200 evaluation prompts across 20 related scenario families. The larger Adaption dataset is still processing. Model training, checkpoint export and final evaluation are pending. The evaluation collection requires independent source-packet expansion and human Tamil review before strong generalization claims.
+The repository has 12 local training seeds, 12 development prompts and 200 evaluation prompts across 20 related scenario families. Adaption reports the larger dataset completed with 1,000 rows; independent export recount and pre-training inspection remain pending. Model training, checkpoint export and final evaluation are pending. The evaluation collection requires independent source-packet expansion and human Tamil review before strong generalization claims.
 
 Validate data and scoring with `python scripts/validate.py`. Start the report interface with `streamlit run app.py` after installing requirements and serving a model. MODEL_ENDPOINT and MODEL_NAME select the server and its model name.
 
 ## Automation
 
-The connected project continuation checks the existing Adaption dataset every two hours through December 16. The first proposed run uses Qwen3.5-4B LoRA with one iteration. The platform's ready-data check remains a prerequisite. The SDK continuation can also be run with `python training/continue.py` when ADAPTION_API_KEY is present in the environment. It spends training credits and records the returned run ID. Repeated invocation reuses the recorded run or idempotency key.
+The connected project continuation checks the existing Adaption dataset every two hours through December 16. The first proposed run uses Qwen3.5-4B LoRA with one iteration. Ready data, actual row inspection, quality and leakage review, and credit verification remain prerequisites. The SDK continuation can also be run with `python training/continue.py` when ADAPTION_API_KEY is present in the environment. It blocks new launches without recorded preflight evidence; an approved launch spends training credits and records the returned run ID. Repeated invocation reuses the recorded run or idempotency key.
 
 Download a successful checkpoint using `python training/download.py RUN_ID`. Final release requires inspecting the exact base revision and license, loading the exported checkpoint and comparing all three systems with matching settings. Account access for Hugging Face and Kaggle publication is still required.
 
