@@ -12,7 +12,7 @@
   "reported_row_count": 1000,
   "reported_processed_rows": 1000,
   "successor_dataset_ids": [],
-  "last_checked_at": "2026-12-03T22:16:00+05:30",
+  "last_checked_at": "2026-12-04T00:15:00+05:30",
   "training_runs_found": 0,
   "preflight": null,
   "blockers": [
@@ -28,5 +28,7 @@
     "average_completion_quality": 9.36,
     "model_accuracy": false
   },
-  "human_review_coverage": null
+  "human_review_coverage": null,
+  "last_status_report": "training/status/2026-12-04_0015_IST.md",
+  "evaluation_scorer_version": "finance-structure-v2"
 }
