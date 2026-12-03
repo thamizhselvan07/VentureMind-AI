@@ -25,8 +25,8 @@ def main():
     lookup={r["id"]:r for r in keys}
     with tempfile.TemporaryDirectory() as tmp:
         prediction=Path(tmp)/"predictions.jsonl"
-        review=Path(tmp)/"review.jsonl"
         for valid,expected in [(True,40),(False,0)]:
+            review=Path(tmp)/f"review-{valid}.jsonl"
             rows=[dict(id=r["id"],text=json.dumps(dict(value=lookup[r["id"]]["value"] if valid else True,
                   unit=lookup[r["id"]]["unit"],reason="fixture")),finish_reason="stop") for r in bench]
             prediction.write_text("".join(json.dumps(r)+"\n" for r in rows))
