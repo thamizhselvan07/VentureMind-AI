@@ -1,11 +1,32 @@
 {
   "dataset_id": "b4514dcf-d90e-496b-9703-3b1a5482f631",
-  "dataset_status": "running",
+  "dataset_status": "succeeded",
   "verified_row_count": null,
   "training_run_id": null,
   "candidate_model": "Qwen/Qwen3.5-4B",
   "max_iterations": 1,
   "idempotency_key": "venturemind-b4514dcf-first-lora",
   "independent_improvement": null,
-  "checkpoint_downloaded": false
+  "checkpoint_downloaded": false,
+  "dataset_version": "VentureMind Business Research TA v1",
+  "reported_row_count": 1000,
+  "reported_processed_rows": 1000,
+  "successor_dataset_ids": [],
+  "last_checked_at": "2026-12-03T22:16:00+05:30",
+  "training_runs_found": 0,
+  "preflight": null,
+  "blockers": [
+    "Actual dataset export unavailable through connector; browser requires sign-in; no ADAPTION_API_KEY present.",
+    "Row inspection, content hash, arithmetic/citation/Tamil checks, leakage review and Visualize findings pending.",
+    "Credit balance and training quote unavailable."
+  ],
+  "automated_quality": {
+    "sample_rows": 100,
+    "grade": "A",
+    "score": 9,
+    "minimum_completion_quality": 2,
+    "average_completion_quality": 9.36,
+    "model_accuracy": false
+  },
+  "human_review_coverage": null
 }
