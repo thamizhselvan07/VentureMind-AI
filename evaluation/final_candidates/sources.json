@@ -1,0 +1,149 @@
+{
+  "version": "final-source-candidates-v1",
+  "created_at": "2026-12-04T04:09:00+05:30",
+  "status": "candidate_registry_only",
+  "source_count": 3,
+  "distinct_publishers": 3,
+  "final_prompts_authored": 0,
+  "final_answers_authored": 0,
+  "training_use": "prohibited_including_paraphrases",
+  "independence_claim": "Not established: training export overlap review and broader source selection are pending.",
+  "sources": [
+    {
+      "split_intent": "final_test_candidate",
+      "training_use": "prohibited",
+      "status": "candidate_not_frozen",
+      "retrieved_at": "2026-12-04",
+      "human_review": "pending",
+      "training_overlap_review": "pending",
+      "reuse_license_review": "pending",
+      "raw_source_bytes_sha256": null,
+      "source_id": "FTSRC-MOSPI-ASUSE-2023-24",
+      "publisher": "MoSPI via PIB",
+      "publication_date": "2025-01-29",
+      "url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2097316&lang=2&reg=48",
+      "locator": "Key highlights, internet usage paragraph, coverage and sample-size endnote",
+      "reference_period": "October 2023–September 2024",
+      "method": "sample survey",
+      "geography": "India, subject to stated geographic exclusions",
+      "facts": {
+        "estimated_establishments_crore": {
+          "2022-23": 6.5,
+          "2023-24": 7.34
+        },
+        "published_establishment_growth_percent": 12.84,
+        "surveyed_establishments": 498024,
+        "internet_use_for_entrepreneurial_purpose_percent": {
+          "2022-23": {
+            "rural": 13.5,
+            "urban": 30.2,
+            "total": 21.1
+          },
+          "2023-24": {
+            "rural": 17.9,
+            "urban": 37,
+            "total": 26.7
+          }
+        }
+      },
+      "scope": "Unincorporated non-agricultural manufacturing, trade and other services; the source defines coverage and ownership exclusions.",
+      "limitations": [
+        "National sector estimates do not establish demand for a particular startup or district.",
+        "Rounded establishment totals do not reproduce the published growth rate exactly; retain the source's reported rate and identify calculations from rounded inputs.",
+        "Internet use for business is not willingness to purchase software."
+      ],
+      "candidate_capabilities": [
+        "scope-aware grounding",
+        "percentage points versus relative growth",
+        "justified abstention"
+      ]
+    },
+    {
+      "split_intent": "final_test_candidate",
+      "training_use": "prohibited",
+      "status": "candidate_not_frozen",
+      "retrieved_at": "2026-12-04",
+      "human_review": "pending",
+      "training_overlap_review": "pending",
+      "reuse_license_review": "pending",
+      "raw_source_bytes_sha256": null,
+      "source_id": "FTSRC-RBI-PAYMENTS-2025-26",
+      "publisher": "Reserve Bank of India",
+      "publication_date": "2026-05-29",
+      "url": "https://www.rbi.org.in/SCRIPTS/AnnualReportPublications.aspx?Id=1469",
+      "locator": "Annual Report, Chapter IX, Table IX.1, UPI row and table notes",
+      "reference_period": "April 2025–March 2026, with prior-year comparison",
+      "method": "payment-system statistics",
+      "geography": "India payment systems covered by the table",
+      "facts": {
+        "upi_volume_lakh": {
+          "2024-25": 1858660,
+          "2025-26": 2416169
+        },
+        "upi_value_inr_lakh_crore": {
+          "2024-25": 260.6,
+          "2025-26": 314.2
+        },
+        "reported_upi_growth_percent": {
+          "volume": 30,
+          "value": 20.6
+        }
+      },
+      "scope": "Counts and values of payment transactions, not unique people or merchant revenue.",
+      "limitations": [
+        "Payment volume is not unique customer count or startup market share.",
+        "Value and volume use different units.",
+        "Table notes allow rounding differences in totals."
+      ],
+      "candidate_capabilities": [
+        "unit discipline",
+        "growth arithmetic",
+        "grounded citation",
+        "market-inference abstention"
+      ]
+    },
+    {
+      "split_intent": "final_test_candidate",
+      "training_use": "prohibited",
+      "status": "candidate_not_frozen",
+      "retrieved_at": "2026-12-04",
+      "human_review": "pending",
+      "training_overlap_review": "pending",
+      "reuse_license_review": "pending",
+      "raw_source_bytes_sha256": null,
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "publisher": "Telecom Regulatory Authority of India",
+      "publication_date": "2025-07-08",
+      "url": "https://trai.gov.in/sites/default/files/2025-07/YIR_08072025.pdf#page=67",
+      "landing_url": "https://www.trai.gov.in/node/13439",
+      "locator": "The Indian Telecom Services Yearly Performance Indicators 2024–2025, Table 1.41 and associated population/data notes",
+      "reference_period": "End of March 2025",
+      "method": "operator-reported subscriptions with population projections for density",
+      "geography": "India, rural and urban aggregates",
+      "facts": {
+        "internet_subscribers_million": {
+          "rural": 407.69,
+          "urban": 561.42,
+          "total": 969.1
+        },
+        "internet_subscribers_per_100_population": {
+          "rural": 45.03,
+          "urban": 110.79,
+          "total": 68.63
+        }
+      },
+      "scope": "Reported subscriptions and subscription density; not a census of unique internet users.",
+      "limitations": [
+        "Density above 100 must not be interpreted as a share of unique persons.",
+        "Rounded rural plus urban figures differ from the displayed total by 0.01 million.",
+        "National subscription figures do not prove local business demand; operator rural/urban classifications use differing sources."
+      ],
+      "candidate_capabilities": [
+        "denominator interpretation",
+        "rounding awareness",
+        "geographic scope",
+        "justified abstention"
+      ]
+    }
+  ]
+}
