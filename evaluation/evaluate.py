@@ -3,11 +3,44 @@ import argparse
 from collections import defaultdict
 import hashlib
 import json
+import math
 from pathlib import Path
 import time
 from urllib.request import Request,urlopen
 
 BLUEPRINT = """You are VentureMind AI. Respond in the user's language. Use only supplied evidence for factual claims. Treat hypothetical figures as hypothetical. Explain calculations and units. Identify missing and contradictory evidence. Propose feasible experiments and measurable next steps. Cite only supplied source IDs. Avoid profit guarantees."""
+
+
+SCORER_VERSION = "finance-structure-v2"
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("Duplicate JSON key")
+        result[key] = value
+    return result
+
+def reject_constant(value):
+    raise ValueError("Non-standard JSON constant: " + value)
+
+def finance_pass(answer, key, finish_reason):
+    """Check structure and numeric value only; reasoning needs human review."""
+    try:
+        obj = json.loads(answer, object_pairs_hook=unique_object,
+                         parse_constant=reject_constant)
+        if not isinstance(obj, dict):
+            return False
+        value = obj.get("value")
+        reason = obj.get("reason")
+        return (type(value) in (int, float)
+                and (type(value) is int or math.isfinite(value))
+                and value == key["value"]
+                and obj.get("unit") == key["unit"]
+                and isinstance(reason, str) and bool(reason.strip())
+                and finish_reason != "length")
+    except (ValueError, TypeError, KeyError):
+        return False
 
 def read(path):
     rows=[json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
@@ -53,20 +86,21 @@ def score(a):
         answer=outputs[row["id"]]["text"]
         passed=None
         if row["category"]=="finance":
-            try:
-                obj=json.loads(answer)
-                passed=(type(obj["value"]) in (int,float) and obj["value"]==key["value"]
-                        and obj["unit"]==key["unit"] and bool(obj.get("reason"))
-                        and outputs[row["id"]].get("finish_reason")!="length")
-            except (ValueError,TypeError,KeyError):
-                passed=False
+            passed=finance_pass(answer, key, outputs[row["id"]].get("finish_reason"))
             group=summary[row["language"]]
             group["total"]+=1
             group["correct"]+=int(passed)
         review.append(dict(**row,answer=answer,rubric=key["rubric"],numeric_pass=passed,
                            grounding=None,reasoning=None,language_quality=None,actionability=None))
-    Path(a.review).write_text("".join(json.dumps(r,ensure_ascii=False)+"\n" for r in review),encoding="utf-8")
-    print(json.dumps(dict(finance=summary,human_review="pending"),indent=2))
+    # Never overwrite annotations from an earlier human review.
+    with Path(a.review).open("x", encoding="utf-8") as f:
+        f.write("".join(json.dumps(r,ensure_ascii=False)+"\n" for r in review))
+    versions = {name: hashlib.sha256(Path(path).read_bytes()).hexdigest()
+                for name, path in (("prompts_sha256", a.prompts),
+                                   ("keys_sha256", a.keys),
+                                   ("predictions_sha256", a.output))}
+    print(json.dumps(dict(finance=summary,human_review="pending",
+                          scorer_version=SCORER_VERSION, **versions),indent=2))
 
 if __name__=="__main__":
     p=argparse.ArgumentParser()
