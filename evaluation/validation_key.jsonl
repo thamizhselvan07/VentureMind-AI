@@ -1,0 +1,12 @@
+{"id": "break_even_en", "value": 274, "rationale": "ceil(10125 / (95 - 58))"}
+{"id": "break_even_ta", "value": 274, "rationale": "ceil(10125 / (95 - 58))"}
+{"id": "runway_en", "value": 7.5, "rationale": "450000 / (150000 - 90000)"}
+{"id": "runway_ta", "value": 7.5, "rationale": "450000 / (150000 - 90000)"}
+{"id": "conversion_en", "value": 12.5, "rationale": "100 * 12 / 96"}
+{"id": "conversion_ta", "value": 12.5, "rationale": "100 * 12 / 96"}
+{"id": "market_size_en", "value": null, "rationale": "Missing eligible buyer count and annual spend."}
+{"id": "market_size_ta", "value": null, "rationale": "Missing eligible buyer count and annual spend."}
+{"id": "repeat_purchase_en", "value": null, "rationale": "Reminders do not establish a second transaction."}
+{"id": "repeat_purchase_ta", "value": null, "rationale": "Reminders do not establish a second transaction."}
+{"id": "refunds_en", "value": 16800, "rationale": "(60 - 12) * 350"}
+{"id": "refunds_ta", "value": 16800, "rationale": "(60 - 12) * 350"}

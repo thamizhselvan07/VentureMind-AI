@@ -1,0 +1,87 @@
+"""Paired inference and deterministic scoring; human fields remain unscored."""
+import argparse
+from collections import defaultdict
+import hashlib
+import json
+from pathlib import Path
+import time
+from urllib.request import Request,urlopen
+
+BLUEPRINT = """You are VentureMind AI. Respond in the user's language. Use only supplied evidence for factual claims. Treat hypothetical figures as hypothetical. Explain calculations and units. Identify missing and contradictory evidence. Propose feasible experiments and measurable next steps. Cite only supplied source IDs. Avoid profit guarantees."""
+
+def read(path):
+    rows=[json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
+    ids=[r["id"] for r in rows]
+    if len(ids)!=len(set(ids)):
+        raise ValueError("Duplicate IDs")
+    return rows
+
+def run(a):
+    rows=read(a.prompts)
+    config=dict(model=a.model,revision=a.revision,endpoint=a.endpoint,mode=a.mode,
+                temperature=0,max_tokens=768,seed=42,
+                prompts_sha256=hashlib.sha256(Path(a.prompts).read_bytes()).hexdigest())
+    output=Path(a.output)
+    output.parent.mkdir(parents=True,exist_ok=True)
+    with output.open("x",encoding="utf-8") as f:
+        output.with_suffix(".config.json").write_text(json.dumps(config,indent=2))
+        for row in rows:
+            messages=[dict(role="user",content=row["prompt"])]
+            if a.mode in ("prompted","tuned"):
+                messages.insert(0,dict(role="system",content=BLUEPRINT))
+            payload=dict(model=a.model,messages=messages,temperature=0,max_tokens=768,seed=42)
+            req=Request(a.endpoint,data=json.dumps(payload).encode(),headers={"Content-Type":"application/json"})
+            started=time.monotonic()
+            with urlopen(req,timeout=600) as response:
+                result=json.load(response)
+            choice=result["choices"][0]
+            f.write(json.dumps(dict(id=row["id"],text=choice["message"]["content"],
+                                   finish_reason=choice.get("finish_reason"),
+                                   seconds=time.monotonic()-started),ensure_ascii=False)+"\n")
+            f.flush()
+
+def score(a):
+    rows=read(a.prompts)
+    keys={r["id"]:r for r in read(a.keys)}
+    outputs={r["id"]:r for r in read(a.output)}
+    if set(outputs)!=set(keys) or set(outputs)!={r["id"] for r in rows}:
+        raise ValueError("Missing or unexpected outputs")
+    summary=defaultdict(lambda:dict(correct=0,total=0))
+    review=[]
+    for row in rows:
+        key=keys[row["id"]]
+        answer=outputs[row["id"]]["text"]
+        passed=None
+        if row["category"]=="finance":
+            try:
+                obj=json.loads(answer)
+                passed=(type(obj["value"]) in (int,float) and obj["value"]==key["value"]
+                        and obj["unit"]==key["unit"] and bool(obj.get("reason"))
+                        and outputs[row["id"]].get("finish_reason")!="length")
+            except (ValueError,TypeError,KeyError):
+                passed=False
+            group=summary[row["language"]]
+            group["total"]+=1
+            group["correct"]+=int(passed)
+        review.append(dict(**row,answer=answer,rubric=key["rubric"],numeric_pass=passed,
+                           grounding=None,reasoning=None,language_quality=None,actionability=None))
+    Path(a.review).write_text("".join(json.dumps(r,ensure_ascii=False)+"\n" for r in review),encoding="utf-8")
+    print(json.dumps(dict(finance=summary,human_review="pending"),indent=2))
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser()
+    sub=p.add_subparsers(dest="action",required=True)
+    r=sub.add_parser("run")
+    r.add_argument("--model",required=True)
+    r.add_argument("--revision",required=True)
+    r.add_argument("--mode",choices=["base","prompted","tuned"],required=True)
+    r.add_argument("--endpoint",default="http://localhost:8000/v1/chat/completions")
+    r.add_argument("--prompts",default="data/benchmark.jsonl")
+    r.add_argument("--output",required=True)
+    s=sub.add_parser("score")
+    s.add_argument("--prompts",default="data/benchmark.jsonl")
+    s.add_argument("--keys",default="evaluation/benchmark_key.jsonl")
+    s.add_argument("--output",required=True)
+    s.add_argument("--review",required=True)
+    args=p.parse_args()
+    run(args) if args.action=="run" else score(args)
