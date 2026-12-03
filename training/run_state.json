@@ -12,7 +12,7 @@
   "reported_row_count": 1000,
   "reported_processed_rows": 1000,
   "successor_dataset_ids": [],
-  "last_checked_at": "2026-12-04T02:12:00+05:30",
+  "last_checked_at": "2026-12-04T04:08:00+05:30",
   "training_runs_found": 0,
   "preflight": null,
   "blockers": [
@@ -29,7 +29,16 @@
     "model_accuracy": false
   },
   "human_review_coverage": null,
-  "last_status_report": "training/status/2026-12-04_0212_IST.md",
+  "last_status_report": "training/status/2026-12-04_0408_IST.md",
   "evaluation_scorer_version": "finance-structure-v2",
-  "human_review_report_version": "human-review-v1"
+  "human_review_report_version": "human-review-v1",
+  "final_source_candidates": {
+    "version": "final-source-candidates-v1",
+    "source_count": 3,
+    "prompts_count": 0,
+    "status": "candidate_not_frozen",
+    "manifest": "evaluation/final_candidates/sources.json",
+    "training_use": "prohibited",
+    "leakage_review": "pending"
+  }
 }
