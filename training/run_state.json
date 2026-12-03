@@ -1,0 +1,11 @@
+{
+  "dataset_id": "b4514dcf-d90e-496b-9703-3b1a5482f631",
+  "dataset_status": "running",
+  "verified_row_count": null,
+  "training_run_id": null,
+  "candidate_model": "Qwen/Qwen3.5-4B",
+  "max_iterations": 1,
+  "idempotency_key": "venturemind-b4514dcf-first-lora",
+  "independent_improvement": null,
+  "checkpoint_downloaded": false
+}

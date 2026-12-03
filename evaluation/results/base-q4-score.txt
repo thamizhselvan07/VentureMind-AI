@@ -1,0 +1,14 @@
+break_even_en FAIL
+break_even_ta FAIL
+runway_en FAIL
+runway_ta FAIL
+conversion_en FAIL
+conversion_ta PASS
+market_size_en PASS
+market_size_ta PASS
+repeat_purchase_en FAIL
+repeat_purchase_ta PASS
+refunds_en FAIL
+refunds_ta FAIL
+en 1/6
+ta 3/6
