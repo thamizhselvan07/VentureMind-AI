@@ -12,7 +12,7 @@
   "reported_row_count": 1000,
   "reported_processed_rows": 1000,
   "successor_dataset_ids": [],
-  "last_checked_at": "2026-12-04T08:13:00+05:30",
+  "last_checked_at": "2026-12-04T10:14:00+05:30",
   "training_runs_found": 0,
   "preflight": null,
   "blockers": [
@@ -29,7 +29,7 @@
     "model_accuracy": false
   },
   "human_review_coverage": null,
-  "last_status_report": "training/status/2026-12-04_0813_IST.md",
+  "last_status_report": "training/status/2026-12-04_1014_IST.md",
   "evaluation_scorer_version": "finance-structure-v2",
   "human_review_report_version": "human-review-v1",
   "final_source_candidates": {
@@ -42,5 +42,6 @@
     "leakage_review": "pending"
   },
   "comparison_metadata_check": "evaluation/check_comparison.py",
-  "paired_evaluation_report": "evaluation/paired_report.py"
+  "paired_evaluation_report": "evaluation/paired_report.py",
+  "checkpoint_verification_protocol": "training/checkpoint_verification.md"
 }
