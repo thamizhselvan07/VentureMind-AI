@@ -1,11 +1,11 @@
 {
-  "version": "final-source-candidates-v1",
+  "version": "final-source-candidates-v2",
   "created_at": "2026-12-04T04:09:00+05:30",
   "status": "candidate_registry_only",
-  "source_count": 3,
-  "distinct_publishers": 3,
-  "final_prompts_authored": 0,
-  "final_answers_authored": 0,
+  "source_count": 4,
+  "distinct_publishers": 4,
+  "final_prompts_authored": 2,
+  "final_answers_authored": 2,
   "training_use": "prohibited_including_paraphrases",
   "independence_claim": "Not established: training export overlap review and broader source selection are pending.",
   "sources": [
@@ -144,6 +144,45 @@
         "geographic scope",
         "justified abstention"
       ]
+    },
+    {
+      "split_intent": "final_test_candidate",
+      "training_use": "prohibited",
+      "status": "candidate_not_frozen",
+      "retrieved_at": "2026-12-04",
+      "human_review": "pending",
+      "training_overlap_review": "pending",
+      "reuse_license_review": "pending",
+      "raw_source_bytes_sha256": null,
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "publisher": "Ministry of MSME via PIB",
+      "publication_date": "2025-01-01",
+      "url": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2089308&lang=2&reg=48",
+      "locator": "Sections 1.2 (Formalization of MSMEs) and 1.4 (MSME-TEAM)",
+      "reference_period": "Registration snapshot 2024-12-26; programme targets described in 2024 year-end review",
+      "method": "Administrative registrations and announced programme targets",
+      "geography": "India",
+      "facts": {
+        "registered_msmes_crore": 5.7,
+        "reported_employment_crore": 24.14,
+        "team_target_mses": 500000,
+        "team_target_women_owned_mses": 250000
+      },
+      "scope": "Historical national registrations and programme targets; neither a survey of local software demand nor verified programme completion.",
+      "limitations": [
+        "Registration-associated employment is not jobs newly created by the programme.",
+        "Targets are not achieved outcomes.",
+        "These historical figures do not establish current totals or Chennai paying-customer demand."
+      ],
+      "candidate_capabilities": [
+        "ratio arithmetic",
+        "target versus outcome",
+        "historical scope",
+        "justified abstention"
+      ]
     }
-  ]
+  ],
+  "updated_at": "2026-12-04T14:10:00+05:30",
+  "publisher_count_basis": "Distinct originating institutions: MoSPI, RBI, TRAI, Ministry of MSME. Two releases use PIB as host; distinct web hosts remain three.",
+  "answer_count_basis": "Two language-specific candidate scoring rubrics, not model predictions or human-validated reference answers."
 }
