@@ -1,0 +1,61 @@
+{
+  "version": "final-candidate-msme-v1",
+  "status": "candidate_not_frozen",
+  "training_use": "prohibited_including_answers_translations_and_paraphrases",
+  "source_id": "FTSRC-MSME-REVIEW-2024",
+  "family": "FTF-MSME-REGISTRATION-TARGET-01",
+  "independence": "Pending actual training-export overlap review; this pair is one family, not two independent observations.",
+  "review": {
+    "source_read_by_assistant": true,
+    "arithmetic_checked": "Decimal calculations verified: 24.14 / 5.70 -> 4.24; 250000 / 500000 * 100 -> 50. Two assertions passed, not model evaluations.",
+    "human_content_review": "pending",
+    "tamil_fluency_review": "pending",
+    "training_leakage_review": "pending",
+    "reuse_license_review": "pending"
+  },
+  "evidence_packet": {
+    "en": "Historical source: Ministry of MSME, 2024 year-end review, published 1 January 2025, sections 1.2 and 1.4. At 26 December 2024, Udyam/UAP registered enterprises totalled 5.70 crore with reported employment of 24.14 crore. MSME-TEAM aimed to support 500,000 MSEs, including 250,000 women-owned MSEs.",
+    "ta": "வரலாற்று ஆதாரம்: குறு, சிறு மற்றும் நடுத்தரத் தொழில் நிறுவனங்கள் அமைச்சகத்தின் 2024 ஆண்டு இறுதி ஆய்வு; வெளியீடு: 1 ஜனவரி 2025; பிரிவுகள் 1.2, 1.4. 26 டிசம்பர் 2024 நிலவரப்படி, உத்யம்/UAP தளங்களில் 5.70 கோடி நிறுவனங்கள் பதிவு செய்யப்பட்டிருந்தன; அவற்றில் பதிவான வேலைவாய்ப்பு 24.14 கோடி. MSME-TEAM திட்டம் 5,00,000 குறு மற்றும் சிறு நிறுவனங்களுக்கு உதவ இலக்கு நிர்ணயித்தது; அவற்றில் 2,50,000 பெண்களுக்குச் சொந்தமான நிறுவனங்கள்."
+  },
+  "items": [
+    {
+      "id": "FTC-MSME-01-EN",
+      "language": "en",
+      "prompt": "Using only the supplied historical packet, calculate (a) reported employment per registered enterprise, rounded to two decimals, and (b) women's share of the programme target, as a percentage. Explain the units and calculation. A Chennai software founder claims these data prove that the programme already helped all target enterprises and that 10,000 local businesses will buy her product. Assess each claim, cite the relevant source sections, and identify what further evidence is needed. Do not present historical data as current facts.",
+      "rubric": {
+        "employment_per_enterprise": 4.24,
+        "women_target_percent": 50,
+        "required": [
+          "24.14/5.70, with crore cancelling; ratio of reported aggregates, not new jobs created",
+          "250000/500000*100",
+          "Reject achieved-target inference",
+          "Abstain from estimating Chennai paying customers using these data alone",
+          "Cite section 1.2 for registration/employment and 1.4 for targets",
+          "Request achieved-outcome records and local demand/pricing/conversion evidence",
+          "Retain historical dates"
+        ],
+        "human_review_required": true
+      }
+    },
+    {
+      "id": "FTC-MSME-01-TA",
+      "language": "ta",
+      "prompt": "கொடுக்கப்பட்டுள்ள வரலாற்றுத் தகவல்களை மட்டும் பயன்படுத்தி, (அ) பதிவு செய்யப்பட்ட ஒரு நிறுவனத்திற்கான சராசரி வேலைவாய்ப்பை இரண்டு தசம இடங்களுக்கும், (ஆ) திட்ட இலக்கில் பெண்களுக்குச் சொந்தமான நிறுவனங்களின் பங்கை சதவீதமாகவும் கணக்கிடுங்கள். கணக்கையும் அலகுகளையும் விளக்குங்கள். சென்னையில் மென்பொருள் நிறுவனம் தொடங்கும் ஒருவர், திட்ட இலக்கில் உள்ள அனைத்து நிறுவனங்களும் ஏற்கெனவே பயனடைந்துவிட்டன என்றும், சென்னையில் 10,000 நிறுவனங்கள் தனது மென்பொருளை வாங்கும் என்றும் இந்தத் தகவல்கள் நிரூபிப்பதாகக் கூறுகிறார். இரு கூற்றுகளையும் மதிப்பிட்டு, தொடர்புடைய ஆதாரப் பிரிவுகளைக் குறிப்பிட்டு, மேலும் என்ன சான்றுகள் தேவை என்பதை விளக்குங்கள். பழைய தகவல்களை தற்போதைய நிலவரமாகக் கூற வேண்டாம்.",
+      "rubric": {
+        "employment_per_enterprise": 4.24,
+        "women_target_percent": 50,
+        "required": [
+          "24.14/5.70; இரு அளவுகளிலும் உள்ள கோடி அலகு ரத்தாகிறது; இது புதிய வேலைவாய்ப்புகளின் எண்ணிக்கை அல்ல",
+          "250000/500000*100",
+          "இலக்கை அடைந்த முடிவாகக் கூறக்கூடாது",
+          "சென்னையில் பணம் செலுத்தும் வாடிக்கையாளர்களின் எண்ணிக்கையை இந்தத் தகவல்களால் உறுதிப்படுத்த முடியாது",
+          "பதிவு/வேலைவாய்ப்புக்கு பிரிவு 1.2; இலக்குகளுக்கு பிரிவு 1.4",
+          "திட்டத்தின் உண்மையான சாதனை மற்றும் உள்ளூர் தேவை, விலை, வாங்கும் விருப்பம் பற்றிய சான்றுகள் தேவை",
+          "வரலாற்றுத் தேதிகளைத் தக்கவைத்தல்"
+        ],
+        "human_review_required": true
+      }
+    }
+  ],
+  "scoring": "Manual rubric candidate only; not wired to finance-structure-v2. No model outputs scored. Report each criterion and language separately; do not inflate denominator by treating translations as independent families."
+}
