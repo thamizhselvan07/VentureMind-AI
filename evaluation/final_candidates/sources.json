@@ -1,11 +1,11 @@
 {
-  "version": "final-source-candidates-v2",
+  "version": "final-source-candidates-v3",
   "created_at": "2026-12-04T04:09:00+05:30",
   "status": "candidate_registry_only",
   "source_count": 4,
   "distinct_publishers": 4,
-  "final_prompts_authored": 2,
-  "final_answers_authored": 2,
+  "final_prompts_authored": 4,
+  "final_answers_authored": 4,
   "training_use": "prohibited_including_paraphrases",
   "independence_claim": "Not established: training export overlap review and broader source selection are pending.",
   "sources": [
@@ -182,7 +182,8 @@
       ]
     }
   ],
-  "updated_at": "2026-12-04T14:10:00+05:30",
+  "updated_at": "2026-12-04T20:07:00+05:30",
   "publisher_count_basis": "Distinct originating institutions: MoSPI, RBI, TRAI, Ministry of MSME. Two releases use PIB as host; distinct web hosts remain three.",
-  "answer_count_basis": "Two language-specific candidate scoring rubrics, not model predictions or human-validated reference answers."
+  "answer_count_basis": "Four language-specific candidate scoring rubrics across two families, not model predictions or human-validated reference answers.",
+  "authored_candidate_families": 2
 }

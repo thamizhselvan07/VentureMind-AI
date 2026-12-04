@@ -1,0 +1,106 @@
+{
+  "version": "row8-review-only-correction-v1",
+  "created_at": "2026-12-04",
+  "status": "review_only_not_training_ready",
+  "dataset_id": "b4514dcf-d90e-496b-9703-3b1a5482f631",
+  "dataset_version": "VentureMind Business Research TA v1",
+  "parent_run": "d7fb4b0f-95c4-4aba-92d1-f7d10384875b",
+  "export_line_1based": 8,
+  "export_raw_sha256": "e5431734f1e46068a109a7c22a1b6113d8a7c237b2142b1bae421093f1958a61",
+  "parent_row_canonical_sha256": "74f66c2d172dd83f2a8b7c96ebe598cbedc1bf34043ad18c72ca2853cb16867e",
+  "proposed_row_canonical_sha256": "01ebed851af4d8c1998943a566600d15aaccad2f9de4f7247fcf73c054e0653b",
+  "provenance": {
+    "artifact": "Recovered dataset_export.jsonl from archive libfile_8f89f9c58b1881919cbed62aec81d2fc; not fresh service export",
+    "source_type": "Hypothetical evidence supplied in the original row",
+    "source_ids": [
+      "HYP-MKT-01",
+      "HYP-MKT-03"
+    ],
+    "source_basis": "Price 120 is a scenario assumption informed by average spend, not established willingness to pay. Fixed costs 65000/month and summer COGS 50% are hypothetical supplied figures. Thirty operating days is an explicit scenario assumption.",
+    "external_verification": "unavailable; no real-world market claim or independently sourced factual example added",
+    "prior_review": "training/adaption_export_review_2026-12-04_1810.json"
+  },
+  "changes": [
+    {
+      "id": "daily_integer_target",
+      "column": "enhanced_completion",
+      "before": "   *   தினசரி இலக்கு: 1084 / 30 ≈ **36 ஆர்டர்கள்/நாள்**.",
+      "after": "   *   தினசரி இலக்கு (30 நாட்கள்): மாதத்திற்கு குறைந்தது **1,084 ஆர்டர்கள்** தேவை. ஒவ்வொரு நாளும் ஒரே முழு எண்ணிக்கையிலான ஆர்டர்களை இலக்காக வைத்தால், ceil(1084 / 30) = **37 ஆர்டர்கள்/நாள்**. 36 × 30 = 1,080 ஆர்டர்கள் மட்டுமே; 1,080 × ₹60 − ₹65,000 = **−₹200**, எனவே தினமும் 36 ஆர்டர்கள் போதாது. இந்தக் கணக்கு கொடுக்கப்பட்ட செலவுகளை மட்டுமே உள்ளடக்கியது; குறிப்பிடப்படாத டெலிவரி செலவு இதில் சேர்க்கப்படவில்லை.",
+      "rationale": "Whole-order daily target must not round below the monthly threshold. This changes explanation and decision guidance, not an arbitrary numerical variant."
+    },
+    {
+      "id": "selling_price_term_1",
+      "column": "enhanced_completion",
+      "before": "*   வினைல் விலை (Selling Price - SP):",
+      "after": "*   விற்பனை விலை (Selling Price - SP):",
+      "rationale": "Correct the Tamil term for selling price in each unique context; native Tamil approval pending."
+    },
+    {
+      "id": "selling_price_term_2",
+      "column": "enhanced_completion",
+      "before": "*   வினைல் விலை (SP): ₹120\n",
+      "after": "*   விற்பனை விலை (SP): ₹120\n",
+      "rationale": "Correct the Tamil term for selling price in each unique context; native Tamil approval pending."
+    },
+    {
+      "id": "selling_price_term_3",
+      "column": "enhanced_completion",
+      "before": "*   வினைல் விலை (SP): ₹120 (மாறாது எனக் கருதினால்)",
+      "after": "*   விற்பனை விலை (SP): ₹120 (மாறாது எனக் கருதினால்)",
+      "rationale": "Correct the Tamil term for selling price in each unique context; native Tamil approval pending."
+    }
+  ],
+  "independent_decimal_calculation": {
+    "assumed_price": "120",
+    "summer_cogs_fraction": "0.50",
+    "unit_contribution": "60",
+    "monthly_fixed_cost": "65000",
+    "days": "30",
+    "monthly_minimum": "ceil(65000 / 60) = 1084",
+    "uniform_daily_minimum": "ceil(1084 / 30) = 37",
+    "profit_at_36_per_day": "36 * 30 * 60 - 65000 = -200",
+    "profit_at_monthly_minimum": "1084 * 60 - 65000 = 40",
+    "profit_at_37_per_day": "37 * 30 * 60 - 65000 = 1600",
+    "scope": "Only stated costs; equal daily integer target is sufficient, not necessary on each individual day if monthly total is met."
+  },
+  "validation": {
+    "command": "python training/correction_candidates/validate_row8.py EXPORT_JSONL",
+    "checks": [
+      "Raw export SHA256",
+      "Canonical parent row SHA256",
+      "Each before snippet matches exactly once",
+      "After snippets absent before replacement",
+      "Full reverse patch restores original row",
+      "Prompt untouched",
+      "Proposed row SHA256",
+      "Independent Decimal ceiling/profit calculations",
+      "Original export bytes unchanged"
+    ],
+    "result": "passed"
+  },
+  "preservation": "Four narrowly scoped replacements in one completion; prompt and all other completion text preserved in memory. No generated row or training file written.",
+  "changed_training_rows": [],
+  "proposed_row_count": 1,
+  "human_reviewed_rows": 0,
+  "native_tamil_review": "pending",
+  "measured_tuned_development_errors": "unavailable; proposals respond to observed dataset defects only",
+  "intended_metric": "Future matched development arithmetic/explanation agreement and Tamil terminology; no measured improvement",
+  "known_remaining_row_defects": [
+    "Unsupported delivery commission rate",
+    "Average spend treated as willingness-to-pay ceiling",
+    "Unrequested Arabic-script token",
+    "Other claims and experiment quality require full review"
+  ],
+  "unmet_prerequisites": [
+    "Full row source/provenance and quality review",
+    "Native Tamil human review",
+    "Matched checkpoint development evaluation and actual measured errors",
+    "Semantic/family leakage review",
+    "Substantive approved dataset revision preserving clean examples",
+    "Verified billing and spend quote preserving proposed 125-credit reserve"
+  ],
+  "new_training_authorized": false,
+  "cost": "No paid operation; future training quote unavailable",
+  "release_quality_passed": false,
+  "final_test_accessed": false
+}

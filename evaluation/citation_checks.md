@@ -1,0 +1,9 @@
+# Citation ID validity v1
+
+`check_citations` in `citation_checks.py` is an opt-in deterministic metric for future prompts explicitly requesting a JSON object with a `citations` array of source IDs, for example `{"answer":"…","citations":["S1"]}`. Pass a separately authored packet manifest as `supplied_source_ids` and the actual completion status. Do not derive the allowed IDs from model output. This protocol accepts ASCII identifiers up to 128 characters; case and punctuation are exact. Validate manifest IDs before collecting predictions.
+
+The checker rejects malformed JSON, duplicate object keys, malformed/duplicate citation IDs, unknown IDs and incomplete responses. It reports valid unique IDs over all unique cited IDs, plus a separate response-level pass. Duplicate IDs do not inflate the denominator. Empty required citations fail; empty optional citations are **not applicable**, not correct or incorrect. Missing `citations` is a schema failure even when citations are optional. An invalid supplied manifest raises a configuration error rather than becoming a model failure.
+
+Citation IDs can all be valid while every associated claim is wrong. `entailment` and `citation_coverage` remain unmeasured: this checker does not establish that claims follow from sources, every factual claim is cited, sources are credible, or abstention is justified. Human evidence review remains required. Do not combine this metric with finance structure/value scores into overall accuracy. Report response-level and ID-level denominators separately, by language, alongside unassessed counts and scoring/prompt versions.
+
+This implementation has only synthetic unit-test coverage. It is not wired into existing benchmark prompts and no historical model outputs have been rescored. Apply only after explicitly defining the output contract and matching it across base, prompted-base and tuned arms; preserve previous experiment provenance.

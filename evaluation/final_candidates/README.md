@@ -1,3 +1,7 @@
+# Current candidate status (2026-12-04)
+
+Registry v3 contains four source records and four English/Tamil candidate prompts across two families (MSME and TRAI). All remain unfrozen, prohibited from training including translations/paraphrases, and pending independent/human Tamil/reuse review. The prior overlap report identifies registry v2 and the MSME packet by hash; it does not cover the new TRAI packet. The historical notes below describe the initial registry and are not current counts.
+
 # Independent final-evaluation source candidates
 
 This directory is evaluation-only. Do not put these packets, source-derived questions, answers, translations or paraphrases into training or development improvements. The registry is a reservation record, not a completed independent final test.

@@ -12,7 +12,7 @@
   "reported_row_count": 1000,
   "reported_processed_rows": 1000,
   "successor_dataset_ids": [],
-  "last_checked_at": "2026-12-04T18:11:07.022801+05:30",
+  "last_checked_at": "2026-12-04T20:06:18.467289+05:30",
   "training_runs_found": 1,
   "preflight": null,
   "blockers": [
@@ -32,22 +32,24 @@
     "reviewed": 0,
     "total": 1000
   },
-  "last_status_report": "training/status/2026-12-04_1810_IST.md",
+  "last_status_report": "training/status/2026-12-04_2005_IST.md",
   "evaluation_scorer_version": "finance-structure-v4",
   "human_review_report_version": "human-review-v1",
   "final_source_candidates": {
-    "version": "final-source-candidates-v2",
+    "version": "final-source-candidates-v3",
     "source_count": 4,
-    "prompts_count": 2,
+    "prompts_count": 4,
     "status": "candidate_not_frozen",
     "manifest": "evaluation/final_candidates/sources.json",
     "training_use": "prohibited",
     "leakage_review": "pending",
-    "authored_candidate_families": 1,
+    "authored_candidate_families": 2,
     "candidate_packets": [
-      "evaluation/final_candidates/msme_registration_target_v1.json"
+      "evaluation/final_candidates/msme_registration_target_v1.json",
+      "evaluation/final_candidates/trai_subscription_scope_v1.json"
     ],
-    "lexical_overlap_report": "evaluation/final_candidates/overlap_review_2026-12-04.json"
+    "lexical_overlap_report": "evaluation/final_candidates/overlap_review_2026-12-04.json",
+    "lexical_overlap_scope": "Prior report covers registry v2 and MSME packet only; new TRAI packet overlap pending."
   },
   "comparison_metadata_check": "evaluation/check_comparison.py",
   "paired_evaluation_report": "evaluation/paired_report.py",
@@ -62,5 +64,7 @@
   "dataset_export_source_library_id": "libfile_8f89f9c58b1881919cbed62aec81d2fc",
   "dataset_canonical_content_sha256": "a42e4cf128d0178bb9aff7e837702c4dcf0a6c918759fa658e40998f0acec707",
   "dataset_audit": "training/adaption_export_audit_2026-12-04.json",
-  "dataset_targeted_review": "training/adaption_export_review_2026-12-04_1810.json"
+  "dataset_targeted_review": "training/adaption_export_review_2026-12-04_1810.json",
+  "citation_scorer_version": "citation-id-validity-v1",
+  "review_only_correction_proposal": "training/correction_candidates/row8_review_v1.json"
 }

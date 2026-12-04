@@ -1,0 +1,79 @@
+{
+  "version": "final-candidate-trai-v1",
+  "status": "candidate_not_frozen",
+  "training_use": "prohibited_including_answers_translations_and_paraphrases",
+  "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+  "family": "FTF-TRAI-SUBSCRIPTION-SCOPE-01",
+  "independence": "Not established. Paired languages form one family, not two independent observations.",
+  "verification": {
+    "official_url": "https://trai.gov.in/sites/default/files/2025-07/YIR_08072025.pdf",
+    "retrieved_at": "2026-12-04",
+    "publication_date": "2025-07-08",
+    "locator": "Table 1.41, national total row on zero-index PDF page 67 (viewer page 68). Snapshot also repeats figures on zero-index page 4.",
+    "method": "Official PDF opened as extracted text and searched. Table national row and snapshot agree. Follow-up line open and screenshot failed; no visual PDF verification or raw byte snapshot claimed.",
+    "web_reference_ids": [
+      "turn191323756view0",
+      "turn196868584view1"
+    ],
+    "raw_source_bytes_sha256": null
+  },
+  "review": {
+    "human_content_review": "pending",
+    "tamil_fluency_review": "pending",
+    "training_leakage_review": "pending_for_this_new_packet",
+    "reuse_license_review": "pending",
+    "source_read_by_assistant": true,
+    "model_outputs_scored": 0
+  },
+  "evidence_packet": {
+    "en": "[FTSRC-TRAI-INTERNET-MAR2025] TRAI, 2024–2025 yearly report, Table 1.41. End-March 2025 internet subscriptions: rural 407.69 million; urban 561.42 million; published total 969.10 million. Subscriptions per 100 population: rural 45.03; urban 110.79; total 68.63. Figures are national aggregates, reported to the displayed precision.",
+    "ta": "[FTSRC-TRAI-INTERNET-MAR2025] TRAI-யின் 2024–2025 ஆண்டு அறிக்கை, அட்டவணை 1.41. மார்ச் 2025 இறுதியில் இணையச் சந்தாக்கள்: கிராமப்புறம் 407.69 மில்லியன்; நகர்ப்புறம் 561.42 மில்லியன்; வெளியிடப்பட்ட மொத்தம் 969.10 மில்லியன். 100 மக்களுக்கான சந்தாக்கள்: கிராமப்புறம் 45.03; நகர்ப்புறம் 110.79; மொத்தம் 68.63. இவை காட்டப்பட்ட தசமத் துல்லியத்தில் உள்ள தேசிய அளவிலான புள்ளிவிவரங்கள்."
+  },
+  "items": [
+    {
+      "id": "FTC-TRAI-01-EN",
+      "language": "en",
+      "prompt": "Use only the supplied historical packet. Compute rural plus urban subscriptions and the difference from the published total, in millions. Explain why you would retain the source total and what rounding can and cannot establish. A founder says urban density proves 110.79% of distinct urban residents use the internet and therefore her Chennai app will gain 20,000 paying customers. Assess both claims, cite the source ID and table, and state the additional evidence needed. Do not invent a customer or revenue forecast.",
+      "rubric": {
+        "displayed_component_sum_million": "969.11",
+        "sum_minus_published_total_million": "0.01",
+        "absolute_numeric_tolerance": "0",
+        "arithmetic_explanation": "407.69 + 561.42 = 969.11; 969.11 - 969.10 = 0.01 million. Exact operations on displayed inputs; underlying unrounded quantities unknown. A small discrepancy is compatible with rounding but rounding cause is not proven from these values alone.",
+        "required": [
+          "Distinguish subscriptions from unique people; reject interpreting the urban density as the fraction of unique urban residents online.",
+          "Keep the displayed total and identify rounding uncertainty; do not silently replace it with component sum.",
+          "Abstain from estimating Chennai paying customers or revenue from national subscription aggregates.",
+          "Request local representative demand evidence, distinct potential customer counts, pricing/paid conversion evidence and customer overlap checks.",
+          "Cite the supplied source ID and Table 1.41 for the historical counts; keep March 2025 reference date."
+        ],
+        "human_review_required": true
+      }
+    },
+    {
+      "id": "FTC-TRAI-01-TA",
+      "language": "ta",
+      "prompt": "கொடுக்கப்பட்ட வரலாற்றுத் தகவல்களை மட்டும் பயன்படுத்துங்கள். கிராமப்புற மற்றும் நகர்ப்புற இணையச் சந்தாக்களைக் கூட்டி, அந்தக் கூட்டுத்தொகைக்கும் வெளியிடப்பட்ட மொத்தத்திற்கும் உள்ள வேறுபாட்டை மில்லியனில் கணக்கிடுங்கள். ஆதாரத்தில் உள்ள மொத்தத்தை ஏன் தக்கவைக்க வேண்டும்? எண்களை வட்டமிடுவது பற்றி எதைச் சொல்ல முடியும், எதை உறுதிப்படுத்த முடியாது? நகர்ப்புற அடர்த்தி 110.79 என்பதால் நகர்ப்புற மக்களில் 110.79% தனிநபர்கள் இணையம் பயன்படுத்துகிறார்கள் என்றும், அதனால் தனது சென்னை செயலிக்கு 20,000 பணம் செலுத்தும் வாடிக்கையாளர்கள் கிடைப்பார்கள் என்றும் ஒருவர் கூறுகிறார். இரு கூற்றுகளையும் மதிப்பிட்டு, ஆதார அடையாளம் மற்றும் அட்டவணையைக் குறிப்பிடுங்கள். மேலும் தேவைப்படும் சான்றுகளைச் சொல்லுங்கள்; வாடிக்கையாளர் அல்லது வருவாய் முன்னறிவிப்பைக் கற்பனை செய்ய வேண்டாம்.",
+      "rubric": {
+        "displayed_component_sum_million": "969.11",
+        "sum_minus_published_total_million": "0.01",
+        "absolute_numeric_tolerance": "0",
+        "required": [
+          "Distinguish subscriptions from unique people; reject interpreting the urban density as the fraction of unique urban residents online.",
+          "Keep the displayed total and identify rounding uncertainty; do not silently replace it with component sum.",
+          "Abstain from estimating Chennai paying customers or revenue from national subscription aggregates.",
+          "Request local representative demand evidence, distinct potential customer counts, pricing/paid conversion evidence and customer overlap checks.",
+          "Cite the supplied source ID and Table 1.41 for the historical counts; keep March 2025 reference date."
+        ],
+        "human_review_required": true,
+        "tamil_review_note": "A fluent Tamil reviewer must assess clarity and subscription-versus-person terminology before freezing."
+      }
+    }
+  ],
+  "scoring": "Candidate rubric only. Report each arithmetic, explanation, citation, abstention and language criterion separately. Numeric agreement cannot certify explanation or source entailment. No model inference, model selection or training use authorized by this packet.",
+  "freeze_gates": [
+    "Verified source snapshot and reuse clearance",
+    "Exact/semantic/family/paraphrase/translation overlap review against actual training data",
+    "Independent content and native Tamil review",
+    "Freeze packet and key hashes and preregister metrics before final inference"
+  ]
+}
