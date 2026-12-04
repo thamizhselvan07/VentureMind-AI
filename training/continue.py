@@ -1,5 +1,6 @@
 """Continue one dataset revision while recovering existing remote runs."""
 import json
+import math
 from pathlib import Path
 
 STATE = Path("training/run_state.json")
@@ -31,11 +32,13 @@ def require_preflight(state):
             raise ValueError(f"Missing review evidence: {key}")
     credits = p.get("credits") or {}
     remaining = credits.get("remaining")
-    if type(remaining) not in (int, float) or remaining < 0 or not credits.get("checked_at"):
+    if (type(remaining) not in (int, float) or not math.isfinite(remaining)
+            or remaining < 0 or not credits.get("checked_at")):
         raise ValueError("Verify current remaining credits before launch")
     quote = credits.get("quoted_cost")
     if quote is not None:
-        if type(quote) not in (int, float) or quote < 0 or remaining - quote < 125:
+        if (type(quote) not in (int, float) or not math.isfinite(quote)
+                or quote < 0 or remaining - quote < 125):
             raise ValueError("Quoted run would violate the 125-credit reserve")
     elif not credits.get("quote_unavailable_reason"):
         raise ValueError("Record the quote or why it is unavailable")
@@ -82,3 +85,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+
