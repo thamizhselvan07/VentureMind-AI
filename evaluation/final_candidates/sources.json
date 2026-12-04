@@ -1,11 +1,11 @@
 {
-  "version": "final-source-candidates-v3",
+  "version": "final-source-candidates-v4",
   "created_at": "2026-12-04T04:09:00+05:30",
   "status": "candidate_registry_only",
-  "source_count": 4,
-  "distinct_publishers": 4,
-  "final_prompts_authored": 4,
-  "final_answers_authored": 4,
+  "source_count": 5,
+  "distinct_publishers": 5,
+  "final_prompts_authored": 6,
+  "final_answers_authored": 6,
   "training_use": "prohibited_including_paraphrases",
   "independence_claim": "Not established: training export overlap review and broader source selection are pending.",
   "sources": [
@@ -180,10 +180,84 @@
         "historical scope",
         "justified abstention"
       ]
+    },
+    {
+      "version": "business-source-candidate-v1",
+      "source_id": "FTSRC-SHOPIFY-FY2024",
+      "status": "source_candidate_not_frozen",
+      "split_intent": "final_test_candidate",
+      "note": "Registered as final-only source in registry v4; original standalone reservation preserved separately.",
+      "training_use": "prohibited_including_answers_translations_and_paraphrases",
+      "publisher": "Shopify Inc.",
+      "source_type": "Company-issued historical financial results release",
+      "publication_date": "2025-02-11",
+      "retrieved_at": "2026-12-05",
+      "url": "https://www.shopify.com/investors/press-releases/shopify-merchant-success-powers-q4-outperformance-across-both-top-and-bottom-line",
+      "locator": "Selected Business Performance Information, annual columns; Condensed Consolidated Statements of Cash Flows; Free Cash Flow Reconciliation",
+      "reference_period": "Years ended December 31, 2024 and December 31, 2023",
+      "unit": "USD millions",
+      "facts": {
+        "gmv": {
+          "2024": 292275,
+          "2023": 235910
+        },
+        "revenue": {
+          "2024": 8880,
+          "2023": 7060
+        },
+        "operating_cash_flow": {
+          "2024": 1616,
+          "2023": 944
+        },
+        "capital_expenditures_cash_outflow": {
+          "2024": 19,
+          "2023": 39
+        },
+        "free_cash_flow": {
+          "2024": 1597,
+          "2023": 905
+        }
+      },
+      "scope": "Company-wide reported metrics, not estimates of Chennai merchant demand or an individual merchant’s profit.",
+      "limitations": [
+        "GMV and Shopify revenue are different quantities; their ratio alone does not establish a merchant commission rate.",
+        "Free cash flow is a company-defined non-GAAP measure; preserve its reconciliation and distinguish it from net income.",
+        "Historical aggregate company results do not demonstrate local willingness to pay or future performance.",
+        "This primary source adds a corporate reporting method; it is company self-reporting, not independent validation of management assertions."
+      ],
+      "verification": {
+        "opened_official_source": true,
+        "web_source_ref": "turn989463223view0",
+        "locators_observed": {
+          "date_and_period": "lines 99–105",
+          "annual_gmv_revenue_fcf": "lines 110–126",
+          "operating_cash_flow_and_capex": "lines 300–302",
+          "non_gaap_reconciliation": "lines 323–334"
+        },
+        "raw_source_bytes_sha256": null,
+        "snapshot_status": "Opened HTML extraction; original byte snapshot not preserved.",
+        "quality": "Facts transcribed from opened primary source; no model predictions or final answers created."
+      },
+      "review": {
+        "training_overlap": "pending",
+        "semantic_family_leakage": "pending",
+        "human_content": "pending",
+        "tamil": "pending",
+        "reuse_license": "pending"
+      },
+      "candidate_capabilities": [
+        "metric scope",
+        "unit consistency",
+        "cash-flow reconciliation",
+        "justified abstention"
+      ],
+      "final_prompts_authored": 0,
+      "freeze_approved": false,
+      "independence_established": false
     }
   ],
-  "updated_at": "2026-12-04T20:07:00+05:30",
-  "publisher_count_basis": "Distinct originating institutions: MoSPI, RBI, TRAI, Ministry of MSME. Two releases use PIB as host; distinct web hosts remain three.",
-  "answer_count_basis": "Four language-specific candidate scoring rubrics across two families, not model predictions or human-validated reference answers.",
-  "authored_candidate_families": 2
+  "updated_at": "2026-12-05T02:15:00+05:30",
+  "publisher_count_basis": "Five originating institutions/companies, including Shopify; MoSPI and MSME releases share PIB host.",
+  "answer_count_basis": "Six language-specific candidate scoring rubrics across three paired families; no model predictions or human-validated reference answers.",
+  "authored_candidate_families": 3
 }

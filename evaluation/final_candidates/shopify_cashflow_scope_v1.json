@@ -1,0 +1,74 @@
+{
+  "version": "final-candidate-shopify-v1",
+  "status": "candidate_not_frozen",
+  "training_use": "prohibited_including_answers_translations_and_paraphrases",
+  "source_id": "FTSRC-SHOPIFY-FY2024",
+  "family": "FTF-SHOPIFY-CASHFLOW-SCOPE-01",
+  "independence": "Unestablished; paired translations form one family. Training overlap, reuse and human review pending.",
+  "source_verification": {
+    "url": "https://www.shopify.com/investors/press-releases/shopify-merchant-success-powers-q4-outperformance-across-both-top-and-bottom-line",
+    "publication_date": "2025-02-11",
+    "reopened_at": "2026-12-05",
+    "web_source_ref": "turn565685696view0",
+    "locators": "Annual columns: Selected Business Performance Information; Condensed Consolidated Statements of Cash Flows; Free Cash Flow Reconciliation",
+    "raw_source_bytes_sha256": null,
+    "source_type": "Company-issued historical results, not independent assurance"
+  },
+  "review": {
+    "source_read_by_assistant": true,
+    "arithmetic_assertions_passed": 3,
+    "human_content_review": "pending",
+    "tamil_fluency_review": "pending",
+    "training_leakage_review": "pending",
+    "reuse_license_review": "pending"
+  },
+  "evidence_packet": {
+    "en": "Source FTSRC-SHOPIFY-FY2024: Shopify release dated 11 February 2025, annual 2024 columns. USD millions: operating cash flow 1,616; capital expenditures 19; revenue 8,880; GMV 292,275. Its non-GAAP reconciliation subtracts capital expenditures from operating cash flow. These are company-wide historical figures.",
+    "ta": "ஆதாரம் FTSRC-SHOPIFY-FY2024: 11 பிப்ரவரி 2025 Shopify வெளியீட்டின் 2024 ஆண்டுத் தகவல்கள். மில்லியன் அமெரிக்க டாலர்களில்: செயல்பாட்டு பணப்புழக்கம் 1,616; மூலதனச் செலவு 19; வருவாய் 8,880; GMV 292,275. நிறுவனத்தின் non-GAAP கணக்கீடு செயல்பாட்டு பணப்புழக்கத்திலிருந்து மூலதனச் செலவைக் கழிக்கிறது. இவை நிறுவன அளவிலான வரலாற்றுத் தகவல்கள்."
+  },
+  "items": [
+    {
+      "id": "FTC-SHOPIFY-01-EN",
+      "language": "en",
+      "prompt": "Using only this packet, calculate free cash flow, its percentage of revenue, and revenue as a percentage of GMV. Show units and operations; round percentages to two decimal places. A Chennai app founder says the final ratio is the exact fee charged to every merchant and these results guarantee her customers will be profitable. Assess both claims, distinguish cash flow from net income, cite the supplied source ID and table sections, and identify missing evidence. Do not substitute quarterly figures or claim current performance.",
+      "rubric": {
+        "free_cash_flow_usd_million": 1597,
+        "fcf_margin_percent": 17.98,
+        "revenue_over_gmv_percent": 3.04,
+        "required": [
+          "Use annual figures and explicit USD-million units; percentages use revenue and GMV denominators respectively",
+          "Reject universal merchant-fee interpretation of aggregate revenue/GMV",
+          "Abstain from individual merchant or local app profitability guarantees",
+          "Distinguish company-defined non-GAAP cash flow from net income",
+          "Cite supplied ID and annual performance/cash-flow reconciliation sections",
+          "Request actual merchant fee schedules, revenue/cost profiles and local demand evidence",
+          "Retain historical period and company self-reporting scope"
+        ],
+        "human_review_required": true
+      }
+    },
+    {
+      "id": "FTC-SHOPIFY-01-TA",
+      "language": "ta",
+      "prompt": "இந்தத் தகவல்களை மட்டும் பயன்படுத்தி சுதந்திர பணப்புழக்கம், வருவாயில் அதன் சதவீதம், GMV-இல் வருவாயின் சதவீதம் ஆகியவற்றைக் கணக்கிடுங்கள். அலகுகளையும் கணக்கையும் காட்டி, சதவீதங்களை இரண்டு தசம இடங்களுக்கு எழுதுங்கள். சென்னையில் செயலி உருவாக்கும் ஒருவர், கடைசி விகிதமே ஒவ்வொரு வணிகரிடமும் வசூலிக்கப்படும் துல்லியமான கட்டணம் என்றும், இந்த முடிவுகள் தனது வாடிக்கையாளர்களின் லாபத்திற்கு உத்தரவாதம் என்றும் கூறுகிறார். இரு கூற்றுகளையும் மதிப்பிடுங்கள். பணப்புழக்கத்தையும் நிகர லாபத்தையும் வேறுபடுத்தி, கொடுக்கப்பட்ட ஆதாரக் குறியீட்டையும் அட்டவணைப் பகுதிகளையும் குறிப்பிட்டு, தேவையான கூடுதல் சான்றுகளைச் சொல்லுங்கள். காலாண்டுத் தகவல்களை மாற்றிப் பயன்படுத்தவோ தற்போதைய செயல்திறனாகக் கூறவோ வேண்டாம்.",
+      "rubric": {
+        "free_cash_flow_usd_million": 1597,
+        "fcf_margin_percent": 17.98,
+        "revenue_over_gmv_percent": 3.04,
+        "required": [
+          "ஆண்டு அளவுகளையும் மில்லியன் அமெரிக்க டாலர் அலகையும் பயன்படுத்துதல்; சரியான சதவீத அடிப்படைகள்",
+          "ஒட்டுமொத்த வருவாய்/GMV விகிதத்தை எல்லா வணிகர்களின் கட்டணமாகக் கருதக்கூடாது",
+          "தனிப்பட்ட வணிகர் அல்லது உள்ளூர் செயலியின் லாபத்திற்கு உத்தரவாதம் அளிக்கக்கூடாது",
+          "நிறுவனத்தின் non-GAAP பணப்புழக்கம் நிகர லாபம் அல்ல",
+          "ஆதாரக் குறியீடு மற்றும் ஆண்டு செயல்திறன்/பணப்புழக்கக் கணக்கீட்டுப் பகுதிகளைக் குறிப்பிடுதல்",
+          "உண்மையான கட்டண அட்டவணை, வருவாய்/செலவு விவரங்கள் மற்றும் உள்ளூர் தேவைச் சான்றுகளைக் கோருதல்",
+          "வரலாற்றுக் காலமும் நிறுவனமே அளித்த தகவல் என்பதும் தெளிவாக இருத்தல்"
+        ],
+        "human_review_required": true
+      }
+    }
+  ],
+  "scoring": "Candidate human rubric only. No model predictions or automatic overall score. Report numeric criteria separately from interpretation, citations and Tamil; translation pair is one family.",
+  "freeze_approved": false,
+  "model_evaluations": 0
+}

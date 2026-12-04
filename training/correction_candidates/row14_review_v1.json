@@ -1,0 +1,63 @@
+{
+  "version": "row14-review-only-correction-v1",
+  "created_at": "2026-12-05",
+  "status": "review_only_not_training_ready",
+  "dataset_id": "b4514dcf-d90e-496b-9703-3b1a5482f631",
+  "dataset_version": "VentureMind Business Research TA v1",
+  "parent_run": "d7fb4b0f-95c4-4aba-92d1-f7d10384875b",
+  "export_line_1based": 14,
+  "export_raw_sha256": "e5431734f1e46068a109a7c22a1b6113d8a7c237b2142b1bae421093f1958a61",
+  "parent_row_canonical_sha256": "a7e02fc94effc2fc9814a34273afec4c2d9c1ccd92097c384ee423576eac3ba5",
+  "proposed_row_canonical_sha256": "6fcdc15131f0eeee632dd0df21a7b217d0452dfb3a445e67009a04da3890e2fd",
+  "provenance": {
+    "source_type": "Hypothetical supplied scenario only",
+    "source_ids": [
+      "HYP-001",
+      "HYP-002"
+    ],
+    "prior_audit": "training/adaption_export_review_2026-12-05_0015.json",
+    "basis": "Prompt supplies fixed cost150000 and assumes variable cost18; price40 and price25 are hypothetical supplied claims. Added c and d are explicit unknown variables, not external facts.",
+    "external_source_verification": "Unavailable; not independently source-backed."
+  },
+  "changes": [
+    {
+      "id": "positive_contribution_boundary",
+      "column": "enhanced_completion",
+      "before": "**Verification (சரிபார்ப்பு):** The ₹18 assumption is viable against ₹40, yielding a 55% margin. However, if actual Variable Cost exceeds ₹22, the business cannot break even at ₹40. If the market accepts only ₹25, required sales volume increases drastically. \n₹18 செலவு ஊகம் ₹40 விலைக்கு ஏற்றது, இது 55% வரம்பைத் தருகிறது. ஆனால், உண்மையான மாறும் செலவு ₹22ஐ தாண்டினால், ₹40 விலையில் தொழில் சமநிலையை அடைய முடியாது. சந்தை ₹25ஐ மட்டுமே ஏற்றால், தேவையான விற்பனை அளவு பல மடங்கு அதிகரிக்கும்.",
+      "after": "**Verification (சரிபார்ப்பு):** At the assumed ₹18 variable cost and ₹40 selling price, contribution is ₹22 per pack, or 55% of selling price. This arithmetic does not verify the actual cost or customer demand. For actual variable cost c and selling price p, the mathematical minimum is ceil(150000 / (p − c)) packs only when p > c, assuming all stated fixed costs are ₹150000 and that volume can be sold. At p = ₹40, c ≥ ₹40 gives nonpositive contribution, so no positive sales volume can cover the positive fixed cost in this model. Cost above ₹22 alone does not make break-even impossible: at c = ₹23, ceil(150000 / 17) = 8,824 packs. If an additional per-pack cost d is missing from the ₹18 assumption, total variable cost is ₹18 + d; at price ₹40, contribution is ₹22 − d, so the formula applies only for d < ₹22. Here c and d are unknown scenario variables, not verified market costs. At price ₹25, the corresponding positive-contribution condition is c < ₹25 (or d < ₹7 under c = ₹18 + d). Mathematical break-even does not establish achievable sales or guarantee profit.\n₹18 மாறும் செலவு மற்றும் ₹40 விற்பனை விலை என்ற அனுமானங்களில், ஒரு பேக்கின் பங்களிப்பு ₹22; இது விற்பனை விலையின் 55%. இந்தக் கணக்கு உண்மையான செலவையோ வாடிக்கையாளர் தேவையையோ சரிபார்க்கவில்லை. உண்மையான மாறும் செலவு c, விற்பனை விலை p எனில், p > c ஆக இருக்கும்போது மட்டுமே குறைந்தபட்ச சமநிலை அளவு ceil(150000 / (p − c)) பேக்குகள். இதில் குறிப்பிடப்பட்ட நிலையான செலவு ₹1,50,000 என்றும் அந்த அளவு விற்க முடியும் என்றும் கருதப்படுகிறது. ₹40 விலையில் c ≥ ₹40 எனில் பங்களிப்பு நேர்மமாக இருக்காது; எனவே இந்தக் கணக்கு மாதிரியில் எந்த நேர்ம விற்பனை அளவாலும் நிலையான செலவை ஈடுசெய்ய முடியாது. செலவு ₹22ஐத் தாண்டுவது மட்டும் சமநிலையைச் சாத்தியமற்றதாக்காது: c = ₹23 எனில் ceil(150000 / 17) = 8,824 பேக்குகள். ₹18 அனுமானத்தில் சேர்க்கப்படாத கூடுதல் செலவு d ரூபாய் எனில், மொத்த மாறும் செலவு ₹18 + d; ₹40 விலையில் பங்களிப்பு ₹22 − d, ஆகவே d < ₹22 என்ற நிபந்தனை தேவை. c மற்றும் d தெரியாத சூழ்நிலை மாறிகள்; சரிபார்க்கப்பட்ட சந்தைச் செலவுகள் அல்ல. ₹25 விலையில் நேர்ம பங்களிப்புக்கு c < ₹25 தேவை (c = ₹18 + d எனில் d < ₹7). கணிதப்படி சமநிலை அளவு கிடைப்பது அந்த விற்பனை சாத்தியம் என்பதையோ லாபம் உறுதி என்பதையோ நிரூபிக்காது.",
+      "rationale": "Correct cost-versus-contribution confusion in English and Tamil, add conditional missing-cost boundaries and distinguish mathematical feasibility from demand."
+    }
+  ],
+  "validation": {
+    "command": "python training/correction_candidates/validate_row14.py EXPORT_JSONL",
+    "result": "passed",
+    "checks": [
+      "Raw export and parent/proposed row hashes",
+      "Unique reversible replacement",
+      "Unchanged prompt and export bytes",
+      "Six Decimal boundary/ceiling cases and integer minimality",
+      "55% contribution-rate calculation"
+    ]
+  },
+  "preservation": "One bilingual verification block replaced; original prompt and all other completion text retained. Review-only in-memory validation; no training row written.",
+  "changed_training_rows": [],
+  "human_reviewed_rows": 0,
+  "native_tamil_review": "pending",
+  "measured_tuned_development_errors": "Unavailable; this corrects an inspected dataset defect, not a measured tuned-model failure.",
+  "intended_metric": "Future matched development arithmetic/explanation agreement; no measured improvement.",
+  "known_remaining_defects": [
+    "Pilot budget cap not reconciled with sample size/all-in costs.",
+    "Market readiness, zero-sales inference and experiment interpretation still need full source/quality review."
+  ],
+  "unmet_prerequisites": [
+    "Full source/provenance and quality review",
+    "Human/native Tamil review",
+    "Matched tuned development errors",
+    "Semantic/family leakage clearance",
+    "Approved substantive dataset revision",
+    "Verified spend quote and billing preserving proposed125-credit reserve"
+  ],
+  "new_training_authorized": false,
+  "release_quality_passed": false,
+  "final_test_accessed": false
+}

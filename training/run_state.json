@@ -12,7 +12,7 @@
   "reported_row_count": 1000,
   "reported_processed_rows": 1000,
   "successor_dataset_ids": [],
-  "last_checked_at": "2026-12-05T00:15:00.760978+05:30",
+  "last_checked_at": "2026-12-05T02:16:05.275574+05:30",
   "training_runs_found": 1,
   "preflight": null,
   "blockers": [
@@ -32,27 +32,26 @@
     "reviewed": 0,
     "total": 1000
   },
-  "last_status_report": "training/status/2026-12-05_0015_IST.md",
+  "last_status_report": "training/status/2026-12-05_0215_IST.md",
   "evaluation_scorer_version": "finance-structure-v4",
   "human_review_report_version": "human-review-v1",
   "final_source_candidates": {
-    "version": "final-source-candidates-v3",
-    "source_count": 4,
-    "prompts_count": 4,
+    "version": "final-source-candidates-v4",
+    "source_count": 5,
+    "prompts_count": 6,
     "status": "candidate_not_frozen",
     "manifest": "evaluation/final_candidates/sources.json",
     "training_use": "prohibited",
     "leakage_review": "pending",
-    "authored_candidate_families": 2,
+    "authored_candidate_families": 3,
     "candidate_packets": [
       "evaluation/final_candidates/msme_registration_target_v1.json",
-      "evaluation/final_candidates/trai_subscription_scope_v1.json"
+      "evaluation/final_candidates/trai_subscription_scope_v1.json",
+      "evaluation/final_candidates/shopify_cashflow_scope_v1.json"
     ],
-    "lexical_overlap_report": "evaluation/final_candidates/overlap_review_2026-12-04_2205.json",
-    "lexical_overlap_scope": "Registry v3 and both MSME/TRAI packets; 34 lexical probes across 1000 recovered export rows, zero hits. Semantic/family independence not established.",
-    "additional_unregistered_source_candidates": [
-      "evaluation/final_candidates/business_source_candidate_v1.json"
-    ]
+    "lexical_overlap_report": "evaluation/final_candidates/overlap_review_2026-12-05_0215.json",
+    "lexical_overlap_scope": "Registry v4 and three packets; 41 lexical probes across 1000 recovered rows, zero hits; semantic/family independence not established.",
+    "additional_unregistered_source_candidates": []
   },
   "comparison_metadata_check": "evaluation/check_comparison.py",
   "paired_evaluation_report": "evaluation/paired_report.py",
@@ -70,5 +69,9 @@
   "dataset_targeted_review": "training/adaption_export_review_2026-12-05_0015.json",
   "citation_scorer_version": "citation-id-validity-v1",
   "review_only_correction_proposal": "training/correction_candidates/row8_review_v2.json",
-  "historical_pilot_error_audit": "evaluation/results/base-q4-error-audit-v1.json"
+  "historical_pilot_error_audit": "evaluation/results/base-q4-error-audit-v1.json",
+  "review_only_correction_proposals": [
+    "training/correction_candidates/row8_review_v2.json",
+    "training/correction_candidates/row14_review_v1.json"
+  ]
 }

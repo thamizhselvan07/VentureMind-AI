@@ -1,6 +1,8 @@
-# Current candidate status (2026-12-04)
+# Current candidate status (2026-12-05)
 
-Registry v3 contains four source records and four English/Tamil candidate prompts across two families (MSME and TRAI). All remain unfrozen, prohibited from training including translations/paraphrases, and pending independent/human Tamil/reuse review. The 22:05 overlap report identifies registry v3 and both packets by hash: 34 lexical probes across all 1,000 recovered export rows had zero hits. This does not clear semantic, translation or family leakage. The older report is preserved with its narrower scope. The historical notes below describe the initial registry and are not current counts.
+Registry v4 contains five source records and six English/Tamil prompts across three paired families (MSME, TRAI and Shopify). All remain unfrozen and prohibited from training, including answers, translations and paraphrases. The new Shopify family uses historical company-reported results, with independent verification pending; these results do not establish local startup demand.
+
+The 2026-12-05 02:15 overlap report records registry and all three packet hashes: 41 lexical probes across 1,000 recovered export rows returned zero hits. This does not clear semantic, translation, source-family or pretraining overlap. Human/native Tamil, source snapshot and reuse reviews remain pending. Earlier reports retain their narrower scopes. The notes below are historical, not current counts.
 
 # Independent final-evaluation source candidates
 
