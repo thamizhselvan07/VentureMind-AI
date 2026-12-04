@@ -12,7 +12,7 @@
   "reported_row_count": 1000,
   "reported_processed_rows": 1000,
   "successor_dataset_ids": [],
-  "last_checked_at": "2026-12-04T12:10:00+05:30",
+  "last_checked_at": "2026-12-04T14:10:00+05:30",
   "training_runs_found": 0,
   "preflight": null,
   "blockers": [
@@ -29,17 +29,21 @@
     "model_accuracy": false
   },
   "human_review_coverage": null,
-  "last_status_report": "training/status/2026-12-04_1210_IST.md",
+  "last_status_report": "training/status/2026-12-04_1410_IST.md",
   "evaluation_scorer_version": "finance-structure-v2",
   "human_review_report_version": "human-review-v1",
   "final_source_candidates": {
-    "version": "final-source-candidates-v1",
-    "source_count": 3,
-    "prompts_count": 0,
+    "version": "final-source-candidates-v2",
+    "source_count": 4,
+    "prompts_count": 2,
     "status": "candidate_not_frozen",
     "manifest": "evaluation/final_candidates/sources.json",
     "training_use": "prohibited",
-    "leakage_review": "pending"
+    "leakage_review": "pending",
+    "authored_candidate_families": 1,
+    "candidate_packets": [
+      "evaluation/final_candidates/msme_registration_target_v1.json"
+    ]
   },
   "comparison_metadata_check": "evaluation/check_comparison.py",
   "paired_evaluation_report": "evaluation/paired_report.py",
