@@ -49,15 +49,29 @@ def read(path):
         raise ValueError("Duplicate IDs")
     return rows
 
+
+PROVENANCE_FIELDS = ("runtime", "quantization", "context_window", "reasoning_budget",
+                     "chat_template_sha256", "parent_model", "parent_revision")
+
+def build_config(a):
+    config = dict(model=a.model, revision=a.revision, endpoint=a.endpoint, mode=a.mode,
+                  temperature=0, max_tokens=768, seed=42,
+                  prompts_sha256=hashlib.sha256(Path(a.prompts).read_bytes()).hexdigest(),
+                  system_prompt=BLUEPRINT if a.mode in ("prompted", "tuned") else "")
+    config["system_prompt_sha256"] = hashlib.sha256(config["system_prompt"].encode()).hexdigest()
+    for field in PROVENANCE_FIELDS:
+        config[field] = getattr(a, field, None)
+    config["provenance_note"] = "Operator-supplied runtime identity; verify against serving logs."
+    return config
+
 def run(a):
     rows=read(a.prompts)
-    config=dict(model=a.model,revision=a.revision,endpoint=a.endpoint,mode=a.mode,
-                temperature=0,max_tokens=768,seed=42,
-                prompts_sha256=hashlib.sha256(Path(a.prompts).read_bytes()).hexdigest())
+    config=build_config(a)
     output=Path(a.output)
     output.parent.mkdir(parents=True,exist_ok=True)
     with output.open("x",encoding="utf-8") as f:
-        output.with_suffix(".config.json").write_text(json.dumps(config,indent=2))
+        with output.with_suffix(".config.json").open("x", encoding="utf-8") as manifest:
+            manifest.write(json.dumps(config,indent=2))
         for row in rows:
             messages=[dict(role="user",content=row["prompt"])]
             if a.mode in ("prompted","tuned"):
@@ -112,6 +126,9 @@ if __name__=="__main__":
     r.add_argument("--endpoint",default="http://localhost:8000/v1/chat/completions")
     r.add_argument("--prompts",default="data/benchmark.jsonl")
     r.add_argument("--output",required=True)
+    for field in PROVENANCE_FIELDS:
+        r.add_argument("--"+field.replace("_","-"),
+                       type=int if field in ("context_window","reasoning_budget") else str)
     s=sub.add_parser("score")
     s.add_argument("--prompts",default="data/benchmark.jsonl")
     s.add_argument("--keys",default="evaluation/benchmark_key.jsonl")
