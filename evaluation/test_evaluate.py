@@ -49,6 +49,26 @@ class FinanceScoring(unittest.TestCase):
         decimal = '{"value":0.1,"unit":"INR","reason":"fixture"}'
         self.assertTrue(evaluate.finance_pass(decimal, dict(value=0.1,unit="INR"), "stop"))
 
+    def test_reference_precision_survives_jsonl_loading(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/"prompts").write_text(
+                '{"id":"precision","language":"en","category":"finance","prompt":"fixture"}\n')
+            (root/"keys").write_text(
+                '{"id":"precision","value":12.0000000000000001,"unit":"INR","rubric":"fixture"}\n')
+            args = SimpleNamespace(**{n: str(root/n) for n in ("prompts", "keys", "output", "review")})
+            for numeric, expected in (("12", 0), ("12.0000000000000001", 1)):
+                with self.subTest(numeric=numeric):
+                    answer = '{"value":' + numeric + ',"unit":"INR","reason":"fixture"}'
+                    (root/"output").write_text(json.dumps(dict(
+                        id="precision", text=answer, finish_reason="stop")) + "\n")
+                    captured = io.StringIO()
+                    with contextlib.redirect_stdout(captured):
+                        evaluate.score(args)
+                    report = json.loads(captured.getvalue())
+                    self.assertEqual(report["finance"]["en"], dict(correct=expected, total=1))
+                    (root/"review").unlink()
+
     def test_report_versions_denominators_and_review_preservation(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
@@ -65,7 +85,7 @@ class FinanceScoring(unittest.TestCase):
                 evaluate.score(args)
             report=json.loads(captured.getvalue())
             self.assertEqual(report["finance"],{"en":{"correct":1,"total":1},"ta":{"correct":0,"total":1}})
-            self.assertEqual(report["scorer_version"],"finance-structure-v3")
+            self.assertEqual(report["scorer_version"],"finance-structure-v4")
             for field,path in (("prompts_sha256","prompts"),("keys_sha256","keys"),("predictions_sha256","output")):
                 self.assertEqual(report[field],hashlib.sha256((root/path).read_bytes()).hexdigest())
             reviews=[json.loads(line) for line in (root/"review").read_text().splitlines()]

@@ -1,0 +1,207 @@
+{
+  "version": "final-candidate-lexical-overlap-v1",
+  "checked_at": "2026-12-04",
+  "dataset_id": "b4514dcf-d90e-496b-9703-3b1a5482f631",
+  "row_count": 1000,
+  "export_source": "Recovered historical dataset_export.jsonl; not a fresh service download or proof of training-column identity",
+  "export_raw_sha256": "e5431734f1e46068a109a7c22a1b6113d8a7c237b2142b1bae421093f1958a61",
+  "export_canonical_content_sha256": "a42e4cf128d0178bb9aff7e837702c4dcf0a6c918759fa658e40998f0acec707",
+  "registry_sha256": "a81ac5cb24bf4eff15350a16bfcc23ac838b12b732f1964b7a375a1ebb03d62a",
+  "packet_sha256": "6baec65460d3a4a7761cd64b7e80d2892d87171fdcf2ac71bdda7e938f1c2098",
+  "script_sha256": "fdeb97c789d81c8777236ad491dd7e6e64fe341b0d89a7bc9b47a40f28a4ac2b",
+  "method": "NFKC normalization, casefold, collapse whitespace, then substring match across every exported field; exact normalized lexical match only",
+  "probe_count": 30,
+  "probes_with_matches": 0,
+  "results": [
+    {
+      "source_id": "FTSRC-MOSPI-ASUSE-2023-24",
+      "kind": "url",
+      "probe": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2097316&lang=2&reg=48",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MOSPI-ASUSE-2023-24",
+      "kind": "publisher",
+      "probe": "MoSPI via PIB",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MOSPI-ASUSE-2023-24",
+      "kind": "source_id",
+      "probe": "FTSRC-MOSPI-ASUSE-2023-24",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-RBI-PAYMENTS-2025-26",
+      "kind": "url",
+      "probe": "https://www.rbi.org.in/SCRIPTS/AnnualReportPublications.aspx?Id=1469",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-RBI-PAYMENTS-2025-26",
+      "kind": "publisher",
+      "probe": "Reserve Bank of India",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-RBI-PAYMENTS-2025-26",
+      "kind": "source_id",
+      "probe": "FTSRC-RBI-PAYMENTS-2025-26",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "url",
+      "probe": "https://trai.gov.in/sites/default/files/2025-07/YIR_08072025.pdf#page=67",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "landing_url",
+      "probe": "https://www.trai.gov.in/node/13439",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "publisher",
+      "probe": "Telecom Regulatory Authority of India",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "source_id",
+      "probe": "FTSRC-TRAI-INTERNET-MAR2025",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "url",
+      "probe": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2089308&lang=2&reg=48",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "publisher",
+      "probe": "Ministry of MSME via PIB",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "source_id",
+      "probe": "FTSRC-MSME-REVIEW-2024",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MOSPI-ASUSE-2023-24",
+      "kind": "distinctive_phrase",
+      "probe": "ASUSE",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MOSPI-ASUSE-2023-24",
+      "kind": "distinctive_phrase",
+      "probe": "unincorporated non-agricultural",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MOSPI-ASUSE-2023-24",
+      "kind": "distinctive_phrase",
+      "probe": "498024",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-RBI-PAYMENTS-2025-26",
+      "kind": "distinctive_phrase",
+      "probe": "Table IX.1",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-RBI-PAYMENTS-2025-26",
+      "kind": "distinctive_phrase",
+      "probe": "2416169",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-RBI-PAYMENTS-2025-26",
+      "kind": "distinctive_phrase",
+      "probe": "2,416,169",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "distinctive_phrase",
+      "probe": "Table 1.41",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "distinctive_phrase",
+      "probe": "407.69",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "distinctive_phrase",
+      "probe": "561.42",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "distinctive_phrase",
+      "probe": "MSME-TEAM",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "distinctive_phrase",
+      "probe": "Udyam/UAP",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "distinctive_phrase",
+      "probe": "24.14 crore",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "distinctive_phrase",
+      "probe": "24.14 கோடி",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "full_evidence_en",
+      "probe": "Historical source: Ministry of MSME, 2024 year-end review, published 1 January 2025, sections 1.2 and 1.4. At 26 December 2024, Udyam/UAP registered enterprises totalled 5.70 crore with reported employment of 24.14 crore. MSME-TEAM aimed to support 500,000 MSEs, including 250,000 women-owned MSEs.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "full_evidence_ta",
+      "probe": "வரலாற்று ஆதாரம்: குறு, சிறு மற்றும் நடுத்தரத் தொழில் நிறுவனங்கள் அமைச்சகத்தின் 2024 ஆண்டு இறுதி ஆய்வு; வெளியீடு: 1 ஜனவரி 2025; பிரிவுகள் 1.2, 1.4. 26 டிசம்பர் 2024 நிலவரப்படி, உத்யம்/UAP தளங்களில் 5.70 கோடி நிறுவனங்கள் பதிவு செய்யப்பட்டிருந்தன; அவற்றில் பதிவான வேலைவாய்ப்பு 24.14 கோடி. MSME-TEAM திட்டம் 5,00,000 குறு மற்றும் சிறு நிறுவனங்களுக்கு உதவ இலக்கு நிர்ணயித்தது; அவற்றில் 2,50,000 பெண்களுக்குச் சொந்தமான நிறுவனங்கள்.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "full_prompt_en",
+      "probe": "Using only the supplied historical packet, calculate (a) reported employment per registered enterprise, rounded to two decimals, and (b) women's share of the programme target, as a percentage. Explain the units and calculation. A Chennai software founder claims these data prove that the programme already helped all target enterprises and that 10,000 local businesses will buy her product. Assess each claim, cite the relevant source sections, and identify what further evidence is needed. Do not present historical data as current facts.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "full_prompt_ta",
+      "probe": "கொடுக்கப்பட்டுள்ள வரலாற்றுத் தகவல்களை மட்டும் பயன்படுத்தி, (அ) பதிவு செய்யப்பட்ட ஒரு நிறுவனத்திற்கான சராசரி வேலைவாய்ப்பை இரண்டு தசம இடங்களுக்கும், (ஆ) திட்ட இலக்கில் பெண்களுக்குச் சொந்தமான நிறுவனங்களின் பங்கை சதவீதமாகவும் கணக்கிடுங்கள். கணக்கையும் அலகுகளையும் விளக்குங்கள். சென்னையில் மென்பொருள் நிறுவனம் தொடங்கும் ஒருவர், திட்ட இலக்கில் உள்ள அனைத்து நிறுவனங்களும் ஏற்கெனவே பயனடைந்துவிட்டன என்றும், சென்னையில் 10,000 நிறுவனங்கள் தனது மென்பொருளை வாங்கும் என்றும் இந்தத் தகவல்கள் நிரூபிப்பதாகக் கூறுகிறார். இரு கூற்றுகளையும் மதிப்பிட்டு, தொடர்புடைய ஆதாரப் பிரிவுகளைக் குறிப்பிட்டு, மேலும் என்ன சான்றுகள் தேவை என்பதை விளக்குங்கள். பழைய தகவல்களை தற்போதைய நிலவரமாகக் கூற வேண்டாம்.",
+      "matched_rows": []
+    }
+  ],
+  "freeze_approved": false,
+  "semantic_independence_established": false,
+  "human_reviewed_rows": 0,
+  "limitations": [
+    "No paraphrase, translation, numeric-reformatting, scenario-family or semantic overlap clearance.",
+    "Publisher and acronym matches can be topical rather than leakage; zero lexical hits cannot establish independence.",
+    "Only the recovered two-column export was checked; server-side training transformation remains unverified.",
+    "Source reuse permission, source snapshots, independent content review and native Tamil review remain pending.",
+    "No model predictions, accuracy measurement, training revision or model selection performed. Final candidates remain prohibited for training including paraphrases."
+  ]
+}

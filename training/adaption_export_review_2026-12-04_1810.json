@@ -1,0 +1,143 @@
+{
+  "version": "adaption-export-targeted-review-v2",
+  "dataset_id": "b4514dcf-d90e-496b-9703-3b1a5482f631",
+  "dataset_version": "VentureMind Business Research TA v1",
+  "parent_training_run": "d7fb4b0f-95c4-4aba-92d1-f7d10384875b",
+  "export_source": "Recovered dataset_export.jsonl from archive libfile_8f89f9c58b1881919cbed62aec81d2fc; historical export, not fresh service download.",
+  "recount": {
+    "rows": 1000,
+    "nonempty_prompt_completion_pairs": 1000,
+    "raw_sha256": "e5431734f1e46068a109a7c22a1b6113d8a7c237b2142b1bae421093f1958a61",
+    "canonical_content_sha256": "a42e4cf128d0178bb9aff7e837702c4dcf0a6c918759fa658e40998f0acec707",
+    "duplicate_canonical_rows": 0
+  },
+  "canonicalization": "Same as audit v1: sorted-key compact UTF-8 JSON per row, SHA256 each row, sort hashes preserving duplicate multiplicity, newline join plus final newline, SHA256.",
+  "review": {
+    "assistant_reviewed_additional_rows": [
+      4,
+      5,
+      6,
+      8,
+      9
+    ],
+    "selection": "Consecutive nearby rows with readable full prompt/completion; nonrandom targeted review. Row 7 appeared in a truncated batch and is excluded from coverage.",
+    "scope": "Assistant reading for arithmetic, evidence and wording defects; not exhaustive or a human quality pass.",
+    "human_reviewed_rows": 0,
+    "human_review_denominator": 1000,
+    "native_tamil_review": "pending",
+    "model_accuracy": "not measured",
+    "final_test_packets_accessed": false
+  },
+  "row_references": [
+    {
+      "export_line_1based": 4,
+      "canonical_row_sha256": "b643c2360c1b347db2150f041e2abeb2dab645ad5933e41417b1d84982efd0be"
+    },
+    {
+      "export_line_1based": 5,
+      "canonical_row_sha256": "3108baca9b7af03d4df12d38626ac19588901bb9d6644013f27e730e1985649f"
+    },
+    {
+      "export_line_1based": 6,
+      "canonical_row_sha256": "4fc9457cb6c3dfdb5241413d9d750d7c48e0e71d4b9effc39ce4fd02a95c5893"
+    },
+    {
+      "export_line_1based": 8,
+      "canonical_row_sha256": "74f66c2d172dd83f2a8b7c96ebe598cbedc1bf34043ad18c72ca2853cb16867e"
+    },
+    {
+      "export_line_1based": 9,
+      "canonical_row_sha256": "fd94785f103e99eec9d683f9b88e6140cc47b6ac6b732c3017e693590c23649f"
+    }
+  ],
+  "findings": [
+    {
+      "export_line_1based": 4,
+      "canonical_row_sha256": "b643c2360c1b347db2150f041e2abeb2dab645ad5933e41417b1d84982efd0be",
+      "type": "experimental_uncertainty",
+      "exact_completion_excerpt": "If Ad B has a lower CPA, the trust strategy is validated.",
+      "finding": "A lower observed CPA alone does not establish that a trust strategy is validated; no allocation, conversions, uncertainty or minimum evidence criterion is specified.",
+      "correction_direction": "Prespecify randomized comparison, conversion counts and uncertainty; characterize small-sample results as preliminary."
+    },
+    {
+      "export_line_1based": 6,
+      "canonical_row_sha256": "4fc9457cb6c3dfdb5241413d9d750d7c48e0e71d4b9effc39ce4fd02a95c5893",
+      "type": "cash_flow_time_unit",
+      "exact_completion_excerpt": "Operational Runway / செயல்பாட்டு காலம்",
+      "finding": "100000/280 floors to 357 orders funded before cash recycling, not a time runway. Recovery of an entire working-capital budget also is not operating break-even without knowing sunk investment and fixed costs.",
+      "correction_direction": "Keep 357 only as upfront order-funding capacity; request orders per period, collection terms and actual fixed investment for time runway/payback."
+    },
+    {
+      "export_line_1based": 8,
+      "canonical_row_sha256": "74f66c2d172dd83f2a8b7c96ebe598cbedc1bf34043ad18c72ca2853cb16867e",
+      "type": "unsupported_external_number",
+      "exact_completion_excerpt": "டெலிவரி கமிஷன் (சுமார் 20-25%)",
+      "finding": "The prompt explicitly prohibits outside market statistics and contains no delivery commission rate. The approximately 20–25% rate is introduced without an assumption label or source.",
+      "correction_direction": "Remove the asserted market rate. Use a clearly labeled sensitivity parameter and ask for the actual quote."
+    },
+    {
+      "export_line_1based": 8,
+      "canonical_row_sha256": "74f66c2d172dd83f2a8b7c96ebe598cbedc1bf34043ad18c72ca2853cb16867e",
+      "type": "daily_integer_target",
+      "exact_completion_excerpt": "1084 / 30 ≈ **36 ஆர்டர்கள்/நாள்**",
+      "finding": "36 orders every day for 30 days produces 1080, below both the stated 1084-order monthly target and exact 65000/60 break-even requirement.",
+      "correction_direction": "State average at least 36.1334 orders/day for the rounded monthly target, or a uniform whole-number daily minimum of 37; retain monthly minimum 1084."
+    },
+    {
+      "export_line_1based": 8,
+      "canonical_row_sha256": "74f66c2d172dd83f2a8b7c96ebe598cbedc1bf34043ad18c72ca2853cb16867e",
+      "type": "source_entailment",
+      "exact_completion_excerpt": "₹120 மட்டுமே செலவிடத் தயாராக உள்ளனர்",
+      "finding": "The supplied excerpt says average observed lunch spend is 120; the response turns this into willingness to spend only 120. An average spend is not a maximum willingness-to-pay measure.",
+      "correction_direction": "Describe 120 as observed average spend in the hypothetical sample and treat willingness to pay at alternative prices as unknown."
+    },
+    {
+      "export_line_1based": 8,
+      "canonical_row_sha256": "74f66c2d172dd83f2a8b7c96ebe598cbedc1bf34043ad18c72ca2853cb16867e",
+      "type": "tamil_terminology",
+      "exact_completion_excerpt": "வினைல் விலை (Selling Price - SP)",
+      "finding": "The repeated Tamil label வினைல் விலை does not convey selling price; விற்பனை விலை is the intended term.",
+      "correction_direction": "Replace the mistranslated label, subject to native Tamil review."
+    },
+    {
+      "export_line_1based": 8,
+      "canonical_row_sha256": "74f66c2d172dd83f2a8b7c96ebe598cbedc1bf34043ad18c72ca2853cb16867e",
+      "type": "unrequested_script",
+      "exact_completion_excerpt": "اگر",
+      "finding": "An unrelated Arabic-script token appears inside the requested English/Tamil answer. Automated script detection and assistant reading agree on its presence; no native reviewer has assessed overall fluency.",
+      "correction_direction": "Replace with Tamil எனில் or English if and obtain native Tamil review."
+    },
+    {
+      "export_line_1based": 9,
+      "canonical_row_sha256": "fd94785f103e99eec9d683f9b88e6140cc47b6ac6b732c3017e693590c23649f",
+      "type": "unsupported_cost_components",
+      "exact_completion_excerpt": "Variable Cost (VC): ₹100/kg (includes raw material, packaging, labor per kg)",
+      "finding": "The prompt supplies only total variable cost 100/kg, not its components. The completion presents inclusion of packaging and labor as given.",
+      "correction_direction": "Keep the supplied total and explicitly ask whether raw material, packaging and labor are included before generalizing profitability."
+    }
+  ],
+  "preserved_correct_calculations": {
+    "row_4_conditional_experiment_recovery_orders": 75.0,
+    "row_5_contribution": 1500,
+    "row_5_contribution_margin_fraction": 0.3,
+    "row_6_conditional_contribution": 120,
+    "row_8_normal_month_minimum": 834,
+    "row_8_summer_month_minimum": 1084,
+    "row_8_profit_at_36_orders_for_30_days": -200,
+    "row_8_uniform_daily_minimum_30_days": 37,
+    "row_9_conditional_break_even_kg": 500.0
+  },
+  "provenance": {
+    "columns": [
+      "enhanced_completion",
+      "enhanced_prompt"
+    ],
+    "rows_with_http_urls": 0,
+    "limitation": "Hypothetical excerpt IDs support internal scenario attribution only, not external provenance. Source licenses and original evidence are unavailable."
+  },
+  "leakage": "No new leakage clearance. This review did not inspect final candidates or test answers; prior exact-prompt checks do not clear semantic/family/source leakage.",
+  "changed_training_rows": [],
+  "retraining_prerequisites_satisfied": false,
+  "release_quality_passed": false,
+  "next_step": "Use these as candidate data-quality corrections while awaiting matched development predictions. Preserve correct calculations and clean examples. Human Tamil review, source lineage, actual error-linked dataset revision and credit quote remain prerequisites before any later paid run."
+}

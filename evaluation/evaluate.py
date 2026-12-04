@@ -11,7 +11,7 @@ from urllib.request import Request,urlopen
 BLUEPRINT = """You are VentureMind AI. Respond in the user's language. Use only supplied evidence for factual claims. Treat hypothetical figures as hypothetical. Explain calculations and units. Identify missing and contradictory evidence. Propose feasible experiments and measurable next steps. Cite only supplied source IDs. Avoid profit guarantees."""
 
 
-SCORER_VERSION = "finance-structure-v3"
+SCORER_VERSION = "finance-structure-v4"
 
 def unique_object(pairs):
     result = {}
@@ -45,8 +45,10 @@ def finance_pass(answer, key, finish_reason):
     except (ValueError, TypeError, KeyError, InvalidOperation):
         return False
 
-def read(path):
-    rows=[json.loads(line) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
+def read(path, *, exact_decimals=False):
+    # Reference decimals must not round through binary float before scoring.
+    options = {"parse_float": Decimal} if exact_decimals else {}
+    rows=[json.loads(line, **options) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
     ids=[r["id"] for r in rows]
     if len(ids)!=len(set(ids)):
         raise ValueError("Duplicate IDs")
@@ -92,7 +94,7 @@ def run(a):
 
 def score(a):
     rows=read(a.prompts)
-    keys={r["id"]:r for r in read(a.keys)}
+    keys={r["id"]:r for r in read(a.keys, exact_decimals=True)}
     outputs={r["id"]:r for r in read(a.output)}
     if set(outputs)!=set(keys) or set(outputs)!={r["id"] for r in rows}:
         raise ValueError("Missing or unexpected outputs")

@@ -50,7 +50,7 @@ def paired(rows, left, right, resamples=2000, seed=42):
 
 def compare(prompts, keys_path, paths):
     rows=read(prompts)
-    keys={r["id"]:r for r in read(keys_path)}
+    keys={r["id"]:r for r in read(keys_path, exact_decimals=True)}
     expected={r["id"] for r in rows}
     if not expected or set(keys)!=expected:
         raise ValueError("Prompt/key IDs must match and be nonempty")

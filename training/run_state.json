@@ -12,7 +12,7 @@
   "reported_row_count": 1000,
   "reported_processed_rows": 1000,
   "successor_dataset_ids": [],
-  "last_checked_at": "2026-12-04T16:13:18.773833+05:30",
+  "last_checked_at": "2026-12-04T18:11:07.022801+05:30",
   "training_runs_found": 1,
   "preflight": null,
   "blockers": [
@@ -32,8 +32,8 @@
     "reviewed": 0,
     "total": 1000
   },
-  "last_status_report": "training/status/2026-12-04_1610_IST.md",
-  "evaluation_scorer_version": "finance-structure-v3",
+  "last_status_report": "training/status/2026-12-04_1810_IST.md",
+  "evaluation_scorer_version": "finance-structure-v4",
   "human_review_report_version": "human-review-v1",
   "final_source_candidates": {
     "version": "final-source-candidates-v2",
@@ -46,7 +46,8 @@
     "authored_candidate_families": 1,
     "candidate_packets": [
       "evaluation/final_candidates/msme_registration_target_v1.json"
-    ]
+    ],
+    "lexical_overlap_report": "evaluation/final_candidates/overlap_review_2026-12-04.json"
   },
   "comparison_metadata_check": "evaluation/check_comparison.py",
   "paired_evaluation_report": "evaluation/paired_report.py",
@@ -60,5 +61,6 @@
   "dataset_export_sha256": "e5431734f1e46068a109a7c22a1b6113d8a7c237b2142b1bae421093f1958a61",
   "dataset_export_source_library_id": "libfile_8f89f9c58b1881919cbed62aec81d2fc",
   "dataset_canonical_content_sha256": "a42e4cf128d0178bb9aff7e837702c4dcf0a6c918759fa658e40998f0acec707",
-  "dataset_audit": "training/adaption_export_audit_2026-12-04.json"
+  "dataset_audit": "training/adaption_export_audit_2026-12-04.json",
+  "dataset_targeted_review": "training/adaption_export_review_2026-12-04_1810.json"
 }
