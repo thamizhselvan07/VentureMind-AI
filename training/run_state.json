@@ -12,7 +12,7 @@
   "reported_row_count": 1000,
   "reported_processed_rows": 1000,
   "successor_dataset_ids": [],
-  "last_checked_at": "2026-12-04T20:06:18.467289+05:30",
+  "last_checked_at": "2026-12-04T22:08:34.075080+05:30",
   "training_runs_found": 1,
   "preflight": null,
   "blockers": [
@@ -32,7 +32,7 @@
     "reviewed": 0,
     "total": 1000
   },
-  "last_status_report": "training/status/2026-12-04_2005_IST.md",
+  "last_status_report": "training/status/2026-12-04_2205_IST.md",
   "evaluation_scorer_version": "finance-structure-v4",
   "human_review_report_version": "human-review-v1",
   "final_source_candidates": {
@@ -48,8 +48,8 @@
       "evaluation/final_candidates/msme_registration_target_v1.json",
       "evaluation/final_candidates/trai_subscription_scope_v1.json"
     ],
-    "lexical_overlap_report": "evaluation/final_candidates/overlap_review_2026-12-04.json",
-    "lexical_overlap_scope": "Prior report covers registry v2 and MSME packet only; new TRAI packet overlap pending."
+    "lexical_overlap_report": "evaluation/final_candidates/overlap_review_2026-12-04_2205.json",
+    "lexical_overlap_scope": "Registry v3 and both MSME/TRAI packets; 34 lexical probes across 1000 recovered export rows, zero hits. Semantic/family independence not established."
   },
   "comparison_metadata_check": "evaluation/check_comparison.py",
   "paired_evaluation_report": "evaluation/paired_report.py",
@@ -66,5 +66,6 @@
   "dataset_audit": "training/adaption_export_audit_2026-12-04.json",
   "dataset_targeted_review": "training/adaption_export_review_2026-12-04_1810.json",
   "citation_scorer_version": "citation-id-validity-v1",
-  "review_only_correction_proposal": "training/correction_candidates/row8_review_v1.json"
+  "review_only_correction_proposal": "training/correction_candidates/row8_review_v2.json",
+  "historical_pilot_error_audit": "evaluation/results/base-q4-error-audit-v1.json"
 }

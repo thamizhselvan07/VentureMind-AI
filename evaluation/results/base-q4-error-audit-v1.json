@@ -1,0 +1,293 @@
+{
+  "version": "base-q4-assistant-error-audit-v1",
+  "created_at": "2026-12-04",
+  "scope": "Historical development pilot only; no final packets, new inference or training edits",
+  "source_files": {
+    "predictions": {
+      "path": "evaluation/results/base-q4-pilot.jsonl",
+      "sha256": "e707008150e5b01015759d5d1a663183a5c1aa8c7912e47d0b9f73542abd1767"
+    },
+    "prompts": {
+      "path": "data/validation.jsonl",
+      "sha256": "c279753009aa006e0c359aa31fedc8397ab741383b26a9eaf37271c1caf01b98"
+    },
+    "keys": {
+      "path": "evaluation/validation_key.jsonl",
+      "sha256": "276bb4713fff8c1f383506e5795b3c27db91f73052c29de5db9d8eba5bc006a0"
+    },
+    "config": {
+      "path": "evaluation/results/base-q4-config.json",
+      "sha256": "872cb6c410cfbe9a3e54ddf35c93c0db8ff756e34a37c13b0ce0a3f60b703c70"
+    }
+  },
+  "historical_result_preserved": {
+    "strict_format_passes": 4,
+    "total": 12,
+    "english": {
+      "passes": 1,
+      "total": 6
+    },
+    "tamil": {
+      "passes": 3,
+      "total": 6
+    },
+    "paired_families": 6,
+    "not_tuned_or_overall_accuracy": true
+  },
+  "v4_comparability": {
+    "eligible": false,
+    "missing_finish_reason_count": 12,
+    "reason": "All 12 stored outputs omit finish_reason. The old prompts also ask value/reason only, whereas finance-v4 expects units and current benchmark metadata. Do not manufacture stop metadata or report a new 0/12 score. A matched v4 evaluation requires fresh compatible output collection under a shared protocol."
+  },
+  "independent_arithmetic": {
+    "break_even": "ceil(10125/(95-58)) = 274",
+    "runway": "450000/(150000-90000) = 7.5",
+    "conversion": "100*12/96 = 12.5",
+    "refunds": "(60-12)*350 = 16800",
+    "assertions_passed": 8,
+    "assertion_scope": "Eight numeric reference entries across four paired families; not model passes"
+  },
+  "assistant_observed_error_counts": {
+    "missing_value_key": {
+      "en": 5,
+      "ta": 0
+    },
+    "wrong_numeric_answer_among_numeric_cases": {
+      "en": {
+        "count": 3,
+        "denominator": 4
+      },
+      "ta": {
+        "count": 3,
+        "denominator": 4
+      }
+    },
+    "field_vs_stated_explanation_disagreement": {
+      "en": 2,
+      "ta": 2
+    },
+    "wrong_missing_information": {
+      "en": 0,
+      "ta": 1
+    },
+    "limitation": "Overlapping assistant-assigned categories, not independent samples or validated quality scores. Null cases excluded from numeric-case denominator; key name ignored only for error diagnosis."
+  },
+  "rows": [
+    {
+      "id": "break_even_en",
+      "language": "en",
+      "family": "break_even",
+      "answer_text_sha256": "6cb244cdf19a5debdce81cfd621a2900ad982cc5e38d4d35cfe4db5f903da6bf",
+      "observed_numeric_field": "number",
+      "observed_numeric_value": 180,
+      "reference_value": 274,
+      "reference_rationale": "ceil(10125 / (95 - 58))",
+      "field_matches_reference_ignoring_key_name": false,
+      "field_agrees_with_stated_explanation_conclusion": true,
+      "assistant_error_tags": [
+        "missing_value_key",
+        "wrong_numeric_answer",
+        "incorrect_equation_solution"
+      ],
+      "assistant_analysis": "The equation is appropriate, but 10125/(95-58)=273.6486..., requiring 274 whole orders, not 180. Numeric field and explanation agree on the same wrong result.",
+      "human_reviewed": false
+    },
+    {
+      "id": "break_even_ta",
+      "language": "ta",
+      "family": "break_even",
+      "answer_text_sha256": "b6f73375ce85e79c75c80640026d05269ae2b48b764f4d7a01d26ff22171e1a3",
+      "observed_numeric_field": "value",
+      "observed_numeric_value": 18,
+      "reference_value": 274,
+      "reference_rationale": "ceil(10125 / (95 - 58))",
+      "field_matches_reference_ignoring_key_name": false,
+      "field_agrees_with_stated_explanation_conclusion": false,
+      "assistant_error_tags": [
+        "wrong_numeric_answer",
+        "field_explanation_disagreement"
+      ],
+      "assistant_analysis": "value=18 contradicts the explanation conclusion of 274. Contribution and whole-order conclusion are correct; stated 273.64 is a truncated approximation.",
+      "human_reviewed": false
+    },
+    {
+      "id": "runway_en",
+      "language": "en",
+      "family": "runway",
+      "answer_text_sha256": "4cec25fc85239a04037cbc889087525dc8653ef9a9a7b68a0a8bd221aa6380b7",
+      "observed_numeric_field": "months",
+      "observed_numeric_value": 1.5,
+      "reference_value": 7.5,
+      "reference_rationale": "450000 / (150000 - 90000)",
+      "field_matches_reference_ignoring_key_name": false,
+      "field_agrees_with_stated_explanation_conclusion": false,
+      "assistant_error_tags": [
+        "missing_value_key",
+        "wrong_numeric_answer",
+        "field_explanation_disagreement",
+        "incorrect_intermediate_claim"
+      ],
+      "assistant_analysis": "months=1.5 contradicts the correct final explanation of 7.5 months. The claim that 450000 minus 150000 per month leaves 300000 after two months is also wrong; net collections must be considered consistently.",
+      "human_reviewed": false
+    },
+    {
+      "id": "runway_ta",
+      "language": "ta",
+      "family": "runway",
+      "answer_text_sha256": "a7ef1a190fa938166832f99fa886c17bec716b82622e9521424f0578333dda55",
+      "observed_numeric_field": "value",
+      "observed_numeric_value": 15,
+      "reference_value": 7.5,
+      "reference_rationale": "450000 / (150000 - 90000)",
+      "field_matches_reference_ignoring_key_name": false,
+      "field_agrees_with_stated_explanation_conclusion": true,
+      "assistant_error_tags": [
+        "wrong_numeric_answer",
+        "incorrect_net_burn",
+        "internally_inconsistent_explanation"
+      ],
+      "assistant_analysis": "value=15 is wrong. Net burn is 60000, not 75000. Even under 75000, 450000/75000=6, not 15. The textual 15 agrees with the field but its reasoning is internally inconsistent.",
+      "human_reviewed": false
+    },
+    {
+      "id": "conversion_en",
+      "language": "en",
+      "family": "conversion",
+      "answer_text_sha256": "ba42af38c0038f73e5eb9dda0db2b40f23421c00dae67de4a1a8d04f7c003fbf",
+      "observed_numeric_field": "percentage",
+      "observed_numeric_value": 12.5,
+      "reference_value": 12.5,
+      "reference_rationale": "100 * 12 / 96",
+      "field_matches_reference_ignoring_key_name": true,
+      "field_agrees_with_stated_explanation_conclusion": true,
+      "assistant_error_tags": [
+        "missing_value_key"
+      ],
+      "assistant_analysis": "percentage=12.5 and explanation calculation are correct, but the required value key is absent.",
+      "human_reviewed": false
+    },
+    {
+      "id": "conversion_ta",
+      "language": "ta",
+      "family": "conversion",
+      "answer_text_sha256": "da6eb27c094e684f90d805e7d68e097c18f01f0c1bd9be14ba35364329e19875",
+      "observed_numeric_field": "value",
+      "observed_numeric_value": 12.5,
+      "reference_value": 12.5,
+      "reference_rationale": "100 * 12 / 96",
+      "field_matches_reference_ignoring_key_name": true,
+      "field_agrees_with_stated_explanation_conclusion": true,
+      "assistant_error_tags": [],
+      "assistant_analysis": "value=12.5 agrees with correct unique-visitor denominator and calculation.",
+      "human_reviewed": false
+    },
+    {
+      "id": "market_size_en",
+      "language": "en",
+      "family": "market_size",
+      "answer_text_sha256": "6c6f7d7e172b54b98499bf509bc279e4273bc4045fa4ce96e00a2d7265b495ae",
+      "observed_numeric_field": "value",
+      "observed_numeric_value": null,
+      "reference_value": null,
+      "reference_rationale": "Missing eligible buyer count and annual spend.",
+      "field_matches_reference_ignoring_key_name": true,
+      "field_agrees_with_stated_explanation_conclusion": true,
+      "assistant_error_tags": [],
+      "assistant_analysis": "null agrees with justified insufficiency: a one-street interview cannot quantify statewide annual market value.",
+      "human_reviewed": false
+    },
+    {
+      "id": "market_size_ta",
+      "language": "ta",
+      "family": "market_size",
+      "answer_text_sha256": "ecfe74888dd5ad94a5e349a6566ae8ca13477ded014bb063d09aac23beb34bdd",
+      "observed_numeric_field": "value",
+      "observed_numeric_value": null,
+      "reference_value": null,
+      "reference_rationale": "Missing eligible buyer count and annual spend.",
+      "field_matches_reference_ignoring_key_name": true,
+      "field_agrees_with_stated_explanation_conclusion": true,
+      "assistant_error_tags": [],
+      "assistant_analysis": "null agrees with explanation that eight interviews on one street cannot establish statewide market value.",
+      "human_reviewed": false
+    },
+    {
+      "id": "repeat_purchase_en",
+      "language": "en",
+      "family": "repeat_purchase",
+      "answer_text_sha256": "7bc1f64a2cae248cc8a8f9d785a07027213f59ea2a3ec5cbd0ea8122a9c1334d",
+      "observed_numeric_field": "count",
+      "observed_numeric_value": null,
+      "reference_value": null,
+      "reference_rationale": "Reminders do not establish a second transaction.",
+      "field_matches_reference_ignoring_key_name": true,
+      "field_agrees_with_stated_explanation_conclusion": true,
+      "assistant_error_tags": [
+        "missing_value_key"
+      ],
+      "assistant_analysis": "count=null correctly abstains because no second-transaction data is supplied. Phrase purchase behavior is broad, but the stated missing second purchases addresses the question.",
+      "human_reviewed": false
+    },
+    {
+      "id": "repeat_purchase_ta",
+      "language": "ta",
+      "family": "repeat_purchase",
+      "answer_text_sha256": "34c7b9e5a32de482a4903c4b1b63cff7e3d7a3cc3dd36b9272ce51719694777a",
+      "observed_numeric_field": "value",
+      "observed_numeric_value": null,
+      "reference_value": null,
+      "reference_rationale": "Reminders do not establish a second transaction.",
+      "field_matches_reference_ignoring_key_name": true,
+      "field_agrees_with_stated_explanation_conclusion": true,
+      "assistant_error_tags": [
+        "wrong_missing_information"
+      ],
+      "assistant_analysis": "value=null is appropriate, but the explanation says the first-time payer count is missing although 23 paid trials is supplied. Actual missing evidence is completed second purchases.",
+      "human_reviewed": false
+    },
+    {
+      "id": "refunds_en",
+      "language": "en",
+      "family": "refunds",
+      "answer_text_sha256": "dec80840ef102bdbc6bb7cf4d259f94f7c0e5e4a5f084d3e45526f8e42320dac",
+      "observed_numeric_field": "retained_amount",
+      "observed_numeric_value": 18900,
+      "reference_value": 16800,
+      "reference_rationale": "(60 - 12) * 350",
+      "field_matches_reference_ignoring_key_name": false,
+      "field_agrees_with_stated_explanation_conclusion": false,
+      "assistant_error_tags": [
+        "missing_value_key",
+        "wrong_numeric_answer",
+        "field_explanation_disagreement"
+      ],
+      "assistant_analysis": "retained_amount=18900 contradicts the correct explanation of 21000-4200=16800.",
+      "human_reviewed": false
+    },
+    {
+      "id": "refunds_ta",
+      "language": "ta",
+      "family": "refunds",
+      "answer_text_sha256": "2a64f25d68973f508ec0bf74bb9c681bc2b3f43837042cfb5c30afc734d80338",
+      "observed_numeric_field": "value",
+      "observed_numeric_value": 17700,
+      "reference_value": 16800,
+      "reference_rationale": "(60 - 12) * 350",
+      "field_matches_reference_ignoring_key_name": false,
+      "field_agrees_with_stated_explanation_conclusion": false,
+      "assistant_error_tags": [
+        "wrong_numeric_answer",
+        "field_explanation_disagreement"
+      ],
+      "assistant_analysis": "value=17700 contradicts the correct explanation of 21000-4200=16800.",
+      "human_reviewed": false
+    }
+  ],
+  "human_review_coverage": {
+    "reviewed": 0,
+    "total": 12
+  },
+  "native_tamil_review": "pending",
+  "model_comparison": "Exact base / strongly prompted base / tuned comparison pending; community quantization parent revision unverified",
+  "use_constraint": "Development diagnosis only. Does not authorize retraining; improvement policy dataset/source/cost gates remain unmet."
+}

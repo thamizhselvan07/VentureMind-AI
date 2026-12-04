@@ -1,0 +1,147 @@
+{
+  "version": "row8-review-only-correction-v2",
+  "created_at": "2026-12-04",
+  "status": "review_only_not_training_ready",
+  "dataset_id": "b4514dcf-d90e-496b-9703-3b1a5482f631",
+  "dataset_version": "VentureMind Business Research TA v1",
+  "parent_run": "d7fb4b0f-95c4-4aba-92d1-f7d10384875b",
+  "export_line_1based": 8,
+  "export_raw_sha256": "e5431734f1e46068a109a7c22a1b6113d8a7c237b2142b1bae421093f1958a61",
+  "parent_row_canonical_sha256": "74f66c2d172dd83f2a8b7c96ebe598cbedc1bf34043ad18c72ca2853cb16867e",
+  "proposed_row_canonical_sha256": "88761d74d5950825e1362c9ab1ffd0ad4966254c309046dbfd30c6a3e854201f",
+  "provenance": {
+    "artifact": "Recovered dataset_export.jsonl from archive libfile_8f89f9c58b1881919cbed62aec81d2fc; not fresh service export",
+    "source_type": "Hypothetical evidence supplied in the original row",
+    "source_ids": [
+      "HYP-MKT-01",
+      "HYP-MKT-03"
+    ],
+    "source_basis": "Price 120 is a scenario assumption informed by average spend, not established willingness to pay. Fixed costs 65000/month and summer COGS 50% are hypothetical supplied figures. Thirty operating days is an explicit scenario assumption. V2 corrects interpretation of HYP-MKT-01 and removes commission figures absent from all supplied excerpts. d is an explicitly unknown additional per-order cost, not an external market estimate.",
+    "external_verification": "unavailable; no real-world market claim or independently sourced factual example added",
+    "prior_review": "training/adaption_export_review_2026-12-04_1810.json",
+    "grounding_status": "Scenario-grounded only; not independently source-backed and not training-ready."
+  },
+  "changes": [
+    {
+      "id": "daily_integer_target",
+      "column": "enhanced_completion",
+      "before": "   *   தினசரி இலக்கு: 1084 / 30 ≈ **36 ஆர்டர்கள்/நாள்**.",
+      "after": "   *   தினசரி இலக்கு (30 நாட்கள்): மாதத்திற்கு குறைந்தது **1,084 ஆர்டர்கள்** தேவை. ஒவ்வொரு நாளும் ஒரே முழு எண்ணிக்கையிலான ஆர்டர்களை இலக்காக வைத்தால், ceil(1084 / 30) = **37 ஆர்டர்கள்/நாள்**. 36 × 30 = 1,080 ஆர்டர்கள் மட்டுமே; 1,080 × ₹60 − ₹65,000 = **−₹200**, எனவே தினமும் 36 ஆர்டர்கள் போதாது. இந்தக் கணக்கு கொடுக்கப்பட்ட செலவுகளை மட்டுமே உள்ளடக்கியது; குறிப்பிடப்படாத டெலிவரி செலவு இதில் சேர்க்கப்படவில்லை.",
+      "rationale": "Whole-order daily target must not round below the monthly threshold. This changes explanation and decision guidance, not an arbitrary numerical variant."
+    },
+    {
+      "id": "selling_price_term_1",
+      "column": "enhanced_completion",
+      "before": "*   வினைல் விலை (Selling Price - SP):",
+      "after": "*   விற்பனை விலை (Selling Price - SP):",
+      "rationale": "Correct the Tamil term for selling price in each unique context; native Tamil approval pending."
+    },
+    {
+      "id": "selling_price_term_2",
+      "column": "enhanced_completion",
+      "before": "*   வினைல் விலை (SP): ₹120\n",
+      "after": "*   விற்பனை விலை (SP): ₹120\n",
+      "rationale": "Correct the Tamil term for selling price in each unique context; native Tamil approval pending."
+    },
+    {
+      "id": "selling_price_term_3",
+      "column": "enhanced_completion",
+      "before": "*   வினைல் விலை (SP): ₹120 (மாறாது எனக் கருதினால்)",
+      "after": "*   விற்பனை விலை (SP): ₹120 (மாறாது எனக் கருதினால்)",
+      "rationale": "Correct the Tamil term for selling price in each unique context; native Tamil approval pending."
+    },
+    {
+      "id": "observed_spend_not_willingness_ceiling",
+      "column": "enhanced_completion",
+      "before": "Source HYP-MKT-01 படி, வாடிக்கையாளர்கள் சராசரியாக ₹120 மட்டுமே செலவிடத் தயாராக உள்ளனர். ஆனால் Source HYP-MKT-02 படி, போட்டியாளரான 'GreenBowl Foods' சராசரியாக ₹180-க்கு விற்கிறது. இது ஒரு பெரிய இடைவெளி. உங்கள் விலை ₹120-ஆ இருந்தால், லாபம் குறையலாம்; ₹180-ஆ இருந்தால், வாடிக்கையாளர்கள் வரமாட்டார்கள் என்ற அச்சம் உள்ளது.",
+      "after": "Source HYP-MKT-01 கூறுவது ஆய்வில் பதிவான சராசரி மதிய உணவுச் செலவு ₹120 என்பதே; அது வாடிக்கையாளர்கள் செலுத்தத் தயாராக இருக்கும் அதிகபட்ச விலை அல்ல. Source HYP-MKT-02 போட்டியாளரின் சராசரி ஆர்டர் மதிப்பை ₹180 எனக் கூறுகிறது. வெவ்வேறு வாடிக்கையாளர் குழுக்கள், உணவின் அளவு அல்லது ஆர்டர் அமைப்பு இருக்கலாம்; எனவே இந்த இரண்டு சராசரிகள் மட்டும் நேரடி முரண்பாட்டை நிரூபிக்கவில்லை. உங்கள் உணவுக்கு ₹120 அல்லது ₹180 செலுத்தும் விருப்பம் என்ன என்பதைத் தனியாகச் சோதிக்க வேண்டும்.",
+      "rationale": "Preserve reported averages but remove unobserved willingness-to-pay ceiling and distinguish differing measurement populations."
+    },
+    {
+      "id": "price_is_scenario_assumption",
+      "column": "enhanced_completion",
+      "before": "வாடிக்கையாளர் தயார் நிலை ₹120 (Source HYP-MKT-01). போட்டியாளர் விலை ₹180 என்பது நமக்கு உடனடி வாடிக்கையாளர்களை ஈர்க்க கடினமாக இருக்கலாம், எனவே பாதுகாப்பான விலை ₹120 என எடுத்துக்கொள்கிறோம்.",
+      "after": "கணக்கீட்டிற்காக ₹120 என அனுமானிக்கிறோம். இது Source HYP-MKT-01-இல் உள்ள சராசரி செலவை அடிப்படையாகக் கொண்ட சோதனை விலை மட்டுமே; வாடிக்கையாளர்கள் இந்த விலையை ஏற்றுக்கொள்வார்கள் என்பதற்கான ஆதாரமோ பாதுகாப்பான விலை என்ற உறுதியோ இல்லை.",
+      "rationale": "Retain the same arithmetic inputs while explicitly separating scenario price from willingness to pay."
+    },
+    {
+      "id": "remove_unsourced_commission_rate",
+      "column": "enhanced_completion",
+      "before": "*குறிப்பு: டெலிவரி கமிஷன் (சுமார் 20-25%) இதில் சேர்க்கப்படவில்லை. அதைச் சேர்த்தால் பிரேக்-ஈவன் புள்ளி மிகவும் உயரும். இது ஒரு பெரிய ஆபத்து.*",
+      "after": "*குறிப்பு: டெலிவரி செலவு அல்லது கமிஷன் விகிதம் கொடுக்கப்பட்ட ஆதாரங்களில் இல்லை; மேலே உள்ள கணக்கில் அது சேர்க்கப்படவில்லை. ஒரு ஆர்டருக்கான கூடுதல் டெலிவரி செலவை d ரூபாய் எனக் கொண்டால், கோடைக்காலப் பங்களிப்பு ₹60 − d. d < ₹60 எனில், மாதாந்திர பிரேக்-ஈவன் இலக்கு ceil(65000 / (60 − d)); d ≥ ₹60 எனில், இந்த விலை மற்றும் செலவு அனுமானங்களில் எந்த நேர்ம முழு ஆர்டர் எண்ணிக்கையாலும் நிலையான செலவை ஈடுசெய்ய முடியாது. உண்மையான கட்டண விவரத்தைப் பெற்று மீண்டும் கணக்கிட வேண்டும்.*",
+      "rationale": "Remove unsupported external 20–25% assertion; express missing cost as an explicit variable with positive-contribution boundary."
+    },
+    {
+      "id": "remove_arabic_token_and_unsupported_profit_inference",
+      "column": "enhanced_completion",
+      "before": "*   **லாபத்திற்கு உத்தரவாதம் இலை (No Guaranteed Profit):** மேலே உள்ள கணக்கீடுகளில் டெலிவரி கமிஷன் சேர்க்கப்படவில்லை. اگر டெலிவரி கமிஷன் 25% என்றால், உங்கள் லாபம் பூஜ்ஜியமாகிவிடும் அல்லது நஷ்டம் வரலாம். இது மிகப்பெரிய ஆபத்து.",
+      "after": "*   **லாபத்திற்கு உத்தரவாதம் இல்லை (No Guaranteed Profit):** டெலிவரி செலவு, உண்மையான விற்பனை அளவு மற்றும் குறிப்பிடப்படாத பிற செலவுகள் தெரியவில்லை. ஆகவே நிகர லாபத்தை உறுதி செய்ய முடியாது. மேலே உள்ள d கணக்கு ஒரு நிபந்தனைச் சூத்திரம் மட்டுமே; அது சந்தையில் நிலவும் கட்டணம் அல்ல.",
+      "rationale": "Remove unrequested Arabic token and unsupported commission/profit assertion; retain justified uncertainty without importing market facts."
+    }
+  ],
+  "independent_decimal_calculation": {
+    "assumed_price": "120",
+    "summer_cogs_fraction": "0.50",
+    "unit_contribution": "60",
+    "monthly_fixed_cost": "65000",
+    "days": "30",
+    "monthly_minimum": "ceil(65000 / 60) = 1084",
+    "uniform_daily_minimum": "ceil(1084 / 30) = 37",
+    "profit_at_36_per_day": "36 * 30 * 60 - 65000 = -200",
+    "profit_at_monthly_minimum": "1084 * 60 - 65000 = 40",
+    "profit_at_37_per_day": "37 * 30 * 60 - 65000 = 1600",
+    "scope": "Only stated costs; equal daily integer target is sufficient, not necessary on each individual day if monthly total is met.",
+    "delivery_cost_boundary": "d=0: monthly minimum1084; hypothetical d=30: ceil(65000/30)=2167; d>=60: no positive contribution to cover positive fixed cost. The d=30 case is a synthetic arithmetic check, not a proposed factual cost."
+  },
+  "validation": {
+    "command": "python training/correction_candidates/validate_row8_v2.py EXPORT_JSONL",
+    "checks": [
+      "Raw export SHA256",
+      "Canonical parent row SHA256",
+      "Each before snippet matches exactly once",
+      "After snippets absent before replacement",
+      "Full reverse patch restores original row",
+      "Prompt untouched",
+      "Proposed row SHA256",
+      "Independent Decimal ceiling/profit calculations",
+      "Original export bytes unchanged",
+      "All v1 replacements retained",
+      "No unsupported 20-25% or 25% commission assertions remain",
+      "No Arabic-script token remains",
+      "Conditional delivery-cost boundary checks"
+    ],
+    "result": "passed"
+  },
+  "preservation": "Eight scoped replacements in one completion, including all four v1 changes; prompt and other text preserved in memory. No edited training row written.",
+  "changed_training_rows": [],
+  "proposed_row_count": 1,
+  "human_reviewed_rows": 0,
+  "native_tamil_review": "pending",
+  "measured_tuned_development_errors": "unavailable; proposals respond to observed dataset defects only",
+  "intended_metric": "Future matched development arithmetic/explanation agreement and Tamil terminology; no measured improvement",
+  "known_remaining_row_defects": [
+    "Other competitor/market-demand inferences and experiment quality require full review; not all unsupported conclusions in the row are resolved.",
+    "The conclusion still asserts demand more strongly than hypothetical preference data support.",
+    "Source-claim wording and natural Tamil require independent human review."
+  ],
+  "unmet_prerequisites": [
+    "Full row source/provenance and quality review",
+    "Native Tamil human review",
+    "Matched checkpoint development evaluation and actual measured errors",
+    "Semantic/family leakage review",
+    "Substantive approved dataset revision preserving clean examples",
+    "Verified billing and spend quote preserving proposed 125-credit reserve"
+  ],
+  "new_training_authorized": false,
+  "cost": "No paid operation; future training quote unavailable",
+  "release_quality_passed": false,
+  "final_test_accessed": false,
+  "supersedes_proposal": "training/correction_candidates/row8_review_v1.json",
+  "resolved_documented_defect_types": [
+    "daily_integer_target",
+    "tamil_terminology",
+    "unsupported_external_number",
+    "source_entailment_average_spend",
+    "unrequested_script"
+  ]
+}

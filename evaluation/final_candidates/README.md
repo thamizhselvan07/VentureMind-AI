@@ -1,6 +1,6 @@
 # Current candidate status (2026-12-04)
 
-Registry v3 contains four source records and four English/Tamil candidate prompts across two families (MSME and TRAI). All remain unfrozen, prohibited from training including translations/paraphrases, and pending independent/human Tamil/reuse review. The prior overlap report identifies registry v2 and the MSME packet by hash; it does not cover the new TRAI packet. The historical notes below describe the initial registry and are not current counts.
+Registry v3 contains four source records and four English/Tamil candidate prompts across two families (MSME and TRAI). All remain unfrozen, prohibited from training including translations/paraphrases, and pending independent/human Tamil/reuse review. The 22:05 overlap report identifies registry v3 and both packets by hash: 34 lexical probes across all 1,000 recovered export rows had zero hits. This does not clear semantic, translation or family leakage. The older report is preserved with its narrower scope. The historical notes below describe the initial registry and are not current counts.
 
 # Independent final-evaluation source candidates
 
