@@ -12,7 +12,7 @@
   "reported_row_count": 1000,
   "reported_processed_rows": 1000,
   "successor_dataset_ids": [],
-  "last_checked_at": "2026-12-04T22:08:34.075080+05:30",
+  "last_checked_at": "2026-12-05T00:15:00.760978+05:30",
   "training_runs_found": 1,
   "preflight": null,
   "blockers": [
@@ -32,7 +32,7 @@
     "reviewed": 0,
     "total": 1000
   },
-  "last_status_report": "training/status/2026-12-04_2205_IST.md",
+  "last_status_report": "training/status/2026-12-05_0015_IST.md",
   "evaluation_scorer_version": "finance-structure-v4",
   "human_review_report_version": "human-review-v1",
   "final_source_candidates": {
@@ -49,7 +49,10 @@
       "evaluation/final_candidates/trai_subscription_scope_v1.json"
     ],
     "lexical_overlap_report": "evaluation/final_candidates/overlap_review_2026-12-04_2205.json",
-    "lexical_overlap_scope": "Registry v3 and both MSME/TRAI packets; 34 lexical probes across 1000 recovered export rows, zero hits. Semantic/family independence not established."
+    "lexical_overlap_scope": "Registry v3 and both MSME/TRAI packets; 34 lexical probes across 1000 recovered export rows, zero hits. Semantic/family independence not established.",
+    "additional_unregistered_source_candidates": [
+      "evaluation/final_candidates/business_source_candidate_v1.json"
+    ]
   },
   "comparison_metadata_check": "evaluation/check_comparison.py",
   "paired_evaluation_report": "evaluation/paired_report.py",
@@ -64,7 +67,7 @@
   "dataset_export_source_library_id": "libfile_8f89f9c58b1881919cbed62aec81d2fc",
   "dataset_canonical_content_sha256": "a42e4cf128d0178bb9aff7e837702c4dcf0a6c918759fa658e40998f0acec707",
   "dataset_audit": "training/adaption_export_audit_2026-12-04.json",
-  "dataset_targeted_review": "training/adaption_export_review_2026-12-04_1810.json",
+  "dataset_targeted_review": "training/adaption_export_review_2026-12-05_0015.json",
   "citation_scorer_version": "citation-id-validity-v1",
   "review_only_correction_proposal": "training/correction_candidates/row8_review_v2.json",
   "historical_pilot_error_audit": "evaluation/results/base-q4-error-audit-v1.json"

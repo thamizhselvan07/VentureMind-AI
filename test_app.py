@@ -1,5 +1,6 @@
 import unittest
-from app import checked_answer
+import json
+from app import checked_answer, compose_evidence, load_catalog
 
 
 def response(text, finish="stop"):
@@ -34,6 +35,44 @@ class EvidenceBoundaryTests(unittest.TestCase):
         for text in ("", "  ", None):
             with self.subTest(text=text), self.assertRaises(ValueError):
                 checked_answer(response(text), "")
+
+
+class CatalogEvidenceTests(unittest.TestCase):
+    def setUp(self):
+        self.catalog = [dict(id="S1", title="Historical source", publisher="Fixture",
+                             url="https://example.org/source", accessed="2020-01-01",
+                             published=None, evidence="A historical definition.",
+                             limitation="Does not measure demand.", terms="Attribute fixture.",
+                             use="reference only", extra_provenance={"revision": "v1"})]
+
+    def test_no_implicit_selection(self):
+        self.assertEqual(compose_evidence("user evidence", [], self.catalog), "user evidence")
+        self.assertEqual(compose_evidence("", [], self.catalog), "")
+
+    def test_selected_records_preserve_all_metadata(self):
+        payload = json.loads(compose_evidence("Tamil தமிழ்", ["S1"], self.catalog))
+        self.assertEqual(payload["selected_catalog_records"], self.catalog)
+        self.assertEqual(payload["manual_evidence"], "Tamil தமிழ்")
+        self.assertIn("no live search", payload["catalog_status"])
+        self.assertIn("Reference-only", payload["catalog_status"])
+
+    def test_unknown_or_duplicate_selection_rejected(self):
+        for selection in (["FTSRC-UNSELECTED"], ["S1", "S1"]):
+            with self.subTest(selection=selection), self.assertRaises(ValueError):
+                compose_evidence("", selection, self.catalog)
+
+    def test_only_selected_urls_are_allowed(self):
+        combined = compose_evidence("", ["S1"], self.catalog)
+        answer = "See https://example.org/source"
+        self.assertEqual(checked_answer(response(answer), combined), answer)
+        with self.assertRaises(ValueError):
+            checked_answer(response(answer), compose_evidence("", [], self.catalog))
+
+    def test_app_catalog_has_provenance_and_no_final_sources(self):
+        records = load_catalog()
+        self.assertTrue(records)
+        self.assertTrue(all(not row["id"].startswith("FTSRC-") for row in records))
+        self.assertTrue(all("terms" in row and "limitation" in row and "accessed" in row for row in records))
 
 
 if __name__ == "__main__":

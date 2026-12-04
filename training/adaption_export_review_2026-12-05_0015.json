@@ -1,0 +1,124 @@
+{
+  "version": "adaption-export-targeted-review-v3",
+  "dataset_id": "b4514dcf-d90e-496b-9703-3b1a5482f631",
+  "dataset_version": "VentureMind Business Research TA v1",
+  "parent_training_run": "d7fb4b0f-95c4-4aba-92d1-f7d10384875b",
+  "export_source": "Recovered historical dataset_export.jsonl from libfile_8f89f9c58b1881919cbed62aec81d2fc; not fresh service export",
+  "row_count": 1000,
+  "raw_sha256": "e5431734f1e46068a109a7c22a1b6113d8a7c237b2142b1bae421093f1958a61",
+  "canonical_content_sha256": "a42e4cf128d0178bb9aff7e837702c4dcf0a6c918759fa658e40998f0acec707",
+  "review": {
+    "assistant_fully_read_rows": [
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "selection": "Five consecutive additional rows, nonrandom targeted review; full prompt and completion read",
+    "human_reviewed_rows": 0,
+    "human_review_denominator": 1000,
+    "native_tamil_review": "pending",
+    "final_packets_accessed": false,
+    "coverage_limitation": "Not exhaustive native-language or provenance review; not a dataset-wide error rate"
+  },
+  "row_references": [
+    {
+      "export_line_1based": 10,
+      "canonical_row_sha256": "4c6f207ae1beea9b90714510cd9a954b3cf816f02752690ae307ae907a4f2fe7"
+    },
+    {
+      "export_line_1based": 11,
+      "canonical_row_sha256": "93014a38ef0efb0b7ad5a5427592cf48200a5ec8b9e8228a5b01980171293ffa"
+    },
+    {
+      "export_line_1based": 12,
+      "canonical_row_sha256": "b66032dadfbfeb56b9578fd0a7d07b7ab17340d6f9b48d612529c8bd7a69b2ff"
+    },
+    {
+      "export_line_1based": 13,
+      "canonical_row_sha256": "92152154509e4aa080d4de513ebbf0462c00ca60287daca49c7312bdf1030d93"
+    },
+    {
+      "export_line_1based": 14,
+      "canonical_row_sha256": "a7e02fc94effc2fc9814a34273afec4c2d9c1ccd92097c384ee423576eac3ba5"
+    }
+  ],
+  "findings": [
+    {
+      "export_line_1based": 10,
+      "canonical_row_sha256": "4c6f207ae1beea9b90714510cd9a954b3cf816f02752690ae307ae907a4f2fe7",
+      "type": "unsupported_competitor_advantage",
+      "exact_completion_excerpt": "Traditional wholesalers offer convenience, whereas this system offers a price advantage.",
+      "finding": "The completion first labels the supplied 20% savings an unverified assumption, but later asserts the proposed system offers a price advantage without retaining that condition. No wholesaler convenience evidence is supplied.",
+      "correction_direction": "Keep both competitor propositions as hypotheses; obtain comparable delivered-price and service evidence."
+    },
+    {
+      "export_line_1based": 11,
+      "canonical_row_sha256": "93014a38ef0efb0b7ad5a5427592cf48200a5ec8b9e8228a5b01980171293ffa",
+      "type": "unsupported_affordability_comparison",
+      "exact_completion_excerpt": "While practically more affordable than informal moneylenders",
+      "finding": "No informal lender prices, repayment terms or borrower income/cash flow are supplied. Relative affordability cannot be established from the supplied loan figures.",
+      "correction_direction": "Remove the comparator claim and condition affordability on repayment schedule and borrower cash flow."
+    },
+    {
+      "export_line_1based": 11,
+      "canonical_row_sha256": "93014a38ef0efb0b7ad5a5427592cf48200a5ec8b9e8228a5b01980171293ffa",
+      "type": "unstated_cashflow_schedule",
+      "exact_completion_excerpt": "(₹9,000 / ₹98,000) × 100 = **9.18%**",
+      "finding": "The arithmetic is valid for the assumed one-year scenario if the fee is deducted upfront and principal plus interest are repaid at year end. Only the one-year tenure is explicitly labeled an assumption; instalment timing or declining balance would require a different cash-flow calculation.",
+      "correction_direction": "State fee timing and single maturity payment assumptions; request the schedule before calling this the actual effective rate."
+    },
+    {
+      "export_line_1based": 12,
+      "canonical_row_sha256": "b66032dadfbfeb56b9578fd0a7d07b7ab17340d6f9b48d612529c8bd7a69b2ff",
+      "type": "missing_evidence_treated_as_negative",
+      "exact_completion_excerpt": "Competitor B's cheaper, uninsured rate [ID: C2].",
+      "finding": "C2 states price and frequent power cuts, not insurance status. The response itself correctly identifies insurance as missing, then wrongly describes B as uninsured.",
+      "correction_direction": "Say insurance status unknown; verify policy and coverage rather than interpreting omission as absence."
+    },
+    {
+      "export_line_1based": 13,
+      "canonical_row_sha256": "92152154509e4aa080d4de513ebbf0462c00ca60287daca49c7312bdf1030d93",
+      "type": "profit_label_exceeds_cost_scope",
+      "exact_completion_excerpt": "**Net Profit (நிகர லாபம்):** ₹510 - ₹200 = **₹310 per kg raw**.",
+      "finding": "₹310 subtracts only raw-bean cost from revenue. Other variable and fixed costs are missing, acknowledged later; calling this net profit is inconsistent with that scope.",
+      "correction_direction": "Label ₹310 surplus before other costs, and abstain from net-profit claims until all relevant costs are known."
+    },
+    {
+      "export_line_1based": 14,
+      "canonical_row_sha256": "a7e02fc94effc2fc9814a34273afec4c2d9c1ccd92097c384ee423576eac3ba5",
+      "type": "wrong_positive_contribution_boundary",
+      "exact_completion_excerpt": "if actual Variable Cost exceeds ₹22, the business cannot break even at ₹40.",
+      "finding": "₹22 is the contribution at assumed ₹18 cost, not the maximum viable variable cost. With price ₹40 and fixed cost ₹150000, positive contribution remains whenever variable cost is below ₹40. At ₹23 cost, contribution is ₹17 and the mathematical break-even minimum is 8824 packs, assuming that sales volume is achievable.",
+      "correction_direction": "Use variable cost >= ₹40 as the nonpositive-contribution boundary for this model; distinguish mathematical break-even from demand feasibility."
+    },
+    {
+      "export_line_1based": 14,
+      "canonical_row_sha256": "a7e02fc94effc2fc9814a34273afec4c2d9c1ccd92097c384ee423576eac3ba5",
+      "type": "pilot_budget_assumption_gap",
+      "exact_completion_excerpt": "**Total:** ₹5,000",
+      "finding": "The proposed 200 small sample packs budget only ₹2000 for raw materials plus ₹3000 stall/printing. If the previously assumed ₹18 full-pack variable cost applied, total would be ₹6600. Smaller samples may cost less, but their size, complete cost and reconciliation with the ₹18 assumption are unspecified, so the cap is not validated.",
+      "correction_direction": "State sample size and all-in sample cost, obtain quotes and enforce the ₹5000 cap; do not treat the full-pack ₹18 assumption as automatically applicable to smaller samples."
+    }
+  ],
+  "independent_calculations": {
+    "row10_conditional_annual_members": "240",
+    "row11_bullet_net_proceeds_rate_percent": "9.183673469387755102040816327",
+    "row12_conditional_payback_months": "150",
+    "row13_yield": "0.85",
+    "row13_revenue": "510",
+    "row13_surplus_before_other_costs": "310",
+    "row13_conditional_budget_recovery_whole_kg": "1936",
+    "row14_at_price40_cost18_minimum": "6819",
+    "row14_at_price25_cost18_minimum": "21429",
+    "row14_counterexample_price40_cost23_minimum": "8824",
+    "row14_pilot_if_full_pack_cost_applied": "6600"
+  },
+  "provenance": "Two-column export supplies scenario labels and excerpts but no externally verified source lineage. No external market/financial claim has been verified here.",
+  "leakage": "No new semantic/family leakage clearance. No final packets accessed.",
+  "changed_training_rows": [],
+  "measured_model_accuracy": "unavailable; this is dataset inspection, not model inference",
+  "retraining_prerequisites_satisfied": false,
+  "release_quality_passed": false
+}

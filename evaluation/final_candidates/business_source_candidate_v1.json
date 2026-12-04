@@ -1,0 +1,74 @@
+{
+  "version": "business-source-candidate-v1",
+  "source_id": "FTSRC-SHOPIFY-FY2024",
+  "status": "source_candidate_not_frozen",
+  "split_intent": "final_test_candidate",
+  "note": "Standalone reservation; not yet incorporated into sources.json or authored into a prompt packet.",
+  "training_use": "prohibited_including_answers_translations_and_paraphrases",
+  "publisher": "Shopify Inc.",
+  "source_type": "Company-issued historical financial results release",
+  "publication_date": "2025-02-11",
+  "retrieved_at": "2026-12-05",
+  "url": "https://www.shopify.com/investors/press-releases/shopify-merchant-success-powers-q4-outperformance-across-both-top-and-bottom-line",
+  "locator": "Selected Business Performance Information, annual columns; Condensed Consolidated Statements of Cash Flows; Free Cash Flow Reconciliation",
+  "reference_period": "Years ended December 31, 2024 and December 31, 2023",
+  "unit": "USD millions",
+  "facts": {
+    "gmv": {
+      "2024": 292275,
+      "2023": 235910
+    },
+    "revenue": {
+      "2024": 8880,
+      "2023": 7060
+    },
+    "operating_cash_flow": {
+      "2024": 1616,
+      "2023": 944
+    },
+    "capital_expenditures_cash_outflow": {
+      "2024": 19,
+      "2023": 39
+    },
+    "free_cash_flow": {
+      "2024": 1597,
+      "2023": 905
+    }
+  },
+  "scope": "Company-wide reported metrics, not estimates of Chennai merchant demand or an individual merchant’s profit.",
+  "limitations": [
+    "GMV and Shopify revenue are different quantities; their ratio alone does not establish a merchant commission rate.",
+    "Free cash flow is a company-defined non-GAAP measure; preserve its reconciliation and distinguish it from net income.",
+    "Historical aggregate company results do not demonstrate local willingness to pay or future performance.",
+    "This primary source adds a corporate reporting method; it is company self-reporting, not independent validation of management assertions."
+  ],
+  "verification": {
+    "opened_official_source": true,
+    "web_source_ref": "turn989463223view0",
+    "locators_observed": {
+      "date_and_period": "lines 99–105",
+      "annual_gmv_revenue_fcf": "lines 110–126",
+      "operating_cash_flow_and_capex": "lines 300–302",
+      "non_gaap_reconciliation": "lines 323–334"
+    },
+    "raw_source_bytes_sha256": null,
+    "snapshot_status": "Opened HTML extraction; original byte snapshot not preserved.",
+    "quality": "Facts transcribed from opened primary source; no model predictions or final answers created."
+  },
+  "review": {
+    "training_overlap": "pending",
+    "semantic_family_leakage": "pending",
+    "human_content": "pending",
+    "tamil": "pending",
+    "reuse_license": "pending"
+  },
+  "candidate_capabilities": [
+    "metric scope",
+    "unit consistency",
+    "cash-flow reconciliation",
+    "justified abstention"
+  ],
+  "final_prompts_authored": 0,
+  "freeze_approved": false,
+  "independence_established": false
+}
