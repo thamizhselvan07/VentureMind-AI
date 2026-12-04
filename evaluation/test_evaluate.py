@@ -36,6 +36,19 @@ class FinanceScoring(unittest.TestCase):
                 self.assertFalse(evaluate.finance_pass(answer, dict(value=12,unit="INR"),"stop"))
         self.assertFalse(evaluate.finance_pass(json.dumps(valid),dict(value=12,unit="INR"),"length"))
 
+    def test_exact_decimal_values_and_completion_status(self):
+        key = dict(value=12, unit="INR")
+        for numeric in ("12.0000000000000001", "11.9999999999999999"):
+            answer = '{"value":' + numeric + ',"unit":"INR","reason":"fixture"}'
+            self.assertFalse(evaluate.finance_pass(answer, key, "stop"))
+        valid = '{"value":1.2e1,"unit":"INR","reason":"fixture"}'
+        self.assertTrue(evaluate.finance_pass(valid, key, "stop"))
+        for finish in (None, "length", "content_filter", "tool_calls", "unknown"):
+            with self.subTest(finish=finish):
+                self.assertFalse(evaluate.finance_pass(valid, key, finish))
+        decimal = '{"value":0.1,"unit":"INR","reason":"fixture"}'
+        self.assertTrue(evaluate.finance_pass(decimal, dict(value=0.1,unit="INR"), "stop"))
+
     def test_report_versions_denominators_and_review_preservation(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
@@ -52,7 +65,7 @@ class FinanceScoring(unittest.TestCase):
                 evaluate.score(args)
             report=json.loads(captured.getvalue())
             self.assertEqual(report["finance"],{"en":{"correct":1,"total":1},"ta":{"correct":0,"total":1}})
-            self.assertEqual(report["scorer_version"],"finance-structure-v2")
+            self.assertEqual(report["scorer_version"],"finance-structure-v3")
             for field,path in (("prompts_sha256","prompts"),("keys_sha256","keys"),("predictions_sha256","output")):
                 self.assertEqual(report[field],hashlib.sha256((root/path).read_bytes()).hexdigest())
             reviews=[json.loads(line) for line in (root/"review").read_text().splitlines()]

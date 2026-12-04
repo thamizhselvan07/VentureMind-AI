@@ -1,0 +1,280 @@
+{
+  "version": "seed-audit-v1",
+  "inspected_repository_commit": "999055b044cb4707b90cf9ecbe1826957f86dd8e",
+  "scope": "Actual repository seed and development-validation rows only. Does not inspect or verify Adaption dataset b4514dcf-d90e-496b-9703-3b1a5482f631, nor final candidates.",
+  "canonicalization": "Rows encoded as UTF-8 JSON with sorted keys, ensure_ascii=False and separators comma/colon; row hashes sorted lexicographically and joined with newline (including trailing newline) for order-invariant dataset hash. Duplicate rows retained.",
+  "files": {
+    "data/train.jsonl": {
+      "row_count": 12,
+      "raw_sha256": "c4a47cccff1c4c2246e3260cbfcbd449f01f5006e52353668da64f932d43e2b2",
+      "canonical_content_sha256": "9382a37eb1c138bed7dfaeb25e45a8be84a2be877fdf053a5af7117d16898a8d",
+      "language_labels": {
+        "en": 6,
+        "ta": 4,
+        "mixed": 2
+      },
+      "duplicate_ids": [],
+      "duplicate_canonical_rows": 0,
+      "duplicate_normalized_prompts": 0,
+      "rows": [
+        {
+          "id": "VM-SEED-001",
+          "sha256": "69ef003229c3463f7b7d3b2e1ddee8320c1605a66c42e8aeca1d173f9188da98",
+          "prompt_has_tamil_script": false,
+          "completion_has_tamil_script": false
+        },
+        {
+          "id": "VM-SEED-002",
+          "sha256": "92b00e9f1aef97e1c93e1c5795597b46628cf791184dc544c5d2875df7b1e04e",
+          "prompt_has_tamil_script": true,
+          "completion_has_tamil_script": true
+        },
+        {
+          "id": "VM-SEED-003",
+          "sha256": "3948691f516c79a0b2203e42ead3d065a6195438f0bd68117eff81f960bb8bca",
+          "prompt_has_tamil_script": true,
+          "completion_has_tamil_script": true
+        },
+        {
+          "id": "VM-SEED-004",
+          "sha256": "7a6e76f8fcdd821cbd797bbadc033c9a78bad84d96ebe577fd33bb6d53347ca2",
+          "prompt_has_tamil_script": false,
+          "completion_has_tamil_script": false
+        },
+        {
+          "id": "VM-SEED-005",
+          "sha256": "575098edd0f18f71483bb8b4c7c68eae05b62bfc50280793afa82991a1e7ed38",
+          "prompt_has_tamil_script": true,
+          "completion_has_tamil_script": true
+        },
+        {
+          "id": "VM-SEED-006",
+          "sha256": "e75e4dca32e5a5b05bb07dbd897733fc8e4397e7f78484412d2cff0ffe369d4f",
+          "prompt_has_tamil_script": false,
+          "completion_has_tamil_script": false
+        },
+        {
+          "id": "VM-SEED-007",
+          "sha256": "d8f8bf15af1add88ccaf0d1e11501994361d4b8fcc20270b20d4f88bf19d0122",
+          "prompt_has_tamil_script": true,
+          "completion_has_tamil_script": true
+        },
+        {
+          "id": "VM-SEED-008",
+          "sha256": "68ab3e97a925b8385d24b91345a7697d755cf954a316991c75fee5df0b727cd2",
+          "prompt_has_tamil_script": true,
+          "completion_has_tamil_script": true
+        },
+        {
+          "id": "VM-SEED-009",
+          "sha256": "c35d1701be0a068ee1c4cc7392a3ae1a7f0add0ddc6fadb1e5b4f872f5b60da4",
+          "prompt_has_tamil_script": true,
+          "completion_has_tamil_script": true
+        },
+        {
+          "id": "VM-SEED-010",
+          "sha256": "20eadb3b2cc272bcc2ca29944b8d9b1588bed6435e6307714991b9be313d18d0",
+          "prompt_has_tamil_script": false,
+          "completion_has_tamil_script": false
+        },
+        {
+          "id": "VM-SEED-011",
+          "sha256": "4d51d5c92e277b41d07fe53954ec2b3ab0d235225129d3681f0fca3f84a274f3",
+          "prompt_has_tamil_script": false,
+          "completion_has_tamil_script": false
+        },
+        {
+          "id": "VM-SEED-012",
+          "sha256": "de8fbd5362af8848558f11c4b185c78c35a6493b8856ecba7ce2a555be69aafc",
+          "prompt_has_tamil_script": false,
+          "completion_has_tamil_script": false
+        }
+      ]
+    },
+    "data/validation.jsonl": {
+      "row_count": 12,
+      "raw_sha256": "c279753009aa006e0c359aa31fedc8397ab741383b26a9eaf37271c1caf01b98",
+      "canonical_content_sha256": "7a345ce5dab1fab47ab01019d6b3b0525f78567c4e67ce2d75b556557c2591b3",
+      "language_labels": {
+        "en": 6,
+        "ta": 6
+      },
+      "duplicate_ids": [],
+      "duplicate_canonical_rows": 0,
+      "duplicate_normalized_prompts": 0,
+      "rows": [
+        {
+          "id": "break_even_en",
+          "sha256": "540c78b487f3f611c6b345dfb077733cbfc99f1248bcf7bcd2636d142fa3b728",
+          "prompt_has_tamil_script": false,
+          "completion_has_tamil_script": false
+        },
+        {
+          "id": "break_even_ta",
+          "sha256": "f4c27b60878b90cc819e7a4410597d9109f5e6e1f3e4485bef6ab06adb60ee75",
+          "prompt_has_tamil_script": true,
+          "completion_has_tamil_script": false
+        },
+        {
+          "id": "runway_en",
+          "sha256": "920356090b3f1f437dad99aa1d06d33c3305db3481944ef74ed0abe62ad4413a",
+          "prompt_has_tamil_script": false,
+          "completion_has_tamil_script": false
+        },
+        {
+          "id": "runway_ta",
+          "sha256": "87e3cdf2106161cc6d6d8bee4a1df9d250da424ccba5f33fa549c2c723c71c1e",
+          "prompt_has_tamil_script": true,
+          "completion_has_tamil_script": false
+        },
+        {
+          "id": "conversion_en",
+          "sha256": "ec7b0f125423f6cbfd00fd6a7ebcf9c10664d12fa0f3b8e84231aae09c052f51",
+          "prompt_has_tamil_script": false,
+          "completion_has_tamil_script": false
+        },
+        {
+          "id": "conversion_ta",
+          "sha256": "add5cabb5cd2a06736915bc6aff3eb490f998fef6c130193be4bfaa1d48cb9df",
+          "prompt_has_tamil_script": true,
+          "completion_has_tamil_script": false
+        },
+        {
+          "id": "market_size_en",
+          "sha256": "1992785398f6f94f67d30f3c3fec825e3b976f4ddf93447a31c59538da10b970",
+          "prompt_has_tamil_script": false,
+          "completion_has_tamil_script": false
+        },
+        {
+          "id": "market_size_ta",
+          "sha256": "b8670b75e8ca3a162cff7c24afa3ed853bafc0dee82fbc1ef7667d356946b016",
+          "prompt_has_tamil_script": true,
+          "completion_has_tamil_script": false
+        },
+        {
+          "id": "repeat_purchase_en",
+          "sha256": "33b6c74d1767c7306deafbd000c07d9c866da720a6903f2e41543a13c91f39da",
+          "prompt_has_tamil_script": false,
+          "completion_has_tamil_script": false
+        },
+        {
+          "id": "repeat_purchase_ta",
+          "sha256": "d52711b1d783a203bdcc616c67db27d75316eb8ea1e8075463809868e4f7bbf3",
+          "prompt_has_tamil_script": true,
+          "completion_has_tamil_script": false
+        },
+        {
+          "id": "refunds_en",
+          "sha256": "8451a51b07d367bc77a8ba7cc947161a447bc9d8af1fb4de760eae783dabf315",
+          "prompt_has_tamil_script": false,
+          "completion_has_tamil_script": false
+        },
+        {
+          "id": "refunds_ta",
+          "sha256": "6f0faa669cc58d574317ff998ee83c9f1513c85e4b1cef62219038ce4bddfcf1",
+          "prompt_has_tamil_script": true,
+          "completion_has_tamil_script": false
+        }
+      ]
+    }
+  },
+  "seed_validation_exact_normalized_prompt_overlap": [],
+  "provenance": {
+    "hypothetical_seed_rows": 10,
+    "attributed_public_definition_seed_rows": 2,
+    "attributed_row_ids": [
+      "VM-SEED-001",
+      "VM-SEED-002"
+    ],
+    "distinct_source_urls": [
+      "https://data.worldbank.org/indicator/IC.BUS.NDNS.ZS"
+    ],
+    "source_contents_retrieved_this_audit": false,
+    "source_license_verified_this_audit": false,
+    "authorship": "Dataset card identifies the 12 rows as original AI-authored instructions; no human authorship or review claimed."
+  },
+  "arithmetic_recalculation": {
+    "rows_checked": 8,
+    "rows_passed": 8,
+    "computed_values": {
+      "VM-SEED-003": [
+        2700,
+        2400,
+        300
+      ],
+      "VM-SEED-004": [
+        -10
+      ],
+      "VM-SEED-006": [
+        18000
+      ],
+      "VM-SEED-007": [
+        50000
+      ],
+      "VM-SEED-009": [
+        60000,
+        19000
+      ],
+      "VM-SEED-010": [
+        1440000,
+        432000,
+        60000
+      ],
+      "VM-SEED-011": [
+        31
+      ],
+      "VM-SEED-012": [
+        13
+      ]
+    },
+    "limitation": "Checks arithmetic in authored answers, not model predictions; row 004 depends on the explicitly flagged per-subscriber fee interpretation."
+  },
+  "quality_findings": [
+    {
+      "severity": "warning",
+      "rows": [
+        "VM-SEED-004"
+      ],
+      "finding": "Prompt calls the 70-rupee collection fee monthly but does not explicitly say per subscriber. Completion assumes per-subscriber recurrence and flags that assumption. Clarify scope in a future substantive revision before using as an unambiguous answer key."
+    },
+    {
+      "severity": "warning",
+      "rows": [
+        "VM-SEED-001",
+        "VM-SEED-002",
+        "VM-SEED-003",
+        "VM-SEED-004",
+        "VM-SEED-005",
+        "VM-SEED-006",
+        "VM-SEED-007",
+        "VM-SEED-008",
+        "VM-SEED-009",
+        "VM-SEED-010",
+        "VM-SEED-011",
+        "VM-SEED-012"
+      ],
+      "finding": "All seed completions are prose; none demonstrates the value/reason JSON response contract used by the 12 development validation prompts. This is a format-coverage gap, not evidence about the unavailable Adaption training rows."
+    },
+    {
+      "severity": "limitation",
+      "rows": [
+        "VM-SEED-001",
+        "VM-SEED-002"
+      ],
+      "finding": "Both rows paraphrase one indicator definition and form a correlated source pair. Two attributed rows do not mean two independent sources."
+    },
+    {
+      "severity": "limitation",
+      "rows": [],
+      "finding": "Zero exact normalized prompt overlap is not semantic or paraphrase leakage clearance. Full Adaption-to-development/final source-family overlap review is pending."
+    }
+  ],
+  "language_quality": {
+    "assistant_read_all_seed_rows": true,
+    "human_reviewed_rows": 0,
+    "human_tamil_fluency_review": "pending",
+    "language_script_checks": "Presence flags only; cannot establish fluency or language purity. Mixed-language rows intentionally code-switch."
+  },
+  "changed_training_rows": [],
+  "new_training_authorized_by_this_audit": false
+}

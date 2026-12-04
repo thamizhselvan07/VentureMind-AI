@@ -1,8 +1,8 @@
 {
   "dataset_id": "b4514dcf-d90e-496b-9703-3b1a5482f631",
   "dataset_status": "succeeded",
-  "verified_row_count": null,
-  "training_run_id": null,
+  "verified_row_count": 1000,
+  "training_run_id": "d7fb4b0f-95c4-4aba-92d1-f7d10384875b",
   "candidate_model": "Qwen/Qwen3.5-4B",
   "max_iterations": 1,
   "idempotency_key": "venturemind-b4514dcf-first-lora",
@@ -12,13 +12,13 @@
   "reported_row_count": 1000,
   "reported_processed_rows": 1000,
   "successor_dataset_ids": [],
-  "last_checked_at": "2026-12-04T14:10:00+05:30",
-  "training_runs_found": 0,
+  "last_checked_at": "2026-12-04T16:13:18.773833+05:30",
+  "training_runs_found": 1,
   "preflight": null,
   "blockers": [
-    "Actual dataset export unavailable through connector; browser requires sign-in; no ADAPTION_API_KEY present.",
-    "Row inspection, content hash, arithmetic/citation/Tamil checks, leakage review and Visualize findings pending.",
-    "Credit balance and training quote unavailable."
+    "Checkpoint download requires authenticated dashboard or SDK credential; connector reports availability but cannot download.",
+    "Full source provenance, semantic/family leakage, human Tamil review and Visualize row diagnostics pending.",
+    "Actual charged credits and remaining balance unavailable; recovered run record has historical zero-credit voucher quote only."
   ],
   "automated_quality": {
     "sample_rows": 100,
@@ -28,9 +28,12 @@
     "average_completion_quality": 9.36,
     "model_accuracy": false
   },
-  "human_review_coverage": null,
-  "last_status_report": "training/status/2026-12-04_1410_IST.md",
-  "evaluation_scorer_version": "finance-structure-v2",
+  "human_review_coverage": {
+    "reviewed": 0,
+    "total": 1000
+  },
+  "last_status_report": "training/status/2026-12-04_1610_IST.md",
+  "evaluation_scorer_version": "finance-structure-v3",
   "human_review_report_version": "human-review-v1",
   "final_source_candidates": {
     "version": "final-source-candidates-v2",
@@ -47,5 +50,15 @@
   },
   "comparison_metadata_check": "evaluation/check_comparison.py",
   "paired_evaluation_report": "evaluation/paired_report.py",
-  "checkpoint_verification_protocol": "training/checkpoint_verification.md"
+  "checkpoint_verification_protocol": "training/checkpoint_verification.md",
+  "training_status": "succeeded",
+  "training_completed_at": "2026-12-04T09:37:35.095Z",
+  "iterations_completed": 1,
+  "download_available": true,
+  "platform_best_win_rate": 0.1162,
+  "platform_metric_denominator": null,
+  "dataset_export_sha256": "e5431734f1e46068a109a7c22a1b6113d8a7c237b2142b1bae421093f1958a61",
+  "dataset_export_source_library_id": "libfile_8f89f9c58b1881919cbed62aec81d2fc",
+  "dataset_canonical_content_sha256": "a42e4cf128d0178bb9aff7e837702c4dcf0a6c918759fa658e40998f0acec707",
+  "dataset_audit": "training/adaption_export_audit_2026-12-04.json"
 }

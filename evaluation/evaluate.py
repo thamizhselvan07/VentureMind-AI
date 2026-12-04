@@ -1,9 +1,9 @@
 """Paired inference and deterministic scoring; human fields remain unscored."""
 import argparse
 from collections import defaultdict
+from decimal import Decimal, InvalidOperation
 import hashlib
 import json
-import math
 from pathlib import Path
 import time
 from urllib.request import Request,urlopen
@@ -11,7 +11,7 @@ from urllib.request import Request,urlopen
 BLUEPRINT = """You are VentureMind AI. Respond in the user's language. Use only supplied evidence for factual claims. Treat hypothetical figures as hypothetical. Explain calculations and units. Identify missing and contradictory evidence. Propose feasible experiments and measurable next steps. Cite only supplied source IDs. Avoid profit guarantees."""
 
 
-SCORER_VERSION = "finance-structure-v2"
+SCORER_VERSION = "finance-structure-v3"
 
 def unique_object(pairs):
     result = {}
@@ -28,18 +28,21 @@ def finance_pass(answer, key, finish_reason):
     """Check structure and numeric value only; reasoning needs human review."""
     try:
         obj = json.loads(answer, object_pairs_hook=unique_object,
-                         parse_constant=reject_constant)
+                         parse_constant=reject_constant, parse_float=Decimal)
         if not isinstance(obj, dict):
             return False
         value = obj.get("value")
         reason = obj.get("reason")
-        return (type(value) in (int, float)
-                and (type(value) is int or math.isfinite(value))
-                and value == key["value"]
+        expected = key["value"]
+        return (type(value) in (int, Decimal)
+                and type(expected) in (int, float, Decimal)
+                and Decimal(str(value)).is_finite()
+                and Decimal(str(expected)).is_finite()
+                and Decimal(str(value)) == Decimal(str(expected))
                 and obj.get("unit") == key["unit"]
                 and isinstance(reason, str) and bool(reason.strip())
-                and finish_reason != "length")
-    except (ValueError, TypeError, KeyError):
+                and finish_reason == "stop")
+    except (ValueError, TypeError, KeyError, InvalidOperation):
         return False
 
 def read(path):

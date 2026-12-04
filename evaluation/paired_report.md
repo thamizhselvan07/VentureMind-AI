@@ -4,7 +4,7 @@ After obtaining complete, genuinely matched predictions, run:
 
     python evaluation/paired_report.py --prompts data/benchmark.jsonl --keys evaluation/benchmark_key.jsonl --base outputs/base.jsonl --prompted outputs/prompted.jsonl --tuned outputs/tuned.jsonl
 
-Each prediction file must have its sibling .config.json manifest. The command first checks recorded comparison provenance, the actual prompt-file hash and complete matching IDs in all three prediction files and the answer keys. It then re-scores raw predictions using finance-structure-v2; it does not trust previously annotated pass flags.
+Each prediction file must have its sibling .config.json manifest. The command first checks recorded comparison provenance, the actual prompt-file hash and complete matching IDs in all three prediction files and the answer keys. It then re-scores raw predictions using finance-structure-v3; it does not trust previously annotated pass flags.
 
 The report contains pass numerators and row denominators for each side, rate differences (right minus left), improved and regressed row IDs, family counts, hashes for evidence/keys/predictions/configs, and separate English/Tamil or other language groups. It reports three contrasts: base to prompted, base to tuned, prompted to tuned. The pooled result is limited to finance rows; other tasks and human reasoning judgments are not included.
 
