@@ -15,9 +15,11 @@ The client defaults to localhost:8000 and accepts --endpoint. Use a new output p
 
 ## Data boundaries
 
-Training and development are separate. The research catalog documents geographic scope, reuse decisions and limitations. All pilot transaction data are fictional. No measured benchmark improvement is claimed.
+Training and development are separate. The research catalog documents geographic scope, reuse decisions and limitations. All pilot transaction data are fictional. No independently measured benchmark improvement is claimed.
 
 ## Current release status
+
+**December 7, 2026:** Adaption reports completed V1, V3, V4 and V5 training runs. V5 DPO alignment is the leading platform-reported candidate (57.71% win rate versus 11.62% V1, 30.93% V3 and 28.50% V4). The expanded V5 preference dataset reports 12,048 rows. These are dataset-derived platform metrics, not independent task accuracy; comparisons are not matched. The 85% target is unmet. See [latest training reconciliation](training/status/2026-12-07_v5_alignment.md) for run IDs, limitations and next steps. No trained weights or final model release have been verified.
 
 The repository has 12 local training seeds, 12 development prompts and 200 evaluation prompts across 20 related scenario families. Adaption reports the larger dataset completed with 1,000 rows, independently recounted from a recovered historical export. Targeted audits found arithmetic, provenance and language defects; no release quality clearance is claimed. The first Qwen3.5-4B LoRA run succeeded on December 4, 2026 (run d7fb4b0f-95c4-4aba-92d1-f7d10384875b). Checkpoint download/loading, matched model evaluation and release remain pending. The evaluation collection requires independent source-packet expansion and human Tamil review before strong generalization claims.
 
