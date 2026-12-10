@@ -1,0 +1,45 @@
+{
+  "version": "v6-row49-extraction-review-v1",
+  "dataset_id": "ccf30488-3f21-4e60-958c-9a2b06f9c276",
+  "parent_run": "3345d106-914a-4420-8fb9-57031c773c91",
+  "export_line_1based": 49,
+  "export_raw_sha256": "5c8461db3b5f7d73907594678f278fc207d263e8d392b2b6e2a1b6109163d618",
+  "parent_row_canonical_sha256": "f37a2dadfc8fa0e71e0e38c88c8d399f61c1abf14b0b14ac888ce8942c9f725f",
+  "proposed_row_canonical_sha256": "63d8da403dcea8ffcffc1537d903283724bd0ce9dc33fb949135fac0c80b41df",
+  "operations": [
+    "Copy enhanced_prompt into mapped rephrased_prompt for this row only.",
+    "Chosen: retain first answer section from chosen field, excluding category heading.",
+    "Rejected: retain second answer section from rejected field, excluding category heading."
+  ],
+  "field_hashes": {
+    "rephrased_prompt": {
+      "before": "e2f79e5b60330bba4c289962231b6ba2957d0b14e7deb3110417003c79dea635",
+      "after": "8349e65178913f519b7a2f4e2857e9dcb3f56501de97dad811d0ea12e23ca59b"
+    },
+    "chosen": {
+      "before": "2a492f40371bae5704e2c60d11b7484685ab266d1f73e16ff5bce69f445f6bc0",
+      "after": "577a2d2b09e2abdba6adc86584583f3574de7b416f78e48a849cd82df2f367d7"
+    },
+    "rejected": {
+      "before": "d4eafff9d82a8a31adb0e8571c070da8e82a87094a76ccbec915421cf706b55b",
+      "after": "6ff66ffb26a3f55a7d45d0ac67880291cf0b107624ff8be40e5a2ddad99e9db5"
+    }
+  },
+  "independent_arithmetic": {
+    "revenue_gain": "200000",
+    "revenue_based_recovery_months": ".25",
+    "working_days": "6.25"
+  },
+  "unresolved": [
+    "Chosen still overclaims immediate viability; actual cash payback requires incremental costs, collections and demand assumptions.",
+    "Native Tamil fluency/meaning and both preference labels need human review.",
+    "Alternative prompt source lineage and semantic family leakage unverified.",
+    "Actual trainer preprocessing/split is unknown; no causal claim about platform performance."
+  ],
+  "status": "partial_review_only_not_training_ready",
+  "training_rows_changed": 0,
+  "human_reviewed_rows": 0,
+  "native_tamil_review": "pending",
+  "final_test_accessed": false,
+  "external_provenance": "Supplied hypothetical scenario only; not externally verified."
+}

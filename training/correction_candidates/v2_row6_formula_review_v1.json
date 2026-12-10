@@ -1,0 +1,66 @@
+{
+  "version": "v2-row6-formula-review-v1",
+  "dataset_id": "8cc14931-a46f-4378-b4ca-a5cb9030c52f",
+  "export_line_1based": 6,
+  "export_raw_sha256": "674d1f4c0088c23ee65eae5ebf69fd3cfaa1917d83a5d71f82788a42d7d86b7b",
+  "parent_row_canonical_sha256": "d5dd984fe220db60a581f9b2d1896814b267cb2e3c909980a393ea1af827bfb0",
+  "proposed_row_canonical_sha256": "39fa50e9379f437c9f7dab17b3395e7db663676a42aa1baabfa72c1bf78f4fc4",
+  "changes": [
+    {
+      "column": "enhanced_completion",
+      "before": "\\text{Total Loss} = (\\text{Units} \\times CM) + \\text{Fixed Costs}",
+      "after": "\\text{Total Loss} = \\text{Fixed Costs} - (\\text{Units} \\times CM)"
+    },
+    {
+      "column": "enhanced_completion",
+      "before": "\\text{Total Loss} = (5,000 \\times -₹10) + ₹2,00,000 = -₹50,000 + ₹2,00,000 = ₹2,50,000 \\text{ loss/month}",
+      "after": "\\text{Total Loss} = ₹2,00,000 - (5,000 \\times -₹10) = ₹2,00,000 + ₹50,000 = ₹2,50,000 \\text{ loss/month}"
+    },
+    {
+      "column": "enhanced_completion",
+      "before": "\\text{மொத்த நஷ்டம்} = (\\text{அலகுகள்} \\times CM) + \\text{நிலையான செலவுகள்}",
+      "after": "\\text{மொத்த நஷ்டம்} = \\text{நிலையான செலவுகள்} - (\\text{அலகுகள்} \\times CM)"
+    },
+    {
+      "column": "enhanced_completion",
+      "before": "\\text{மொத்த நஷ்டம்} = (5,000 \\times -₹10) + ₹2,00,000 = -₹50,000 + ₹2,00,000 = ₹2,50,000 \\text{ நஷ்டம்/மாதம்}",
+      "after": "\\text{மொத்த நஷ்டம்} = ₹2,00,000 - (5,000 \\times -₹10) = ₹2,00,000 + ₹50,000 = ₹2,50,000 \\text{ நஷ்டம்/மாதம்}"
+    }
+  ],
+  "independent_checks": [
+    {
+      "units": "0",
+      "profit": "-200000",
+      "loss": "200000"
+    },
+    {
+      "units": "1",
+      "profit": "-200010",
+      "loss": "200010"
+    },
+    {
+      "units": "4999",
+      "profit": "-249990",
+      "loss": "249990"
+    },
+    {
+      "units": "5000",
+      "profit": "-250000",
+      "loss": "250000"
+    }
+  ],
+  "capacity_boundary_variable_cost": "410",
+  "validation": "Four exact reversible edits; seven Decimal scenario checks passed.",
+  "unresolved": [
+    "Accounting recognition and hypothetical 12-month schedule need qualified/source-backed review.",
+    "Budget variance conclusion assumes identical revenue and exhaustive cost scope; actual numbers unavailable.",
+    "English likely different segments claim is unsupported; retain hypothesis rather than conclusion.",
+    "Positive contribution alone is insufficient at capacity: cost must be at most410 at price450 with stated fixed costs/capacity."
+  ],
+  "status": "partial_review_only_not_training_ready",
+  "training_rows_changed": 0,
+  "human_reviewed_rows": 0,
+  "native_tamil_review": "pending",
+  "final_test_accessed": false,
+  "external_provenance": "Supplied hypothetical scenario only; not externally verified."
+}

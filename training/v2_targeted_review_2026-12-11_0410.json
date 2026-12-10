@@ -1,0 +1,26 @@
+{
+  "version": "v2-rows5-6-targeted-review-v1",
+  "dataset_id": "8cc14931-a46f-4378-b4ca-a5cb9030c52f",
+  "assistant_fully_read_rows": [
+    5,
+    6
+  ],
+  "selection": "Sequential nonrandom targeted review; row7 output truncated and not counted.",
+  "human_reviewed_rows": 0,
+  "native_tamil_review": "pending",
+  "row5_canonical_sha256": "5c8186de972f411b13d546dd5f739af11f1c8d16bdbb132af9604bb79ad1814c",
+  "row5_findings": [
+    "Contribution margin40% and loss margin-10% correct.",
+    "Claim that positive contribution proves product viability is unsupported; aggregate figures do not establish product-level economics or demand.",
+    "Fictional supplied figures are described as verified; external verification absent.",
+    "After all obligations is stronger than the provided variable/fixed-cost scope."
+  ],
+  "row6_findings": [
+    "Loss250000 at5000 units correct, but displayed bilingual formula evaluates to150000. Partial correction prepared.",
+    "At capacity5000 and price450, variable cost must be at most410 to cover fixed200000. Merely reducing below450 does not ensure capacity-feasible break-even.",
+    "Accounting recognition, cost-variance scope and unsupported likely segment explanation remain unresolved."
+  ],
+  "training_rows_changed": 0,
+  "final_test_accessed": false,
+  "model_accuracy_measured": false
+}
