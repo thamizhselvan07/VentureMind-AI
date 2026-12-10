@@ -1,0 +1,56 @@
+{
+  "version": "v2-row3-review-v1",
+  "status": "review_only_not_training_ready",
+  "dataset_id": "8cc14931-a46f-4378-b4ca-a5cb9030c52f",
+  "dataset_version": "VentureMind V2 targeted repair pilot",
+  "export_line_1based": 3,
+  "export_raw_sha256": "674d1f4c0088c23ee65eae5ebf69fd3cfaa1917d83a5d71f82788a42d7d86b7b",
+  "parent_row_canonical_sha256": "2930129eff0227594e8a53ac498a43b0bf8bc5dfbee4b37e071601ac7e49bb31",
+  "proposed_row_canonical_sha256": "1658cf14de038d0931bd6f86d0fbaf5737e7de11932ba69682e1a9ff50a329cb",
+  "provenance": "SP-2 is a hypothetical scenario attribution; not verified real external source provenance. No new external factual claim is added.",
+  "changes": [
+    {
+      "column": "enhanced_completion",
+      "before": "*   **Availability (கிடைப்புத்தன்மை):** Total cash available in Month 1 before fee payment is ₹25,000 (₹15,000 Hand + ₹10,000 Inflow). (கட்டணம் செலுத்தும் முன் மாதம் 1-ல் மொத்தம் கிடைக்கும் ரொக்கம் ₹25,000.)\n*   **Comparison (ஒப்பீடு):** ₹25,000 (Available) > ₹10,000 (Fee). (₹25,000 > ₹10,000.)\n",
+      "after": "*   **Availability (கிடைப்புத்தன்மை):** Opening cash is ₹15,000. The ₹10,000 Month 1 inflow brings aggregate monthly funds to ₹25,000, but its arrival before the upfront fee is not specified. (தொடக்க ரொக்கம் ₹15,000. மாதம் 1 வரவு ₹10,000 சேர்ந்தால் அந்த மாதத்தின் மொத்தத் தொகை ₹25,000; ஆனால் முன்பணக் கட்டணத்திற்கு முன் இந்த வரவு கிடைக்குமா என்பது குறிப்பிடப்படவில்லை.)\n*   **Comparison (ஒப்பீடு):** Opening cash ₹15,000 exceeds the ₹10,000 fee; paying the fee before the inflow leaves ₹5,000, assuming no other payments. (வேறு செலவுகள் இல்லையெனில், வரவு கிடைப்பதற்கு முன்பே ₹10,000 கட்டணத்தை ₹15,000 தொடக்க ரொக்கத்திலிருந்து செலுத்த முடியும்; மீதம் ₹5,000 இருக்கும்.)\n",
+      "rationale": "Do not assume a monthly inflow arrives before the upfront payment."
+    },
+    {
+      "column": "enhanced_completion",
+      "before": "**Verdict on Fee Timing | கட்டண நேரத்திற்கான தீர்ப்பு:**\nBased on the exact arithmetic and provided data, the timing of the loan fee **does not** create an immediate liquidity crisis in Month 1 or Month 2. The business maintains a positive cash balance. (துல்லியமான கணக்கீடு மற்றும் வழங்கப்பட்ட தரவுகளின்படி, கடன் கட்டண நேரம் மாதம் 1 அல்லது மாதம் 2-ல் உடனடி ரொக்க நெருக்கடியை உருவாக்க**வில்லை**. வணிகம் நேர்மறை பண இருப்பைப் பராமரிக்கிறது.)\n\n**Verified Development Defect Focus | சரிபார்க்கப்பட்ட மேம்பாட்டு குறைபாடு கவனம்:**\nWhile mathematically solvent, the \"upfront\" fee timing reduces the opening cash buffer by 40% (₹10,000 fee vs ₹25,000 available). This highlights a structural liquidity risk defect: if the Month 1 inflow is delayed, the business only has ₹15,000 hand cash, and any unexpected expense exceeding ₹5,000 would cause a deficit before the fee is paid. Furthermore, the closing balance of ₹3,000 in Month 2 is critically low, creating potential capacity constraints for subsequent months without verified inflows. (கணித ரீதியாக தீர்வு இருந்தாலும், \"முன்பண\" கட்டண நேரம் தொடக்க பண இடையகத்தை 40% குறைக்கிறது. இது ஒரு கட்டமைப்பு ரொக்க அபாய குறைபாட்டை சுட்டிக்காட்டுகிறது: மாதம் 1 வரவு தாமதமானால், வணிகத்திடம் ₹15,000 கையிருப்பு மட்டுமே உள்ளது, கட்டணம் செலுத்தும் முன் ₹5,000-க்கு மேல் எதிர்பாராத செலவு ஏற்பட்டால் பற்றாக்குறை வரும். மேலும், மாதம் 2-ல் ₹3,000 முடிப்பு இருப்பு மிகவும் குறைவாக உள்ளது, இது சரிபார்க்கப்பட்ட வரவுகள் இல்லாமல் அடுத்த மாதங்களுக்கு திறன் தடைகளை உருவாக்கும்.)\n",
+      "after": "**Verdict on Fee Timing | கட்டண நேரத்திற்கான தீர்ப்பு:**\nUnder the stated assumptions, opening cash covers the upfront fee even before the Month 1 inflow arrives. Month-end balances are ₹15,000 and ₹3,000. These conditional balances do not establish overall solvency or rule out liquidity shortfalls from omitted expenses or different cash-flow timing. The prompt does not specify when loan principal is disbursed or available for operating payments; the schedule excludes it only under the explicit assumption above. (குறிப்பிட்ட ஊகங்களின் கீழ், மாதம் 1 வரவு வருவதற்கு முன்பே தொடக்க ரொக்கத்திலிருந்து முன்பணக் கட்டணத்தைச் செலுத்த முடியும். மாத இறுதி இருப்புகள் ₹15,000 மற்றும் ₹3,000. இந்த நிபந்தனைக்குட்பட்ட இருப்புகள் வணிகத்தின் மொத்தக் கடன் செலுத்தும் திறனை உறுதிப்படுத்தாது; குறிப்பிடப்படாத செலவுகள் அல்லது பண வரவு நேர மாற்றங்களால் பற்றாக்குறை ஏற்படலாம். கடன் அசல் எப்போது கிடைக்கும், அதைச் செயல்பாட்டுச் செலவுகளுக்குப் பயன்படுத்த முடியுமா என்பதும் குறிப்பிடப்படவில்லை; மேலுள்ள வெளிப்படையான ஊகத்தின் அடிப்படையில் மட்டுமே அது அட்டவணையில் சேர்க்கப்படவில்லை.)\n\n**Conditional Cash Buffer Analysis | நிபந்தனைக்குட்பட்ட ரொக்க இருப்பு பகுப்பாய்வு:**\nThe ₹10,000 fee uses approximately 66.67% of the ₹15,000 opening cash. It equals 40% of ₹25,000 aggregate Month 1 funds, which include the expected inflow; these are different denominators. If the fee is paid before that inflow, ₹5,000 remains. Additional outflows greater than ₹5,000 before the inflow would create a shortfall after accounting for the fee; exactly ₹5,000 would leave zero. Month 2 closes at ₹3,000 only under the stated assumptions. Whether this buffer is adequate depends on missing future expenses and inflows. A disclosed upfront fee is not itself a verified development defect. (₹10,000 கட்டணம் ₹15,000 தொடக்க ரொக்கத்தில் சுமார் 66.67% ஆகும். எதிர்பார்க்கப்படும் வரவையும் சேர்த்த ₹25,000 மாத மொத்தத் தொகையில் இது 40% ஆகும்; இரண்டின் அடிப்படைத் தொகைகள் வேறுபடுகின்றன. வரவு வருவதற்கு முன் கட்டணம் செலுத்தப்பட்டால் ₹5,000 மீதம் இருக்கும். அந்த வரவு வருவதற்கு முன் கூடுதல் செலவுகள் ₹5,000-ஐ மீறினால், கட்டணத்தையும் கணக்கில் கொண்ட பிறகு பற்றாக்குறை ஏற்படும்; சரியாக ₹5,000 செலவானால் இருப்பு பூஜ்யமாகும். குறிப்பிட்ட ஊகங்களின் கீழ் மட்டுமே மாதம் 2 முடிப்பு இருப்பு ₹3,000 ஆகும். இது போதுமானதா என்பதைத் தீர்மானிக்க எதிர்காலச் செலவுகள் மற்றும் வரவுகள் தேவை. வெளிப்படையாகக் குறிப்பிடப்பட்ட முன்பணக் கட்டணம் மட்டுமே சரிபார்க்கப்பட்ட மேம்பாட்டுக் குறைபாட்டிற்குச் சான்றாகாது.)\n",
+      "rationale": "Correct denominator, payment ordering and unsupported defect/solvency claims; retain conditional month-end arithmetic."
+    },
+    {
+      "column": "enhanced_completion",
+      "before": "**English:** The cash flow schedule confirms solvency for Month 1 and Month 2 under current assumptions. However, the upfront fee timing significantly reduces the cash buffer, highlighting a structural liquidity risk if inflows are inconsistent.\n**Tamil:** பணப்புழக்க அட்டவணை தற்போதைய ஊகங்களின் கீழ் மாதம் 1 மற்றும் மாதம் 2-க்கு தீர்வை உறுதிப்படுத்துகிறது. இருப்பினும், முன்பண கட்டண நேரம் ரொக்க இடையூறை கணிசமாகக் குறைக்கிறது, வரவுகள் நிலையற்றதாக இருந்தால் கட்டமைப்பு ரொக்க அபாயத்தை சுட்டிக்காட்டுகிறது.\n",
+      "after": "**English:** Under the stated assumptions, opening cash covers the upfront fee, and Month 1 and Month 2 close at ₹15,000 and ₹3,000. Overall liquidity adequacy remains uncertain because operational expenses, principal availability and future inflows are not fully specified.\n**Tamil:** குறிப்பிட்ட ஊகங்களின் கீழ், தொடக்க ரொக்கம் முன்பணக் கட்டணத்திற்குப் போதுமானது; மாதம் 1 மற்றும் மாதம் 2 முடிப்பு இருப்புகள் ₹15,000 மற்றும் ₹3,000 ஆகும். செயல்பாட்டுச் செலவுகள், கடன் அசல் கிடைக்கும் நிலை மற்றும் எதிர்கால வரவுகள் முழுமையாகக் குறிப்பிடப்படாததால், ஒட்டுமொத்த ரொக்கத் தேவைக்குப் பணம் போதுமா என்பது உறுதியாகத் தெரியவில்லை.\n",
+      "rationale": "Positive conditional cash balances do not prove overall solvency."
+    }
+  ],
+  "preserved_content": "Full prompt, fee calculation, existing explicit assumptions, cash-flow table and monthly arithmetic checks unchanged.",
+  "validation_command": "python training/correction_candidates/validate_v2_row3.py /workspace/scratch/64ff66a3bf81/v2-live-export.jsonl",
+  "independent_expected_values": {
+    "fee": "10000",
+    "opening_cash": "15000",
+    "opening_after_fee": "5000",
+    "month1_close": "15000",
+    "month2_close": "3000",
+    "opening_fee_percent_rounded": "66.67",
+    "aggregate_month1_fee_percent": "40"
+  },
+  "training_rows_changed": 0,
+  "proposed_rows": 1,
+  "human_reviewed_rows": 0,
+  "native_tamil_review": "pending; assistant-authored Tamil correction requires qualified native review",
+  "matched_development_model_error_evidence": "unavailable; this is an observed training-target defect, not a model performance measurement",
+  "cost": "No paid operation",
+  "unmet_gates": [
+    "Native Tamil human review",
+    "Full dataset arithmetic/provenance review",
+    "Family/semantic/translated leakage review",
+    "Matched checkpoint development errors",
+    "Successor content hash and spend quote"
+  ],
+  "training_ready": false
+}
