@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 import re
 from pathlib import Path
 
@@ -41,6 +42,15 @@ def check(configs):
                 errors.append(f"{mode}: invalid {field}")
         if type(config.get("reasoning_budget")) is not int:
             errors.append(f"{mode}: explicit reasoning budget required")
+        temperature = config.get("temperature")
+        if (type(temperature) not in (int, float)
+                or (type(temperature) is float and not math.isfinite(temperature))
+                or temperature < 0):
+            errors.append(f"{mode}: finite nonnegative numeric temperature required")
+        # Python treats False == 0 and 42.0 == 42. Neither is a valid seed
+        # record for this client, which sends an integer in its HTTP payload.
+        if type(config.get("seed")) is not int:
+            errors.append(f"{mode}: integer seed required")
     base, prompted, tuned = (configs[mode] for mode in MODES)
     for field in MATCHED:
         if not (base.get(field) == prompted.get(field) == tuned.get(field)):

@@ -11,14 +11,30 @@
   "dataset_version": "VentureMind Business Research TA v1",
   "reported_row_count": 1000,
   "reported_processed_rows": 1000,
-  "successor_dataset_ids": [],
-  "last_checked_at": "2026-12-05T02:16:05.275574+05:30",
-  "training_runs_found": 1,
+  "successor_dataset_ids": [
+    "80aae850-f798-4c3a-9495-ecce499a4dc3",
+    "36a92ee4-d62a-4488-82bd-2b11b9611ad8",
+    "40d75432-83a4-4bcc-bf91-0bed99ff95f0",
+    "62b1f5b1-d867-449f-9236-48549c26e4dc",
+    "02c33652-9fa5-43a8-8548-8604f1cb48e8",
+    "346293d2-5c00-402c-a6fd-38d08e35d87f",
+    "8671f1f7-2946-4ea3-8a53-c286cccfd373",
+    "ccf30488-3f21-4e60-958c-9a2b06f9c276",
+    "ed238b56-2790-457e-8dbd-7ac4e85c8b1b",
+    "13534817-8e94-4034-b585-b3c255f5400d",
+    "00665a62-4381-4e5e-b81e-2a2e637e3285",
+    "f2c21726-ed8a-4fe0-b332-2c57ffcf9b79",
+    "8cc14931-a46f-4378-b4ca-a5cb9030c52f"
+  ],
+  "last_checked_at": "2026-12-10T20:06:38.417761+05:30",
+  "training_runs_found": 7,
   "preflight": null,
   "blockers": [
-    "Checkpoint download requires authenticated dashboard or SDK credential; connector reports availability but cannot download.",
-    "Full source provenance, semantic/family leakage, human Tamil review and Visualize row diagnostics pending.",
-    "Actual charged credits and remaining balance unavailable; recovered run record has historical zero-credit voucher quote only."
+    "No verified checkpoint bytes or serving access; runtime credential absent.",
+    "V2 export links unavailable; saved V7 export materialization denied or failed, do not retry.",
+    "Newer dataset content hashes, preference quality, semantic leakage and native Tamil review unverified.",
+    "V9 combined dataset descriptions conflict with intended domain; actual contamination unverified, report eaedc18a-a027-470f-af4b-7deebc388dd8.",
+    "Actual Adaption charges/balance and ChatGPT credit balance unavailable."
   ],
   "automated_quality": {
     "sample_rows": 100,
@@ -32,7 +48,7 @@
     "reviewed": 0,
     "total": 1000
   },
-  "last_status_report": "training/status/2026-12-05_0215_IST.md",
+  "last_status_report": "training/status/2026-12-10_2005_IST.md",
   "evaluation_scorer_version": "finance-structure-v4",
   "human_review_report_version": "human-review-v1",
   "final_source_candidates": {
@@ -73,5 +89,37 @@
   "review_only_correction_proposals": [
     "training/correction_candidates/row8_review_v2.json",
     "training/correction_candidates/row14_review_v1.json"
-  ]
+  ],
+  "platform_snapshot": "training/platform_snapshot_2026-12-10.json",
+  "all_project_run_ids": [
+    "9d43e8aa-5377-44fe-89e3-972405eaa910",
+    "3960dfef-a1b8-4eef-970d-27b7b9c84873",
+    "3345d106-914a-4420-8fb9-57031c773c91",
+    "cc5893ba-1e8d-428b-a515-ad7ce259e30a",
+    "0f2cb09c-2034-4d80-856f-10b96d8a998e",
+    "6b98c5bb-34b0-4d58-84a2-2c0a793cd846",
+    "d7fb4b0f-95c4-4aba-92d1-f7d10384875b"
+  ],
+  "successor_ids_basis": "Discovered VentureMind project datasets; exact content lineage not verified",
+  "v2_repair_pilot": {
+    "dataset_id": "8cc14931-a46f-4378-b4ca-a5cb9030c52f",
+    "status": "succeeded",
+    "reported_rows": 200,
+    "processed_rows": 200,
+    "export_recount": null,
+    "export_links_available": false,
+    "sample_quality_score": 8.7,
+    "sample_rows": 100,
+    "actual_charge": null
+  },
+  "highest_platform_candidate": {
+    "run_id": "3345d106-914a-4420-8fb9-57031c773c91",
+    "dataset_id": "ccf30488-3f21-4e60-958c-9a2b06f9c276",
+    "win_rate": 0.6463,
+    "independent_accuracy": null,
+    "promoted": false
+  },
+  "v7_export_audit": "training/v7_export_audit_2026-12-10.json",
+  "paid_optimization_cutoff": "2026-12-14T23:59:00+05:30",
+  "independent_accuracy_target": 0.85
 }

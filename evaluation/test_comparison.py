@@ -49,6 +49,31 @@ class ComparisonChecks(unittest.TestCase):
             with self.subTest(field=field):
                 self.assertFalse(check(data)["configuration_consistent"])
 
+    def test_invalid_decoding_values_fail_even_when_equal_across_arms(self):
+        # Equal nonsense must not masquerade as matched decoding metadata.
+        for field, values in (("temperature", (False, "0", -0.1, float("inf"), float("-inf"), float("nan"))),
+                              ("seed", (False, "42", 42.0))):
+            for value in values:
+                data = configs()
+                for config in data.values():
+                    config[field] = value
+                with self.subTest(field=field, value=value):
+                    self.assertFalse(check(data)["configuration_consistent"])
+
+    def test_boolean_numeric_equality_cannot_hide_mismatched_types(self):
+        data = configs()
+        data["tuned"]["temperature"] = False  # False == the other arms' zero
+        self.assertFalse(check(data)["configuration_consistent"])
+        data = configs()
+        data["tuned"]["seed"] = 42.0  # Numerically equal, wrong payload type
+        self.assertFalse(check(data)["configuration_consistent"])
+
+    def test_finite_matching_fractional_temperature_remains_supported(self):
+        data = configs()
+        for config in data.values():
+            config["temperature"] = 0.5
+        self.assertTrue(check(data)["configuration_consistent"])
+
     def test_prompt_tampering_fails(self):
         data=configs()
         data["tuned"]["system_prompt"]="different instruction"

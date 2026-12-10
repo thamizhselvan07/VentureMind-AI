@@ -1,0 +1,32 @@
+{
+  "version": "v7-export-access-audit-v1",
+  "checked_at": "2026-12-10",
+  "dataset_id": "346293d2-5c00-402c-a6fd-38d08e35d87f",
+  "dataset_version": "VentureMind V7 fresh Tamil-first evidence and finance preferences (augmented)",
+  "library_file_id": "libfile_997022ecce488191957d6bc677022f44",
+  "requested_filename": "VentureMind V7 fresh Tamil-first evidence and finance preferences (augmented).json",
+  "status": "blocked_before_row_inspection",
+  "workspace_search": "No matching V7/augmented dataset copy found under /workspace/scratch/64ff66a3bf81.",
+  "materialization": {
+    "method": "Exact-file Library selected reader",
+    "outcome": "denied_or_failed",
+    "error": "Library materialization was denied or failed; do not retry",
+    "retries": 0,
+    "alternate_ids_attempted": false
+  },
+  "platform_reported_row_count": 12337,
+  "row_count_source": "Current Adaption list_datasets metadata observed by coordinating agent; not an export recount.",
+  "actual_export_row_count": null,
+  "export_raw_sha256": null,
+  "canonical_content_sha256": null,
+  "inspected_rows": 0,
+  "human_reviewed_rows": 0,
+  "human_review_denominator": null,
+  "preference_schema_review": "unavailable",
+  "arithmetic_chosen_rejected_review": "unavailable",
+  "duplicate_and_family_leakage_review": "unavailable",
+  "native_tamil_review": "pending",
+  "training_rows_changed": 0,
+  "training_ready": false,
+  "next_step": "Restore authorized access to this exact saved file or supply its actual export bytes; then recount/hash, inspect chosen/rejected ranking, arithmetic, evidence, Tamil and leakage before training. No checkpoint or source content was inferred from filename."
+}
