@@ -1,0 +1,126 @@
+{
+  "version": "preference-export-structure-v1",
+  "rows": 12048,
+  "raw_sha256": "5c8461db3b5f7d73907594678f278fc207d263e8d392b2b6e2a1b6109163d618",
+  "canonical_content_sha256": "3242315d7488e69a0a396512395a4c637e668c9ead57f1de42f20bbc0c5b5812",
+  "canonicalization": "Sorted-key compact UTF-8 JSON per whole row; hash each row; sorted hashes preserving multiplicity joined with final newline; SHA256.",
+  "exact_duplicate_rows_extra": 0,
+  "exact_duplicate_prompts_extra": 1420,
+  "exact_duplicate_preference_triples_extra": 0,
+  "source_counts": {
+    "domain-specific": 11050,
+    "original": 998
+  },
+  "domain_counts": {
+    "corporate-business": 12048
+  },
+  "anomalies": {},
+  "script_presence": {
+    "rephrased_prompt": {
+      "Latin_without_Tamil": 12048
+    },
+    "chosen": {
+      "Latin_without_Tamil": 11080,
+      "Tamil+Latin": 968
+    },
+    "rejected": {
+      "Latin_without_Tamil": 11085,
+      "Tamil+Latin": 955,
+      "Tamil_without_Latin": 3,
+      "neither": 5
+    }
+  },
+  "markers": {
+    "rephrased_prompt_think_tag": 71,
+    "rephrased_prompt_role_label": 923,
+    "rephrased_prompt_full_json_container": 1691,
+    "chosen_full_json_container": 52,
+    "chosen_think_tag": 3,
+    "rejected_full_json_container": 73,
+    "rejected_think_tag": 1,
+    "chosen_role_label": 4,
+    "rejected_role_label": 3
+  },
+  "checklist_nonnull_counts": {},
+  "sample_references": [
+    {
+      "export_line_1based": 1,
+      "canonical_row_sha256": "c9a0e2fa760db96f54b9d9ebb377047fcfdf274db876eaa4d269b9a765b118a3",
+      "source": "domain-specific",
+      "domain": "corporate-business"
+    },
+    {
+      "export_line_1based": 1000,
+      "canonical_row_sha256": "89eaec19fc6c1c7b4f15dbbc65264449e1f51c1bc107dcf9ac531e0dd0410ac0",
+      "source": "domain-specific",
+      "domain": "corporate-business"
+    },
+    {
+      "export_line_1based": 6000,
+      "canonical_row_sha256": "95be1b27d564fa0e0b6f47afec45735f8c2caf14bfdafb58b109a02f6bac15cc",
+      "source": "domain-specific",
+      "domain": "corporate-business"
+    },
+    {
+      "export_line_1based": 12000,
+      "canonical_row_sha256": "0ad6b0b8f2f4a6fc53641dc604e43aa23fb6adcf2bd8eb0e23b7cd4162af5ccc",
+      "source": "domain-specific",
+      "domain": "corporate-business"
+    },
+    {
+      "export_line_1based": 12048,
+      "canonical_row_sha256": "cf38a0accd1806247d7695c45a6ba691692167bb08225244d6f9cbb80bbb808f",
+      "source": "domain-specific",
+      "domain": "corporate-business"
+    }
+  ],
+  "dataset_id": "ccf30488-3f21-4e60-958c-9a2b06f9c276",
+  "dataset_version": "VentureMind V5 bilingual contrastive alignment (augmented), used by V6 run",
+  "run_id": "3345d106-914a-4420-8fb9-57031c773c91",
+  "checked_at": "2026-12-10",
+  "export_source": "Fresh processed JSONL downloaded with Adaption get_dataset_download_url by coordinating agent; successful download and raw hash recorded. No signed URL retained.",
+  "byte_count": 107097108,
+  "training_column_identity": "Observed run mapping rephrased_prompt/chosen/rejected matches export field names; exact effective splits/server transformations unverified.",
+  "human_reviewed_rows": 0,
+  "native_tamil_review": "pending",
+  "changed_training_rows": [],
+  "model_accuracy": null,
+  "training_ready": false,
+  "release_quality_passed": false,
+  "sample_inspection": {
+    "scope": "Selected passages only in rows1,1000,6000,12000,12048; nonrandom assistant review, not full quality coverage.",
+    "findings": [
+      {
+        "line": 1,
+        "observation": "Prompt addresses Bitcoin through monetary economics, not a Tamil MSME scenario."
+      },
+      {
+        "line": 1000,
+        "observation": "Prompt explicitly includes a Digital Krishna system persona and Bhagavad Gita reference constraints; chosen passage is an ownership handoff framework in Romanized Hindi/English. This is observed persona/scope heterogeneity, not proof of provenance or harmful contamination."
+      },
+      {
+        "line": 6000,
+        "observation": "Prompt concerns a UK BCC economic-survey narrative; factual freshness and attribution were not independently verified."
+      },
+      {
+        "line": 12000,
+        "observation": "Prompt is a serialized user-message JSON about GDP and welfare."
+      },
+      {
+        "line": 12048,
+        "observation": "Both chosen and rejected give the same arithmetic result for1.7 million RSUs at40.18 per share. Arithmetic correctness alone does not explain preference ranking; other criteria need review.",
+        "independent_decimal_result": "68.306"
+      }
+    ]
+  },
+  "limitations": [
+    "All counts are exact structural scans of these export bytes; script presence is not language detection, fluency or bilingual adequacy.",
+    "Literal script counting occurs after outer JSONL parsing only. A field containing a nested serialized JSON string may encode Tamil as Unicode escapes; nested escapes were not recursively decoded. Absence of literal Tamil must not be labeled English or used as a language-quality judgment.",
+    "1420 counts repeated prompt occurrences beyond the first, not1420 independent duplicate families; different preference responses may be intentional. No deduplication applied.",
+    "Source/domain labels are dataset metadata, not external source provenance or permission.",
+    "Embedded role labels/think tags and JSON wrappers require exact ingestion review before normalization; no assertion they were necessarily handled incorrectly in training.",
+    "No chosen/rejected quality, semantic/family leakage or final-test isolation clearance. No final packet accessed.",
+    "Human/native Tamil review0; source licensing, exact training split and checkpoint verification pending.",
+    "Highest reported platform metric is unrelated to these audit counts; no model improvement or accuracy measured."
+  ]
+}

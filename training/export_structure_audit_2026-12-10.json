@@ -1,0 +1,74 @@
+{
+  "version": "export-structure-audit-v1",
+  "dataset_id": "b4514dcf-d90e-496b-9703-3b1a5482f631",
+  "dataset_version": "VentureMind Business Research TA v1",
+  "checked_date": "2026-12-10",
+  "export_source": "Recovered historical two-column export, not a fresh server export or proof of effective training transformation",
+  "row_count": 1000,
+  "raw_sha256": "e5431734f1e46068a109a7c22a1b6113d8a7c237b2142b1bae421093f1958a61",
+  "canonical_content_sha256": "a42e4cf128d0178bb9aff7e837702c4dcf0a6c918759fa658e40998f0acec707",
+  "duplicate_canonical_rows": 0,
+  "column_representation_counts": {
+    "enhanced_prompt": {
+      "text_not_full_json": 1000
+    },
+    "enhanced_completion": {
+      "text_not_full_json": 999,
+      "json_role_content_object": 1
+    }
+  },
+  "empty_missing_nonstring_anomalies": [],
+  "json_or_json_prefix_candidates": [
+    {
+      "export_line_1based": 19,
+      "column": "enhanced_prompt",
+      "classification": "text_not_full_json",
+      "canonical_row_sha256": "61b312ce03a47d907bcab3590625a78a3bcb9700e67fced30d0ee70db47c1072",
+      "field_sha256": "22c852c33e1b1e37a38663e3e01ccfaacf9572553b920d4f53d5f2f579b11e59",
+      "full_json_parsed": false
+    },
+    {
+      "export_line_1based": 19,
+      "column": "enhanced_completion",
+      "classification": "json_role_content_object",
+      "canonical_row_sha256": "61b312ce03a47d907bcab3590625a78a3bcb9700e67fced30d0ee70db47c1072",
+      "field_sha256": "2f30812a883f8833bddc5d8c8ea10af14eea9bb6a4490b74a65185c828d491c0",
+      "full_json_parsed": true,
+      "keys": [
+        "content",
+        "role"
+      ],
+      "role": "assistant",
+      "content_type": "str"
+    },
+    {
+      "export_line_1based": 746,
+      "column": "enhanced_prompt",
+      "classification": "text_not_full_json",
+      "canonical_row_sha256": "02bc802e175874bd3f02833e5669dc3e78db4394f14096aec6cdc28a9d8a3599",
+      "field_sha256": "9a4681985a29fea9937837e4d2d06ed5744d82b5009a1254b8b32f82447b64b6",
+      "full_json_parsed": false
+    }
+  ],
+  "script_sha256": "de804ad0349d01c38a8bc1d5c7b18ea47b4b8cc6b88a3ae17c6fccdd859222c4",
+  "assistant_inspection": {
+    "rows": [
+      19
+    ],
+    "scope": "Complete prompt and completion inspected for serialization only",
+    "finding": "Row19 prompt contains two successive JSON documents: a user-message list followed by metadata, so it is not one full JSON value. Completion is a JSON-serialized assistant role/content object. Its content is a short follow-up question rather than a business calculation. This contrasts with ordinary text completions and requires intended encoding/training-column review.",
+    "normalization_decision": "Unresolved. Do not strip wrappers automatically: verify intended source format, provenance, chat/instruction encoding and actual platform column transformation first.",
+    "not_proven": "No claim that row19 caused model errors, is semantically incorrect, or originated from an external corpus."
+  },
+  "limitations": [
+    "Full-string JSON parsing only; text may contain embedded/fenced JSON or other structured sections.",
+    "Non-JSON text is not a schema failure when no JSON output contract is required.",
+    "Counts concern this historical export only, not V2-V9 or checkpoint training inputs.",
+    "No semantic quality, source provenance, family leakage, native Tamil quality or model accuracy measured."
+  ],
+  "training_rows_changed": 0,
+  "human_reviewed_rows": 0,
+  "human_review_denominator": 1000,
+  "final_packets_accessed": false,
+  "training_ready": false
+}

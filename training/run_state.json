@@ -26,15 +26,15 @@
     "f2c21726-ed8a-4fe0-b332-2c57ffcf9b79",
     "8cc14931-a46f-4378-b4ca-a5cb9030c52f"
   ],
-  "last_checked_at": "2026-12-10T20:06:38.417761+05:30",
+  "last_checked_at": "2026-12-10T22:13:37.577519+05:30",
   "training_runs_found": 7,
   "preflight": null,
   "blockers": [
-    "No verified checkpoint bytes or serving access; runtime credential absent.",
-    "V2 export links unavailable; saved V7 export materialization denied or failed, do not retry.",
-    "Newer dataset content hashes, preference quality, semantic leakage and native Tamil review unverified.",
-    "V9 combined dataset descriptions conflict with intended domain; actual contamination unverified, report eaedc18a-a027-470f-af4b-7deebc388dd8.",
-    "Actual Adaption charges/balance and ChatGPT credit balance unavailable."
+    "Checkpoint bytes, load/license and matched model evaluation unavailable; runtime credential absent.",
+    "V2 and V6 exports downloaded and audited structurally; substantive quality, ranking, semantic leakage and human Tamil review remain unmet.",
+    "V7 saved-file materialization previously denied; not retried.",
+    "V9 combined dataset descriptions remain suspect; actual V9 rows not inspected.",
+    "Actual Adaption charges/balance and ChatGPT credits unavailable."
   ],
   "automated_quality": {
     "sample_rows": 100,
@@ -48,7 +48,7 @@
     "reviewed": 0,
     "total": 1000
   },
-  "last_status_report": "training/status/2026-12-10_2005_IST.md",
+  "last_status_report": "training/status/2026-12-10_2215_IST.md",
   "evaluation_scorer_version": "finance-structure-v4",
   "human_review_report_version": "human-review-v1",
   "final_source_candidates": {
@@ -67,7 +67,8 @@
     ],
     "lexical_overlap_report": "evaluation/final_candidates/overlap_review_2026-12-05_0215.json",
     "lexical_overlap_scope": "Registry v4 and three packets; 41 lexical probes across 1000 recovered rows, zero hits; semantic/family independence not established.",
-    "additional_unregistered_source_candidates": []
+    "additional_unregistered_source_candidates": [],
+    "v2_lexical_overlap_report": "evaluation/final_candidates/v2_overlap_2026-12-10.json"
   },
   "comparison_metadata_check": "evaluation/check_comparison.py",
   "paired_evaluation_report": "evaluation/paired_report.py",
@@ -106,20 +107,28 @@
     "status": "succeeded",
     "reported_rows": 200,
     "processed_rows": 200,
-    "export_recount": null,
+    "export_recount": 200,
     "export_links_available": false,
     "sample_quality_score": 8.7,
     "sample_rows": 100,
-    "actual_charge": null
+    "actual_charge": null,
+    "download_tool_available": true,
+    "raw_sha256": "674d1f4c0088c23ee65eae5ebf69fd3cfaa1917d83a5d71f82788a42d7d86b7b",
+    "canonical_content_sha256": "29a1e10a09e6e35680cbd5bc00165f9e1bd8ded0c9b696a8323d73534c4278f6",
+    "training_ready": false
   },
   "highest_platform_candidate": {
     "run_id": "3345d106-914a-4420-8fb9-57031c773c91",
     "dataset_id": "ccf30488-3f21-4e60-958c-9a2b06f9c276",
     "win_rate": 0.6463,
     "independent_accuracy": null,
-    "promoted": false
+    "promoted": false,
+    "verified_export_rows": 12048,
+    "export_canonical_content_sha256": "3242315d7488e69a0a396512395a4c637e668c9ead57f1de42f20bbc0c5b5812"
   },
   "v7_export_audit": "training/v7_export_audit_2026-12-10.json",
   "paid_optimization_cutoff": "2026-12-14T23:59:00+05:30",
-  "independent_accuracy_target": 0.85
+  "independent_accuracy_target": 0.85,
+  "v2_export_audit": "training/v2_export_audit_2026-12-10.json",
+  "v6_export_audit": "training/v6_export_audit_2026-12-10.json"
 }

@@ -1,0 +1,114 @@
+{
+  "version": "v2-live-export-audit-v1",
+  "checked_date": "2026-12-10",
+  "dataset_id": "8cc14931-a46f-4378-b4ca-a5cb9030c52f",
+  "dataset_version": "VentureMind V2 targeted repair pilot",
+  "source": "Actual live export provided to workspace by parent via Adaption download tool; not a metadata-only count",
+  "row_count": 200,
+  "export_columns": [
+    "enhanced_completion",
+    "enhanced_prompt"
+  ],
+  "raw_sha256": "674d1f4c0088c23ee65eae5ebf69fd3cfaa1917d83a5d71f82788a42d7d86b7b",
+  "canonical_content_sha256": "29a1e10a09e6e35680cbd5bc00165f9e1bd8ded0c9b696a8323d73534c4278f6",
+  "canonicalization": "Compact sorted-key UTF-8 JSON per row (ensure_ascii=False); hash each row; sort row hashes preserving multiplicity; join with newline and trailing newline; SHA256.",
+  "nonempty_prompt_completion_pairs": 200,
+  "duplicate_canonical_rows": 0,
+  "unique_normalized_prompts": 200,
+  "duplicate_normalized_prompts": 0,
+  "cross_v1_exact_normalized_prompt_match_rows": [],
+  "v1_reference_raw_sha256": "e5431734f1e46068a109a7c22a1b6113d8a7c237b2142b1bae421093f1958a61",
+  "column_representation_counts": {
+    "enhanced_prompt": {
+      "text_not_full_json": 198,
+      "full_json_list": 2
+    },
+    "enhanced_completion": {
+      "text_not_full_json": 200
+    }
+  },
+  "script_presence_counts": {
+    "enhanced_prompt": {
+      "Tamil_and_Latin": 140,
+      "Latin_without_Tamil": 60
+    },
+    "enhanced_completion": {
+      "Tamil_and_Latin": 198,
+      "Latin_without_Tamil": 2
+    }
+  },
+  "script_count_limitation": "Script presence is not requested-language compliance or fluency; no human Tamil review.",
+  "rows_with_http_url": 0,
+  "development_defect_phrase_count": 114,
+  "provenance": "Source Packet labels in inspected rows are fictional scenario attributions, not verified external provenance. Two columns lack original source metadata and license lineage.",
+  "assistant_review": {
+    "fully_read_rows": [
+      1,
+      2,
+      3
+    ],
+    "selection": "First three consecutive rows; nonrandom, not a dataset-wide error estimate",
+    "row_hashes": [
+      {
+        "export_line_1based": 1,
+        "canonical_row_sha256": "dd1a1f63685538f9605d416bdaf2d77bfd488e9be650603211d10c0f77177d95"
+      },
+      {
+        "export_line_1based": 2,
+        "canonical_row_sha256": "1ec87dcf907b4bfb87cdc66410c150feadbf899474668a1d86d0d6ee2920195a"
+      },
+      {
+        "export_line_1based": 3,
+        "canonical_row_sha256": "2930129eff0227594e8a53ac498a43b0bf8bc5dfbee4b37e071601ac7e49bb31"
+      }
+    ],
+    "preserved_correct_content": "Row1 conditional profit240000; row2 received295000/interest60000; row3 conditional balances15000/3000 are arithmetically correct.",
+    "human_reviewed_rows": 0,
+    "human_review_denominator": 200,
+    "native_tamil_review": "pending"
+  },
+  "findings": [
+    {
+      "export_line_1based": 2,
+      "canonical_row_sha256": "1ec87dcf907b4bfb87cdc66410c150feadbf899474668a1d86d0d6ee2920195a",
+      "type": "misleading_effective_cost_label",
+      "exact_completion_excerpt": "Effective Rate on Usable Funds",
+      "finding": "The stated 60000/(295000*2)=10.17% is an annualized interest-only/net-proceeds ratio. It excludes the 5000 fee from total borrowing cost and is not a cash-flow IRR/APR; repayment timing is unspecified. Correct requested cash-received and simple-interest answers remain intact.",
+      "correction_direction": "Label the ratio narrowly or omit it; if reporting fee-inclusive simple annualized cost, disclose 65000/(295000*2)=11.0169% under an explicit approximation and do not call it APR. Obtain repayment timing for a cash-flow rate."
+    },
+    {
+      "export_line_1based": 2,
+      "canonical_row_sha256": "1ec87dcf907b4bfb87cdc66410c150feadbf899474668a1d86d0d6ee2920195a",
+      "type": "unjustified_defect_framing",
+      "exact_completion_excerpt": "A critical defect in the loan structure is the **timing of the processing fee deduction**.",
+      "finding": "An explicitly disclosed upfront fee is a loan term, not by itself a verified structural defect. The prompt only asks received cash and simple interest. The answer imports development-defect framing into the business response.",
+      "correction_direction": "State the cash-flow consequence neutrally and distinguish missing information or an accounting error from a disclosed fee."
+    },
+    {
+      "export_line_1based": 3,
+      "canonical_row_sha256": "2930129eff0227594e8a53ac498a43b0bf8bc5dfbee4b37e071601ac7e49bb31",
+      "type": "opening_cash_denominator",
+      "exact_completion_excerpt": "reduces the opening cash buffer by 40% (₹10,000 fee vs ₹25,000 available)",
+      "finding": "Opening cash is 15000; 25000 includes a later Month1 inflow. The 40% fraction uses aggregate monthly available cash, not opening cash. A fee paid before the inflow consumes 66.6667% of opening cash and leaves5000.",
+      "correction_direction": "Keep the correct monthly balances but label the denominator and sequence explicitly; upfront pre-inflow cash and total monthly availability differ."
+    }
+  ],
+  "independent_calculations": {
+    "row1_profit_including_outsource_extra": "240000",
+    "row2_net_cash_received": "295000",
+    "row2_two_year_simple_interest": "60000.00",
+    "row2_interest_only_annualized_net_proceeds_percent": "10.16949152542372881355932203",
+    "row2_fee_inclusive_simple_annualized_approximation_percent": "11.01694915254237288135593220",
+    "row3_fee": "10000.00",
+    "row3_month1_close_under_stated_assumptions": "15000",
+    "row3_month2_close_under_stated_assumptions": "3000",
+    "row3_fee_share_of_opening_cash_percent": "66.66666666666666666666666667"
+  },
+  "leakage_limitation": "Only exact normalized V1 prompt overlap checked. No final packets accessed; semantic, family, translated and source leakage unverified.",
+  "schema_limitation": "No uniform JSON answer schema was required by inspected prompts; prose completions are not automatically failures. Training-column transformation still needs verification.",
+  "training_rows_changed": 0,
+  "model_accuracy": "not measured",
+  "training_ready": false,
+  "next_step": "Preserve correct arithmetic; review and correct misleading cost/denominator/defect language, audit broader rows and family leakage, obtain native Tamil review and checkpoint-matched development evidence before successor training.",
+  "script_sha256": "d6eb185700d0f674e61537006cb75c5b6fcb91ed716316b0445352194ed6cde7"
+}

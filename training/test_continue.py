@@ -2,9 +2,10 @@
 import importlib.util
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 import unittest
 import tempfile
+from datetime import datetime, timedelta, timezone
 
 spec = importlib.util.spec_from_file_location('continuation', Path(__file__).with_name('continue.py'))
 module = importlib.util.module_from_spec(spec)
@@ -12,6 +13,9 @@ spec.loader.exec_module(module)
 
 class LaunchSafety(unittest.TestCase):
     def setUp(self):
+        clock = patch.object(module, 'current_time', return_value=datetime(2026, 12, 10, tzinfo=timezone.utc))
+        self.clock = clock.start()
+        self.addCleanup(clock.stop)
         self.client = SimpleNamespace(autoscientist=Mock())
         self.client.autoscientist.list.return_value = []
         self.state = {'training_run_id': None, 'dataset_id': 'b4514dcf-d90e-496b-9703-3b1a5482f631', 'dataset_status': 'succeeded'}
@@ -70,6 +74,53 @@ class LaunchSafety(unittest.TestCase):
             module.advance(self.client, self.state)
         self.client.autoscientist.create.assert_not_called()
         self.client.autoscientist.recommend_hyperparams.assert_not_called()
+
+
+    def test_missing_quote_reason_does_not_authorize_launch(self):
+        p = self.complete_preflight()
+        p['credits'].pop('quoted_cost')
+        p['credits']['quote_unavailable_reason'] = 'Service could not quote'
+        with self.assertRaisesRegex(ValueError, 'cost quote required'):
+            module.advance(self.client, self.state)
+        self.client.autoscientist.create.assert_not_called()
+        self.client.autoscientist.recommend_hyperparams.assert_not_called()
+
+    def test_paid_cutoff_boundary_and_timezone(self):
+        self.complete_preflight()
+        module.require_preflight(self.state, now=module.PAID_CUTOFF - timedelta(microseconds=1))
+        for now in (module.PAID_CUTOFF, module.PAID_CUTOFF.astimezone(timezone.utc),
+                    module.PAID_CUTOFF + timedelta(days=1)):
+            with self.subTest(now=now), self.assertRaisesRegex(ValueError, 'cutoff'):
+                module.advance(self.client, self.state, now=now)
+        self.client.autoscientist.create.assert_not_called()
+        self.client.autoscientist.recommend_hyperparams.assert_not_called()
+
+    def test_naive_time_fails_closed(self):
+        self.complete_preflight()
+        with self.assertRaisesRegex(ValueError, 'Timezone-aware'):
+            module.advance(self.client, self.state, now=datetime(2026, 12, 10))
+        self.client.autoscientist.create.assert_not_called()
+
+    def test_existing_runs_can_be_monitored_after_cutoff(self):
+        after = module.PAID_CUTOFF + timedelta(days=1)
+        self.state['training_run_id'] = 'existing'
+        module.advance(self.client, self.state, now=after)
+        self.client.autoscientist.get.assert_called_once_with('existing')
+        self.state['training_run_id'] = None
+        run = SimpleNamespace(id='remote')
+        self.client.autoscientist.list.return_value = [run]
+        self.assertIs(module.advance(self.client, self.state, now=after), run)
+        self.client.autoscientist.create.assert_not_called()
+        self.client.autoscientist.recommend_hyperparams.assert_not_called()
+
+    def test_recommendation_crossing_cutoff_cannot_spend(self):
+        self.complete_preflight()
+        self.clock.side_effect = [module.PAID_CUTOFF - timedelta(seconds=1), module.PAID_CUTOFF]
+        self.client.autoscientist.recommend_hyperparams.return_value.model_dump_json.return_value = '{}'
+        with patch.object(module.Path, 'write_text'), self.assertRaisesRegex(ValueError, 'cutoff'):
+            module.advance(self.client, self.state)
+        self.client.autoscientist.recommend_hyperparams.assert_called_once()
+        self.client.autoscientist.create.assert_not_called()
 
 if __name__ == '__main__':
     unittest.main()

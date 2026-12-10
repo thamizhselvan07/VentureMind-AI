@@ -1,17 +1,33 @@
 """Continue one dataset revision while recovering existing remote runs."""
 import json
 import math
+from datetime import datetime, timezone
 from pathlib import Path
 
 STATE = Path("training/run_state.json")
+# User's fixed paid-optimization deadline, equivalent to 23:59 Asia/Calcutta.
+PAID_CUTOFF = datetime.fromisoformat("2026-12-14T23:59:00+05:30")
 
 
-def require_preflight(state):
+def current_time():
+    return datetime.now(timezone.utc)
+
+
+def require_launch_time(now=None):
+    now = current_time() if now is None else now
+    if not isinstance(now, datetime) or now.tzinfo is None or now.utcoffset() is None:
+        raise ValueError("Timezone-aware launch time required")
+    if now >= PAID_CUTOFF:
+        raise ValueError("Paid optimization cutoff reached; monitor existing runs only")
+
+
+def require_preflight(state, *, now=None):
     """Fail closed for paid launches; existing runs can still be monitored.
 
     Populate preflight only after inspecting the actual export. References are
     repository paths to review records, not substitutes for performing reviews.
     """
+    require_launch_time(now)
     p = state.get("preflight") or {}
     if state.get("dataset_status") not in ("ready", "succeeded"):
         raise ValueError("Dataset is not ready")
@@ -36,12 +52,10 @@ def require_preflight(state):
             or remaining < 0 or not credits.get("checked_at")):
         raise ValueError("Verify current remaining credits before launch")
     quote = credits.get("quoted_cost")
-    if quote is not None:
-        if (type(quote) not in (int, float) or not math.isfinite(quote)
-                or quote < 0 or remaining - quote < 125):
-            raise ValueError("Quoted run would violate the 125-credit reserve")
-    elif not credits.get("quote_unavailable_reason"):
-        raise ValueError("Record the quote or why it is unavailable")
+    if (type(quote) not in (int, float) or not math.isfinite(quote) or quote < 0):
+        raise ValueError("Verified finite nonnegative cost quote required before launch")
+    if remaining - quote < 125:
+        raise ValueError("Quoted run would violate the 125-credit reserve")
     first_id = "b4514dcf-d90e-496b-9703-3b1a5482f631"
     if state["dataset_id"] == first_id:
         if state["idempotency_key"] != "venturemind-b4514dcf-first-lora":
@@ -55,17 +69,19 @@ def require_preflight(state):
     if state.get("candidate_model") != "Qwen/Qwen3.5-4B" or state.get("max_iterations") != 1:
         raise ValueError("Expected authorized Qwen3.5-4B single-iteration run")
 
-def advance(client, state):
+def advance(client, state, *, now=None):
     if state["training_run_id"]:
         return client.autoscientist.get(state["training_run_id"])
     existing = next(iter(client.autoscientist.list(dataset_id=state["dataset_id"])), None)
     if existing is not None:
         return existing
-    require_preflight(state)
+    require_preflight(state, now=now)
     recommendation = client.autoscientist.recommend_hyperparams(
         dataset_id=state["dataset_id"], model=state["candidate_model"])
     Path("training/recommendation.json").write_text(
         recommendation.model_dump_json(indent=2))
+    # A recommendation request may cross the deadline; recheck at the spend boundary.
+    require_launch_time(now)
     return client.autoscientist.create(
         dataset_id=state["dataset_id"],
         model=state["candidate_model"],

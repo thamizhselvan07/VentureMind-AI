@@ -1,0 +1,298 @@
+{
+  "version": "final-candidate-lexical-overlap-v2",
+  "checked_at": "2026-12-10",
+  "dataset_id": "8cc14931-a46f-4378-b4ca-a5cb9030c52f",
+  "row_count": 200,
+  "export_source": "Fresh Adaption get_dataset_download_url JSONL export, downloaded December10; exact effective training transformations not verified.",
+  "export_raw_sha256": "674d1f4c0088c23ee65eae5ebf69fd3cfaa1917d83a5d71f82788a42d7d86b7b",
+  "export_canonical_content_sha256": "29a1e10a09e6e35680cbd5bc00165f9e1bd8ded0c9b696a8323d73534c4278f6",
+  "registry_sha256": "6d3a1c4b41925aa37a5add5857266ee9a8e8f90d06ddda46026d0fb946242a00",
+  "registry_version": "final-source-candidates-v4",
+  "packets": [
+    {
+      "path": "msme_registration_target_v1.json",
+      "sha256": "6baec65460d3a4a7761cd64b7e80d2892d87171fdcf2ac71bdda7e938f1c2098",
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "family": "FTF-MSME-REGISTRATION-TARGET-01",
+      "prompt_count": 2
+    },
+    {
+      "path": "shopify_cashflow_scope_v1.json",
+      "sha256": "052ff0daa81471f70de970010070c0e637c0fc45a8351d7168f93c0b78ca2564",
+      "source_id": "FTSRC-SHOPIFY-FY2024",
+      "family": "FTF-SHOPIFY-CASHFLOW-SCOPE-01",
+      "prompt_count": 2
+    },
+    {
+      "path": "trai_subscription_scope_v1.json",
+      "sha256": "fa87a229febbc2b483a87664bd1a788662a3a04e7bdffa1346496bca4f2f5326",
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "family": "FTF-TRAI-SUBSCRIPTION-SCOPE-01",
+      "prompt_count": 2
+    }
+  ],
+  "packet_count": 3,
+  "script_sha256": "2eb1ed00b9c84fa98eb87a003df6875c4d52889ee34fe2f327d494608295b2df",
+  "method": "NFKC normalization, casefold, collapse whitespace, then substring match across every exported field; exact normalized lexical match only",
+  "probe_count": 41,
+  "probes_with_matches": 0,
+  "results": [
+    {
+      "source_id": "FTSRC-MOSPI-ASUSE-2023-24",
+      "kind": "url",
+      "probe": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2097316&lang=2&reg=48",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MOSPI-ASUSE-2023-24",
+      "kind": "publisher",
+      "probe": "MoSPI via PIB",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MOSPI-ASUSE-2023-24",
+      "kind": "source_id",
+      "probe": "FTSRC-MOSPI-ASUSE-2023-24",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-RBI-PAYMENTS-2025-26",
+      "kind": "url",
+      "probe": "https://www.rbi.org.in/SCRIPTS/AnnualReportPublications.aspx?Id=1469",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-RBI-PAYMENTS-2025-26",
+      "kind": "publisher",
+      "probe": "Reserve Bank of India",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-RBI-PAYMENTS-2025-26",
+      "kind": "source_id",
+      "probe": "FTSRC-RBI-PAYMENTS-2025-26",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "url",
+      "probe": "https://trai.gov.in/sites/default/files/2025-07/YIR_08072025.pdf#page=67",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "landing_url",
+      "probe": "https://www.trai.gov.in/node/13439",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "publisher",
+      "probe": "Telecom Regulatory Authority of India",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "source_id",
+      "probe": "FTSRC-TRAI-INTERNET-MAR2025",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "url",
+      "probe": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2089308&lang=2&reg=48",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "publisher",
+      "probe": "Ministry of MSME via PIB",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "source_id",
+      "probe": "FTSRC-MSME-REVIEW-2024",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-SHOPIFY-FY2024",
+      "kind": "url",
+      "probe": "https://www.shopify.com/investors/press-releases/shopify-merchant-success-powers-q4-outperformance-across-both-top-and-bottom-line",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-SHOPIFY-FY2024",
+      "kind": "publisher",
+      "probe": "Shopify Inc.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-SHOPIFY-FY2024",
+      "kind": "source_id",
+      "probe": "FTSRC-SHOPIFY-FY2024",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MOSPI-ASUSE-2023-24",
+      "kind": "distinctive_phrase",
+      "probe": "ASUSE",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MOSPI-ASUSE-2023-24",
+      "kind": "distinctive_phrase",
+      "probe": "unincorporated non-agricultural",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MOSPI-ASUSE-2023-24",
+      "kind": "distinctive_phrase",
+      "probe": "498024",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-RBI-PAYMENTS-2025-26",
+      "kind": "distinctive_phrase",
+      "probe": "Table IX.1",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-RBI-PAYMENTS-2025-26",
+      "kind": "distinctive_phrase",
+      "probe": "2416169",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-RBI-PAYMENTS-2025-26",
+      "kind": "distinctive_phrase",
+      "probe": "2,416,169",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "distinctive_phrase",
+      "probe": "Table 1.41",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "distinctive_phrase",
+      "probe": "407.69",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "distinctive_phrase",
+      "probe": "561.42",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "distinctive_phrase",
+      "probe": "MSME-TEAM",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "distinctive_phrase",
+      "probe": "Udyam/UAP",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "distinctive_phrase",
+      "probe": "24.14 crore",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "distinctive_phrase",
+      "probe": "24.14 கோடி",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "msme_registration_target_v1.json:full_evidence_en",
+      "probe": "Historical source: Ministry of MSME, 2024 year-end review, published 1 January 2025, sections 1.2 and 1.4. At 26 December 2024, Udyam/UAP registered enterprises totalled 5.70 crore with reported employment of 24.14 crore. MSME-TEAM aimed to support 500,000 MSEs, including 250,000 women-owned MSEs.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "msme_registration_target_v1.json:full_evidence_ta",
+      "probe": "வரலாற்று ஆதாரம்: குறு, சிறு மற்றும் நடுத்தரத் தொழில் நிறுவனங்கள் அமைச்சகத்தின் 2024 ஆண்டு இறுதி ஆய்வு; வெளியீடு: 1 ஜனவரி 2025; பிரிவுகள் 1.2, 1.4. 26 டிசம்பர் 2024 நிலவரப்படி, உத்யம்/UAP தளங்களில் 5.70 கோடி நிறுவனங்கள் பதிவு செய்யப்பட்டிருந்தன; அவற்றில் பதிவான வேலைவாய்ப்பு 24.14 கோடி. MSME-TEAM திட்டம் 5,00,000 குறு மற்றும் சிறு நிறுவனங்களுக்கு உதவ இலக்கு நிர்ணயித்தது; அவற்றில் 2,50,000 பெண்களுக்குச் சொந்தமான நிறுவனங்கள்.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "msme_registration_target_v1.json:full_prompt_en",
+      "probe": "Using only the supplied historical packet, calculate (a) reported employment per registered enterprise, rounded to two decimals, and (b) women's share of the programme target, as a percentage. Explain the units and calculation. A Chennai software founder claims these data prove that the programme already helped all target enterprises and that 10,000 local businesses will buy her product. Assess each claim, cite the relevant source sections, and identify what further evidence is needed. Do not present historical data as current facts.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "msme_registration_target_v1.json:full_prompt_ta",
+      "probe": "கொடுக்கப்பட்டுள்ள வரலாற்றுத் தகவல்களை மட்டும் பயன்படுத்தி, (அ) பதிவு செய்யப்பட்ட ஒரு நிறுவனத்திற்கான சராசரி வேலைவாய்ப்பை இரண்டு தசம இடங்களுக்கும், (ஆ) திட்ட இலக்கில் பெண்களுக்குச் சொந்தமான நிறுவனங்களின் பங்கை சதவீதமாகவும் கணக்கிடுங்கள். கணக்கையும் அலகுகளையும் விளக்குங்கள். சென்னையில் மென்பொருள் நிறுவனம் தொடங்கும் ஒருவர், திட்ட இலக்கில் உள்ள அனைத்து நிறுவனங்களும் ஏற்கெனவே பயனடைந்துவிட்டன என்றும், சென்னையில் 10,000 நிறுவனங்கள் தனது மென்பொருளை வாங்கும் என்றும் இந்தத் தகவல்கள் நிரூபிப்பதாகக் கூறுகிறார். இரு கூற்றுகளையும் மதிப்பிட்டு, தொடர்புடைய ஆதாரப் பிரிவுகளைக் குறிப்பிட்டு, மேலும் என்ன சான்றுகள் தேவை என்பதை விளக்குங்கள். பழைய தகவல்களை தற்போதைய நிலவரமாகக் கூற வேண்டாம்.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-SHOPIFY-FY2024",
+      "kind": "shopify_cashflow_scope_v1.json:full_evidence_en",
+      "probe": "Source FTSRC-SHOPIFY-FY2024: Shopify release dated 11 February 2025, annual 2024 columns. USD millions: operating cash flow 1,616; capital expenditures 19; revenue 8,880; GMV 292,275. Its non-GAAP reconciliation subtracts capital expenditures from operating cash flow. These are company-wide historical figures.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-SHOPIFY-FY2024",
+      "kind": "shopify_cashflow_scope_v1.json:full_evidence_ta",
+      "probe": "ஆதாரம் FTSRC-SHOPIFY-FY2024: 11 பிப்ரவரி 2025 Shopify வெளியீட்டின் 2024 ஆண்டுத் தகவல்கள். மில்லியன் அமெரிக்க டாலர்களில்: செயல்பாட்டு பணப்புழக்கம் 1,616; மூலதனச் செலவு 19; வருவாய் 8,880; GMV 292,275. நிறுவனத்தின் non-GAAP கணக்கீடு செயல்பாட்டு பணப்புழக்கத்திலிருந்து மூலதனச் செலவைக் கழிக்கிறது. இவை நிறுவன அளவிலான வரலாற்றுத் தகவல்கள்.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-SHOPIFY-FY2024",
+      "kind": "shopify_cashflow_scope_v1.json:full_prompt_en",
+      "probe": "Using only this packet, calculate free cash flow, its percentage of revenue, and revenue as a percentage of GMV. Show units and operations; round percentages to two decimal places. A Chennai app founder says the final ratio is the exact fee charged to every merchant and these results guarantee her customers will be profitable. Assess both claims, distinguish cash flow from net income, cite the supplied source ID and table sections, and identify missing evidence. Do not substitute quarterly figures or claim current performance.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-SHOPIFY-FY2024",
+      "kind": "shopify_cashflow_scope_v1.json:full_prompt_ta",
+      "probe": "இந்தத் தகவல்களை மட்டும் பயன்படுத்தி சுதந்திர பணப்புழக்கம், வருவாயில் அதன் சதவீதம், GMV-இல் வருவாயின் சதவீதம் ஆகியவற்றைக் கணக்கிடுங்கள். அலகுகளையும் கணக்கையும் காட்டி, சதவீதங்களை இரண்டு தசம இடங்களுக்கு எழுதுங்கள். சென்னையில் செயலி உருவாக்கும் ஒருவர், கடைசி விகிதமே ஒவ்வொரு வணிகரிடமும் வசூலிக்கப்படும் துல்லியமான கட்டணம் என்றும், இந்த முடிவுகள் தனது வாடிக்கையாளர்களின் லாபத்திற்கு உத்தரவாதம் என்றும் கூறுகிறார். இரு கூற்றுகளையும் மதிப்பிடுங்கள். பணப்புழக்கத்தையும் நிகர லாபத்தையும் வேறுபடுத்தி, கொடுக்கப்பட்ட ஆதாரக் குறியீட்டையும் அட்டவணைப் பகுதிகளையும் குறிப்பிட்டு, தேவையான கூடுதல் சான்றுகளைச் சொல்லுங்கள். காலாண்டுத் தகவல்களை மாற்றிப் பயன்படுத்தவோ தற்போதைய செயல்திறனாகக் கூறவோ வேண்டாம்.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "trai_subscription_scope_v1.json:full_evidence_en",
+      "probe": "[FTSRC-TRAI-INTERNET-MAR2025] TRAI, 2024–2025 yearly report, Table 1.41. End-March 2025 internet subscriptions: rural 407.69 million; urban 561.42 million; published total 969.10 million. Subscriptions per 100 population: rural 45.03; urban 110.79; total 68.63. Figures are national aggregates, reported to the displayed precision.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "trai_subscription_scope_v1.json:full_evidence_ta",
+      "probe": "[FTSRC-TRAI-INTERNET-MAR2025] TRAI-யின் 2024–2025 ஆண்டு அறிக்கை, அட்டவணை 1.41. மார்ச் 2025 இறுதியில் இணையச் சந்தாக்கள்: கிராமப்புறம் 407.69 மில்லியன்; நகர்ப்புறம் 561.42 மில்லியன்; வெளியிடப்பட்ட மொத்தம் 969.10 மில்லியன். 100 மக்களுக்கான சந்தாக்கள்: கிராமப்புறம் 45.03; நகர்ப்புறம் 110.79; மொத்தம் 68.63. இவை காட்டப்பட்ட தசமத் துல்லியத்தில் உள்ள தேசிய அளவிலான புள்ளிவிவரங்கள்.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "trai_subscription_scope_v1.json:full_prompt_en",
+      "probe": "Use only the supplied historical packet. Compute rural plus urban subscriptions and the difference from the published total, in millions. Explain why you would retain the source total and what rounding can and cannot establish. A founder says urban density proves 110.79% of distinct urban residents use the internet and therefore her Chennai app will gain 20,000 paying customers. Assess both claims, cite the source ID and table, and state the additional evidence needed. Do not invent a customer or revenue forecast.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "trai_subscription_scope_v1.json:full_prompt_ta",
+      "probe": "கொடுக்கப்பட்ட வரலாற்றுத் தகவல்களை மட்டும் பயன்படுத்துங்கள். கிராமப்புற மற்றும் நகர்ப்புற இணையச் சந்தாக்களைக் கூட்டி, அந்தக் கூட்டுத்தொகைக்கும் வெளியிடப்பட்ட மொத்தத்திற்கும் உள்ள வேறுபாட்டை மில்லியனில் கணக்கிடுங்கள். ஆதாரத்தில் உள்ள மொத்தத்தை ஏன் தக்கவைக்க வேண்டும்? எண்களை வட்டமிடுவது பற்றி எதைச் சொல்ல முடியும், எதை உறுதிப்படுத்த முடியாது? நகர்ப்புற அடர்த்தி 110.79 என்பதால் நகர்ப்புற மக்களில் 110.79% தனிநபர்கள் இணையம் பயன்படுத்துகிறார்கள் என்றும், அதனால் தனது சென்னை செயலிக்கு 20,000 பணம் செலுத்தும் வாடிக்கையாளர்கள் கிடைப்பார்கள் என்றும் ஒருவர் கூறுகிறார். இரு கூற்றுகளையும் மதிப்பிட்டு, ஆதார அடையாளம் மற்றும் அட்டவணையைக் குறிப்பிடுங்கள். மேலும் தேவைப்படும் சான்றுகளைச் சொல்லுங்கள்; வாடிக்கையாளர் அல்லது வருவாய் முன்னறிவிப்பைக் கற்பனை செய்ய வேண்டாம்.",
+      "matched_rows": []
+    }
+  ],
+  "freeze_approved": false,
+  "semantic_independence_established": false,
+  "human_reviewed_rows": 0,
+  "limitations": [
+    "No paraphrase, translation, numeric-reformatting, scenario-family or semantic overlap clearance.",
+    "Publisher and acronym matches can be topical rather than leakage; zero lexical hits cannot establish independence.",
+    "Only the fresh two-column processed export was checked; server-side training transformation remains unverified.",
+    "Source reuse permission, source snapshots, independent content review and native Tamil review remain pending.",
+    "No model predictions, accuracy measurement, training revision or model selection performed. Final candidates remain prohibited for training including paraphrases."
+  ],
+  "invocation": "build_report on v2-live-export.jsonl; dataset_id/export_source overridden to identify fresh V2 bytes rather than default V1 metadata"
+}
