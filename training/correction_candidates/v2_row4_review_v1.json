@@ -1,0 +1,43 @@
+{
+  "version": "v2-row4-review-v1",
+  "dataset_id": "8cc14931-a46f-4378-b4ca-a5cb9030c52f",
+  "export_line_1based": 4,
+  "export_raw_sha256": "674d1f4c0088c23ee65eae5ebf69fd3cfaa1917d83a5d71f82788a42d7d86b7b",
+  "parent_row_canonical_sha256": "7071c31d67f9f25f45adf5f563badf7113c1ca794c9ecbd60a7a945588055aba",
+  "proposed_row_canonical_sha256": "e3c3a50f6161839c8f7891fb2add7dd121c2f49871dd566b18ef46a74bcce197",
+  "status": "review_only_not_applied",
+  "finding": "Arithmetic and cost-scope assumption are correct. Supplied hypothetical figures are not independently verified facts; a contribution shortfall does not establish a development defect. Preserve all numbers and the cost-exhaustiveness caveat.",
+  "changes": [
+    {
+      "column": "enhanced_completion",
+      "before": "the verified financial figures are: / மூலத் தொகுப்பு [SP-19] படி, சரிபார்க்கப்பட்ட நிதி புள்ளிவிவரங்கள்:",
+      "after": "the supplied financial figures are: / மூலத் தொகுப்பு [SP-19] படி, வழங்கப்பட்ட நிதி புள்ளிவிவரங்கள்:"
+    },
+    {
+      "column": "enhanced_completion",
+      "before": "**Verified Development Defect / சரிபார்க்கப்பட்ட வளர்ச்சி குறைபாடு:** The business demonstrates a contribution vs net profit defect.",
+      "after": "**Contribution and loss / பங்களிப்பும் நஷ்டமும்:** Positive contribution can coexist with an overall loss."
+    },
+    {
+      "column": "enhanced_completion",
+      "before": "வணிகம் பங்களிப்பு vs நிகர லாபம் குறைபாட்டைக் காட்டுகிறது.",
+      "after": "நேர்மறையான பங்களிப்பு இருந்தாலும் மொத்தத்தில் நஷ்டம் ஏற்படலாம்."
+    },
+    {
+      "column": "enhanced_completion",
+      "before": "**Break-even Defect / ஆதாய புள்ளி குறைபாடு:**",
+      "after": "**Fixed-cost shortfall / நிலையான செலவுப் பற்றாக்குறை:**"
+    }
+  ],
+  "validation": {
+    "unique_replacements": 4,
+    "reversible": true,
+    "prompt_unchanged": true,
+    "decimal_contribution": "60000",
+    "decimal_loss": "-10000"
+  },
+  "training_rows_changed": 0,
+  "native_tamil_review": "pending",
+  "external_provenance": "Unverified; SP-19 is supplied hypothetical scenario attribution.",
+  "final_test_accessed": false
+}

@@ -26,7 +26,7 @@
     "f2c21726-ed8a-4fe0-b332-2c57ffcf9b79",
     "8cc14931-a46f-4378-b4ca-a5cb9030c52f"
   ],
-  "last_checked_at": "2026-12-11T00:10:00+05:30",
+  "last_checked_at": "2026-12-11T02:12:00+05:30",
   "training_runs_found": 7,
   "preflight": null,
   "blockers": [
@@ -35,7 +35,7 @@
     "V7 saved-file materialization previously denied; not retried.",
     "V9 combined dataset descriptions remain suspect; actual V9 rows not inspected.",
     "Actual Adaption charges/balance and ChatGPT credits unavailable.",
-    "V6 actual export includes 992 literal N/A rephrased_prompt rows; resolve prompt mapping/content before retraining."
+    "V6 recorded prompt mapping points to 992 N/A rows; alternative prompts exist but are unvalidated. Dual chosen/rejected headings occur in 430 chosen and 369 rejected fields; row49 confirms mixed correct/incorrect sections."
   ],
   "automated_quality": {
     "sample_rows": 100,
@@ -49,7 +49,7 @@
     "reviewed": 0,
     "total": 1000
   },
-  "last_status_report": "training/status/2026-12-11_0010_IST.md",
+  "last_status_report": "training/status/2026-12-11_0212_IST.md",
   "evaluation_scorer_version": "finance-structure-v4",
   "human_review_report_version": "human-review-v1",
   "final_source_candidates": {
@@ -134,5 +134,7 @@
   "v6_export_audit": "training/v6_export_audit_2026-12-10.json",
   "v6_prompt_groups_audit": "training/v6_prompt_groups_2026-12-11.json",
   "v2_row3_review_candidate": "training/correction_candidates/v2_row3_review_v1.json",
-  "final_v6_overlap_audit": "evaluation/final_candidates/v6_overlap_2026-12-11.json"
+  "final_v6_overlap_audit": "evaluation/final_candidates/v6_overlap_2026-12-11.json",
+  "v6_mapping_audit": "training/v6_mapping_audit_2026-12-11.json",
+  "v2_row4_review_candidate": "training/correction_candidates/v2_row4_review_v1.json"
 }
