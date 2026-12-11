@@ -1,0 +1,49 @@
+{
+  "version": "row13-review-only-correction-v1",
+  "created_at": "2026-12-11",
+  "status": "review_only_not_training_ready",
+  "dataset_id": "b4514dcf-d90e-496b-9703-3b1a5482f631",
+  "parent_run": "d7fb4b0f-95c4-4aba-92d1-f7d10384875b",
+  "export_line_1based": 13,
+  "export_raw_sha256": "e5431734f1e46068a109a7c22a1b6113d8a7c237b2142b1bae421093f1958a61",
+  "parent_row_canonical_sha256": "92152154509e4aa080d4de513ebbf0462c00ca60287daca49c7312bdf1030d93",
+  "proposed_row_canonical_sha256": "201d02407c0655439679b3f593d4becd186408ece7e65d02e8cbfaf25784cfe9",
+  "changes": [
+    {
+      "column": "enhanced_completion",
+      "before": "**Net Profit (நிகர லாபம்):** ₹510 - ₹200 = **₹310 per kg raw**.\n    **நிகர லாபம்:** ₹510 - ₹200 = **1 கிலோ பச்சை விதைக்கு ₹310**.",
+      "after": "**Surplus before other costs / பிற செலவுகளுக்கு முன் மீதத் தொகை:** ₹510 - ₹200 = **₹310 per kg raw**. This subtracts only raw-bean cost. Net profit cannot be determined without other variable and fixed costs.\n    **பிற செலவுகளுக்கு முன் மீதத் தொகை:** ₹510 - ₹200 = **1 கிலோ பச்சை விதைக்கு ₹310**. இதில் பச்சை விதைகளின் செலவு மட்டுமே கழிக்கப்பட்டுள்ளது. மற்ற மாறும் செலவுகள் மற்றும் நிலையான செலவுகள் தெரியாமல் நிகர லாபத்தைக் கணக்கிட முடியாது.",
+      "rationale": "Correct cost scope in both languages; retain valid arithmetic."
+    },
+    {
+      "column": "enhanced_completion",
+      "before": "*   **Budget Recovery Volume (பட்ஜெட்டை மீட்கத் தேவையான அளவு):** ₹6,00,000 / ₹310 = **1,936 kg of raw beans**.\n    **கணக்கீடு:** ₹6,00,000 / ₹310 = **1,936 கிலோ பச்சை விதைகள்**.\n*   **Assumption (கருதுகோள்):** This calculation recovers the initial budget only. Operational break-even requires monthly fixed cost data (rent, labor, electricity), which is not provided.\n    **கருதுகோள்:** இக்கணக்கீடு ஆரம்ப பட்ஜெட்டை மட்டுமே மீட்கிறது. செயல்பாட்டு சமநிலைக்கு மாதாந்திர நிலையான செலவுத் தரவு (வாடகை, கூலி, மின்சாரம்) தேவை, இது வழங்கப்படவில்லை.\n\n",
+      "after": "*   **Conditional budget-recovery illustration / நிபந்தனைக்குட்பட்ட பட்ஜெட் மீட்புக் கணக்கு:** If ₹6,00,000 were a separate recoverable outlay and every ₹310 surplus were available to recover it, 600000 / 310 = 1935.483870… kg raw; the minimum whole-kilogram quantity is **1,936 kg**. This is not verified operating break-even or a forecast. The budget composition is unknown; raw beans or working capital already included in it must not be counted again as a separate outlay.\n    ₹6,00,000 தனியாக மீட்க வேண்டிய முதலீடாகவும், கிலோவுக்கு ₹310 முழுவதும் அதை மீட்கக் கிடைப்பதாகவும் கருதினால், 600000 / 310 = 1935.483870… கிலோ பச்சை விதைகள்; முழு கிலோவில் குறைந்தபட்ச அளவு **1,936 கிலோ**. இது உறுதிப்படுத்தப்பட்ட செயல்பாட்டு சமநிலைக் கணக்கோ முன்னறிவிப்போ அல்ல. பட்ஜெட்டின் செலவுப் பிரிவு தெரியவில்லை; அதில் ஏற்கெனவே உள்ள பச்சை விதைகள் அல்லது செயல்பாட்டு மூலதனத்தை மீண்டும் தனிச் செலவாகச் சேர்க்கக் கூடாது.\n*   **Operating break-even / செயல்பாட்டு சமநிலை:** Let v be additional variable cost per raw kg and F be fixed cost for a specified period, with the stated yield and selling price unchanged. Contribution per raw kg is 310 − v. If F > 0 and v < 310, the minimum whole-kg sales volume is ceil(F / (310 − v)), assuming that output can be sold in that period. If v ≥ 310, sales cannot cover positive F in this model. Neither v nor F is supplied, so actual break-even and net profit are unavailable. Confirm energy, packaging, labour and overhead costs and classify each consistently without double counting.\n    ஒரு கிலோ பச்சை விதைக்கான கூடுதல் மாறும் செலவு v என்றும் குறிப்பிட்ட காலத்திற்கான நிலையான செலவு F என்றும் கொள்வோம். கொடுக்கப்பட்ட எடை இழப்பும் விற்பனை விலையும் மாறாதபோது, கிலோவுக்கான பங்களிப்பு 310 − v. F > 0 மற்றும் v < 310 எனில், அந்தக் காலத்தில் உற்பத்தியை விற்க முடியும் என்ற நிபந்தனையில் குறைந்தபட்ச முழு கிலோ அளவு ceil(F / (310 − v)). v ≥ 310 எனில் இந்த மாதிரியில் விற்பனையால் நேர்ம நிலையான செலவு F-ஐ ஈடுசெய்ய முடியாது. v மற்றும் F வழங்கப்படாததால் உண்மையான சமநிலை அளவும் நிகர லாபமும் தெரியவில்லை. மின்சாரம், பொதி, கூலி மற்றும் இதர செலவுகளைச் சரிபார்த்து, ஒரே செலவை இருமுறை கணக்கிடாமல் வகைப்படுத்த வேண்டும்.\n\n",
+      "rationale": "Separate conditional capital recovery from operating break-even, mark unknowns and avoid budget double counting."
+    }
+  ],
+  "provenance": {
+    "source_type": "Supplied hypothetical scenario only",
+    "source_ids": [
+      "ID-C1",
+      "ID-C2",
+      "ID-C3"
+    ],
+    "external_verification": false,
+    "basis": "200 raw cost,600 roasted price,15% weight loss supplied; v and F explicitly unknown."
+  },
+  "changed_training_rows": [],
+  "human_reviewed_rows": 0,
+  "native_tamil_review": "pending",
+  "final_test_accessed": false,
+  "measured_tuned_development_errors": null,
+  "intended_metric": "Future arithmetic/explanation agreement; no measured model improvement",
+  "remaining_gates": [
+    "Native Tamil and independent quality review",
+    "External provenance and semantic/family leakage review",
+    "Matched checkpoint development errors",
+    "Verified balance and spend quote"
+  ],
+  "validation_command": "python training/correction_candidates/validate_row13.py EXPORT_JSONL",
+  "preservation": "Original prompt and all completion text outside the two listed bilingual blocks retained; source export not modified."
+}
