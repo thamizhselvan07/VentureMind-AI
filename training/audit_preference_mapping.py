@@ -19,7 +19,7 @@ def placeholder(value):
 def dual_sections(value):
     if not isinstance(value, str):
         return False
-    return all(re.search(r'^\s*(?:#{1,6}\s*|\*\*\s*)' + label + r'\s+Answer\b',
+    return all(re.search(r'^\s*(?:#{1,6}\s*|\*\*\s*)' + label + r'\s+(?:Answer|Response)\b',
                          value, re.I | re.M) for label in ('Chosen', 'Rejected'))
 
 
@@ -40,7 +40,7 @@ def audit(path):
         counts.update(flags)
         if flags:
             refs.append({'export_line_1based': i, 'canonical_row_sha256': digest(row), 'flags': flags})
-    return {'version': 'preference-mapping-audit-v1', 'rows': len(rows),
+    return {'version': 'preference-mapping-audit-v2', 'rows': len(rows),
             'raw_sha256': hashlib.sha256(raw).hexdigest(),
             'canonical_content_sha256': hashlib.sha256(('\n'.join(sorted(map(digest, rows)))+'\n').encode()).hexdigest(),
             'recorded_mapping': {'prompt': 'rephrased_prompt', 'chosen': 'chosen', 'rejected': 'rejected'},
@@ -58,7 +58,8 @@ if __name__ == '__main__':
         assert dual_sections('### Chosen Answer\na\n### Rejected Answer\nb')
         assert not dual_sections('Discuss Chosen Answer and Rejected Answer labels.')
         assert not dual_sections('### Chosen Answer\na')
-        print('4 mapping/detection checks passed')
+        assert dual_sections('**Chosen Response:**\na\n**Rejected Response:**\nb')
+        print('5 mapping/detection checks passed')
     else:
         report = audit(sys.argv[1])
         Path(sys.argv[2]).write_text(json.dumps(report, indent=2)+'\n')

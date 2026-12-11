@@ -26,10 +26,11 @@
     "f2c21726-ed8a-4fe0-b332-2c57ffcf9b79",
     "8cc14931-a46f-4378-b4ca-a5cb9030c52f",
     "119019c4-38e4-4a08-b025-627a9fec4a58",
-    "9f8155c3-7374-4a02-b3af-2ab2440601d4"
+    "9f8155c3-7374-4a02-b3af-2ab2440601d4",
+    "23f004cd-765a-440a-ba32-c590f9941c64"
   ],
-  "last_checked_at": "2026-12-11T10:08:00+05:30",
-  "training_runs_found": 7,
+  "last_checked_at": "2026-12-11T12:16:00+05:30",
+  "training_runs_found": 8,
   "preflight": null,
   "blockers": [
     "Checkpoint bytes, load/license and matched model evaluation unavailable; runtime credential absent.",
@@ -51,7 +52,7 @@
     "reviewed": 0,
     "total": 1000
   },
-  "last_status_report": "training/status/2026-12-11_1008_IST.md",
+  "last_status_report": "training/status/2026-12-11_1216_IST.md",
   "evaluation_scorer_version": "finance-structure-v4",
   "human_review_report_version": "human-review-v1",
   "final_source_candidates": {
@@ -96,6 +97,7 @@
   ],
   "platform_snapshot": "training/platform_snapshot_2026-12-10.json",
   "all_project_run_ids": [
+    "473f584b-ae18-43d0-9545-a5d78fac1996",
     "9d43e8aa-5377-44fe-89e3-972405eaa910",
     "3960dfef-a1b8-4eef-970d-27b7b9c84873",
     "3345d106-914a-4420-8fb9-57031c773c91",
@@ -146,11 +148,12 @@
   "v9_export_audit": "training/v9_export_audit_2026-12-11.json",
   "v9_additional_generation": {
     "dataset_id": "119019c4-38e4-4a08-b025-627a9fec4a58",
-    "status": "running",
+    "status": "succeeded",
     "requested_rows_from_name": 2500,
-    "verified_rows": null,
+    "verified_rows": 2500,
     "actual_cost": null,
-    "launched_this_cycle": false
+    "launched_this_cycle": false,
+    "raw_sha256": "27a5e2eacb1268d4ec159824eba7c65a1d26f0bb5ab2fde727c3af46096fa92c"
   },
   "v9_processed_candidate": {
     "dataset_id": "9f8155c3-7374-4a02-b3af-2ab2440601d4",
@@ -163,5 +166,18 @@
     "raw_sha256": "4a2239ebfc6e4e5bca55ab99fa6e9bda11ace8563f179dd602b76a64b13722dc"
   },
   "v9_prompt_trace": "training/v9_prompt_trace_2026-12-11.json",
-  "v2_row8_review": "training/v2_row8_review_2026-12-11.json"
+  "v2_row8_review": "training/v2_row8_review_2026-12-11.json",
+  "latest_v9_run": {
+    "run_id": "473f584b-ae18-43d0-9545-a5d78fac1996",
+    "dataset_id": "23f004cd-765a-440a-ba32-c590f9941c64",
+    "status": "succeeded",
+    "platform_win_rate": 0.567,
+    "platform_denominator": null,
+    "platform_rows": 12302,
+    "actual_merged_export_rows": null,
+    "checkpoint_verified": false,
+    "promoted": false,
+    "snapshot": "training/v9_run_snapshot_2026-12-11.json"
+  },
+  "v9_extra_audit": "training/v9_extra2500_audit_2026-12-11.json"
 }
