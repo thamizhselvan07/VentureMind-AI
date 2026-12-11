@@ -29,7 +29,7 @@
     "9f8155c3-7374-4a02-b3af-2ab2440601d4",
     "23f004cd-765a-440a-ba32-c590f9941c64"
   ],
-  "last_checked_at": "2026-12-11T12:16:00+05:30",
+  "last_checked_at": "2026-12-11T14:10:00+05:30",
   "training_runs_found": 8,
   "preflight": null,
   "blockers": [
@@ -52,7 +52,7 @@
     "reviewed": 0,
     "total": 1000
   },
-  "last_status_report": "training/status/2026-12-11_1216_IST.md",
+  "last_status_report": "training/status/2026-12-11_1410_IST.md",
   "evaluation_scorer_version": "finance-structure-v4",
   "human_review_report_version": "human-review-v1",
   "final_source_candidates": {
@@ -174,10 +174,13 @@
     "platform_win_rate": 0.567,
     "platform_denominator": null,
     "platform_rows": 12302,
-    "actual_merged_export_rows": null,
+    "actual_merged_export_rows": 12302,
     "checkpoint_verified": false,
     "promoted": false,
-    "snapshot": "training/v9_run_snapshot_2026-12-11.json"
+    "snapshot": "training/v9_run_snapshot_2026-12-11.json",
+    "export_raw_sha256": "3dabafc53f50917a4efbacbb258e0c8e8df85f5bae260966671e1266fc65b35c",
+    "export_canonical_sha256": "9a4e1d810601d0eff63fdc11fae38d07b5a811735b382251a0ba488ed70dd822"
   },
-  "v9_extra_audit": "training/v9_extra2500_audit_2026-12-11.json"
+  "v9_extra_audit": "training/v9_extra2500_audit_2026-12-11.json",
+  "v9_merged_profile": "training/v9_merged_profile_2026-12-11.json"
 }
