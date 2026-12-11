@@ -1,0 +1,47 @@
+{
+  "version": "row12-review-only-correction-v1",
+  "created_at": "2026-12-11",
+  "status": "review_only_not_training_ready",
+  "dataset_id": "b4514dcf-d90e-496b-9703-3b1a5482f631",
+  "parent_run": "d7fb4b0f-95c4-4aba-92d1-f7d10384875b",
+  "export_line_1based": 12,
+  "export_raw_sha256": "e5431734f1e46068a109a7c22a1b6113d8a7c237b2142b1bae421093f1958a61",
+  "parent_row_canonical_sha256": "b66032dadfbfeb56b9578fd0a7d07b7ab17340d6f9b48d612529c8bd7a69b2ff",
+  "proposed_row_canonical_sha256": "2d40eac3f6e9c0f686bf1831c0c14236ab65462744d897d56bc6443347bd70f2",
+  "changes": [
+    {
+      "column": "enhanced_completion",
+      "before": "*   **Analysis:** C1 offers higher reliability at a ₹2/sqft premium over C2. Both are priced below the market average of ₹12/sqft [ID: C3].\n    **பகுப்பாய்வு:** C1, C2-ஐ விட ₹2/சதுர அடி கூடுதல் கட்டணத்திற்கு அதிக நம்பகத்தன்மையை வழங்குகிறது. இரண்டும் ₹12/சதுர அடி சந்தை சராசரியை விட குறைவாக உள்ளன [ID: C3].\n\n",
+      "after": "*   **Analysis:** A's quoted price is ₹2/sqft higher than B's [ID: C1, C2]. Both quoted prices are below the hypothetical ₹12/sqft average [ID: C3]. These comparisons assume the same billing period and service scope, which the excerpts do not specify. A reports 99% uptime; B reports frequent power cuts, but B's uptime and backup arrangements are unknown. A numerical reliability comparison cannot be established from these excerpts.\n    **பகுப்பாய்வு:** A-வின் குறிப்பிடப்பட்ட விலை B-யின் விலையைவிட சதுர அடிக்கு ₹2 அதிகம் [ID: C1, C2]. இரு விலைகளும் கற்பனையாக வழங்கப்பட்ட ₹12/சதுர அடி சராசரியைவிடக் குறைவு [ID: C3]. கட்டணக் காலமும் சேவைகளும் ஒன்றே என்ற நிபந்தனையில் மட்டுமே இந்த ஒப்பீடு பொருந்தும்; அவை மேற்கோள்களில் குறிப்பிடப்படவில்லை. A-வுக்கு 99% சேவை நேரம் கூறப்பட்டுள்ளது. B-க்கு அடிக்கடி மின்தடை ஏற்படுவதாகக் கூறப்பட்டாலும், அதன் சேவை நேரமும் மாற்று மின்சார வசதிகளும் தெரியவில்லை. இந்த மேற்கோள்களிலிருந்து நம்பகத்தன்மையை எண்ணிக்கையால் ஒப்பிட முடியாது.\n\n",
+      "rationale": "Retain price difference; avoid equating power cuts with measured downtime and state missing billing scope."
+    },
+    {
+      "column": "enhanced_completion",
+      "before": "*   **Risk:** E-commerce sellers require insured storage for high-value goods; this data gap creates legal and operational risk.\n    **அபாயம்:** இ-காமர்ஸ் விற்பனையாளர்களுக்கு உயர் மதிப்புள்ள பொருட்களுக்கு காப்பீடு செய்யப்பட்ட சேமிப்பிடம் தேவை; இந்த தரவு இடைவெளி சட்டபூர்வமான மற்றும் செயல்பாட்டு அபாயத்தை உருவாக்குகிறது.\n\n### Unit Economics & Break-Even / அலகு பொருளாதாரம் & சமனிலை பகுப்பாய்வு\n*   **Budget:** ₹15,00,000 (Capital Expenditure).\n    **தொகுதி:** ₹15,00,000 (மூலதன செலவு).\n*   **Assumption:** 50% for Setup (₹7,50,000), 50% Working Capital. Rentable Area: 1,500 sqft @ ₹10/sqft/month. Monthly OpEx: ₹10,000.\n    **ஊகம்:** 50% அமைப்பிற்கு (₹7,50,000), 50% செயல்பாட்டு மூலதனம். வாடகை பரப்பளவு: 1,500 சதுர அடி @ ₹10/சதுர அடி/மாதம். மாத செயல்பாட்டு செலவு: ₹10,000.\n*   **Calculation:** Monthly Revenue (1,500 * 10) = ₹15,000. Monthly Net Cash Flow (₹15,000 - ₹10,000) = ₹5,000.\n    **கணக்கீடு:** மாத வருவாய் (1,500 * 10) = ₹15,000. மாத நிகர பணப் புழக்கம் (₹15,000 - ₹10,000) = ₹5,000.\n*   **Break-Even Period:** ₹7,50,000 / ₹5,000 = 150 Months (12.5 Years).\n    **சமனிலை காலம்:** ₹7,50,000 / ₹5,000 = 150 மாதங்கள் (12.5 ஆண்டுகள்).\n*   **Risk:** This extended break-even period indicates high risk with current pricing/capacity assumptions.\n    **அபாயம்:** இந்த நீண்ட சமனிலை காலம், தற்போதைய விலை/கொள்ளளவு ஊகங்களுடன் அதிக அபாயத்தைக் குறிக்கிறது.\n\n### Actionable Experiments / செயல்படுத்தக்கூடிய சோதனைகள்\n*   **Test:** Offer pilot insured storage at ₹11/sqft to 5 e-commerce sellers.\n    **சோதனை:** 5 இ-காமர்ஸ் விற்பனையாளர்களுக்கு ₹11/சதுர அடிக்கு காப்பீடு செய்யப்பட்ட பைலட் சேமிப்பிடத்தை வழங்கவும்.\n*   **Metric:** Track client retention rate against Competitor B's cheaper, uninsured rate [ID: C2].\n    **அளவுகோல்:** போட்டியாளர் B-இன் மலிவான, காப்பீடு இல்லாத விகிதத்துடன் வாடிக்கையாளர் நிலைத்தன்மை விகிதத்தை கண்காணிக்கவும் [ID: C2].\n*   **Goal:** Validate if bridging the security/insurance gap justifies a premium over C1 and C2.\n    **இலக்கு:** பாதுகாப்பு/காப்பீடு இடைவெளியை நிவர்த்தி செய்வது C1 மற்றும் C2-ஐ விட கூடுதல் விலையை நியாயப்படுத்துகிறதா என்பதை சரிபார்க்கவும்.",
+      "after": "*   **Unknown, not absent:** The excerpts do not establish that either competitor lacks insurance or security. Verify coverage, exclusions, insured inventory limits, access controls and claims procedures before making those comparisons. No legal insurance requirement is established by the supplied evidence.\n    **தெரியாதது, இல்லாதது அல்ல:** இரு போட்டியாளர்களிடமும் காப்பீடு அல்லது பாதுகாப்பு இல்லை என்று இந்த மேற்கோள்கள் நிரூபிக்கவில்லை. ஒப்பிடுவதற்கு முன் காப்பீட்டின் வரம்புகள், விலக்குகள், சரக்குக்கான காப்பீட்டுத் தொகை, அணுகல் கட்டுப்பாடுகள் மற்றும் இழப்பீடு கோரும் நடைமுறைகளைச் சரிபார்க்க வேண்டும். வழங்கப்பட்ட ஆதாரங்கள் எந்தச் சட்டபூர்வ காப்பீட்டுத் தேவையையும் நிறுவவில்லை.\n\n### Decision and follow-up / முடிவும் அடுத்த நடவடிக்கைகளும்\n*   Compare B's lower quoted price with A's stated uptime only within the limits above [ID: C1, C2]. B's insurance status is **unknown**, not uninsured. Obtain comparable dated quotes with billing periods, service scope, uptime definitions and security/insurance documentation from both providers.\n    மேலே கூறிய வரம்புகளுக்குள் மட்டுமே B-யின் குறைந்த விலையையும் A-வின் குறிப்பிடப்பட்ட சேவை நேரத்தையும் ஒப்பிடவும் [ID: C1, C2]. B-யின் காப்பீட்டு நிலை **தெரியவில்லை**; காப்பீடு இல்லை என்று கூற முடியாது. இருவரிடமும் கட்டணக் காலம், சேவை விவரம், சேவை நேரத்தின் வரையறை, பாதுகாப்பு மற்றும் காப்பீட்டு ஆவணங்களுடன் தேதியிட்ட விலை விவரங்களைப் பெறவும்.\n*   The ₹15,00,000 budget alone does not establish rentable area, occupancy, monthly revenue, operating costs, cash flow or payback. A 50/50 setup/working-capital split and a monthly billing period are not supplied. No break-even estimate is justified from these excerpts. Keep these inputs unknown until evidenced.\n    ₹15,00,000 பட்ஜெட் மட்டுமே வாடகைக்கு விடக்கூடிய பரப்பளவு, பயன்பாட்டு அளவு, மாத வருவாய், செயல்பாட்டுச் செலவு, பணப்புழக்கம் அல்லது முதலீடு மீட்புக் காலத்தைத் தீர்மானிக்காது. அமைப்புச் செலவுக்கும் செயல்பாட்டு மூலதனத்துக்கும் 50/50 பங்கீடோ மாதாந்திர கட்டணக் காலமோ வழங்கப்படவில்லை. இந்த மேற்கோள்களின் அடிப்படையில் சமநிலை மதிப்பீடு தர முடியாது. ஆதாரம் கிடைக்கும் வரை இந்த உள்ளீடுகள் தெரியாதவையாகவே இருக்க வேண்டும்.\n",
+      "rationale": "Remove unsupported uninsured/legal-requirement assertions and unrequested assumed financial model; retain evidence-bounded next steps."
+    }
+  ],
+  "provenance": {
+    "source_type": "Supplied hypothetical excerpts only",
+    "source_ids": [
+      "C1",
+      "C2",
+      "C3"
+    ],
+    "external_verification": false
+  },
+  "preservation": "Original prompt, two quoted competitor fact blocks and bilingual security/insurance gap block retained verbatim. Two bilingual regions revised; no training rows written.",
+  "changed_training_rows": [],
+  "native_tamil_review": "pending",
+  "human_reviewed_rows": 0,
+  "final_test_accessed": false,
+  "measured_model_accuracy": null,
+  "remaining_gates": [
+    "Native Tamil and full quality review",
+    "External provenance and semantic/family leakage review",
+    "Matched checkpoint development errors",
+    "Verified balance and cost quote"
+  ],
+  "validation_command": "python training/correction_candidates/validate_review_proposal.py EXPORT_JSONL PROPOSAL_JSON"
+}
