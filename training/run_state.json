@@ -24,18 +24,20 @@
     "13534817-8e94-4034-b585-b3c255f5400d",
     "00665a62-4381-4e5e-b81e-2a2e637e3285",
     "f2c21726-ed8a-4fe0-b332-2c57ffcf9b79",
-    "8cc14931-a46f-4378-b4ca-a5cb9030c52f"
+    "8cc14931-a46f-4378-b4ca-a5cb9030c52f",
+    "119019c4-38e4-4a08-b025-627a9fec4a58",
+    "9f8155c3-7374-4a02-b3af-2ab2440601d4"
   ],
-  "last_checked_at": "2026-12-11T06:12:00+05:30",
+  "last_checked_at": "2026-12-11T08:12:00+05:30",
   "training_runs_found": 7,
   "preflight": null,
   "blockers": [
     "Checkpoint bytes, load/license and matched model evaluation unavailable; runtime credential absent.",
     "V2 and V6 exports downloaded and audited structurally; substantive quality, ranking, semantic leakage and human Tamil review remain unmet.",
     "V7 saved-file materialization previously denied; not retried.",
-    "V9 combined dataset descriptions remain suspect; actual V9 rows not inspected.",
     "Actual Adaption charges/balance and ChatGPT credits unavailable.",
-    "V6 recorded prompt mapping points to 992 N/A rows; alternative prompts exist but are unvalidated. Dual chosen/rejected headings occur in 430 chosen and 369 rejected fields; row49 confirms mixed correct/incorrect sections."
+    "V6 recorded prompt mapping points to 992 N/A rows; alternative prompts exist but are unvalidated. Dual chosen/rejected headings occur in 430 chosen and 369 rejected fields; row49 confirms mixed correct/incorrect sections.",
+    "V9 processed export inspected:1027 N/A prompts without alternative prompt text,3 null rejected values,1288 extra exact prompt occurrences. Structural and substantive review gates unmet."
   ],
   "automated_quality": {
     "sample_rows": 100,
@@ -49,7 +51,7 @@
     "reviewed": 0,
     "total": 1000
   },
-  "last_status_report": "training/status/2026-12-11_0612_IST.md",
+  "last_status_report": "training/status/2026-12-11_0812_IST.md",
   "evaluation_scorer_version": "finance-structure-v4",
   "human_review_report_version": "human-review-v1",
   "final_source_candidates": {
@@ -140,5 +142,24 @@
   "v2_additional_targeted_review": "training/v2_targeted_review_2026-12-11_0410.json",
   "v2_row6_partial_candidate": "training/correction_candidates/v2_row6_formula_review_v1.json",
   "v6_row49_partial_candidate": "training/correction_candidates/v6_row49_extraction_review_v1.json",
-  "v2_row7_review": "training/v2_row7_review_2026-12-11.json"
+  "v2_row7_review": "training/v2_row7_review_2026-12-11.json",
+  "v9_export_audit": "training/v9_export_audit_2026-12-11.json",
+  "v9_additional_generation": {
+    "dataset_id": "119019c4-38e4-4a08-b025-627a9fec4a58",
+    "status": "running",
+    "requested_rows_from_name": 2500,
+    "verified_rows": null,
+    "actual_cost": null,
+    "launched_this_cycle": false
+  },
+  "v9_processed_candidate": {
+    "dataset_id": "9f8155c3-7374-4a02-b3af-2ab2440601d4",
+    "status": "succeeded",
+    "platform_rows": 13048,
+    "platform_processed_rows": 9802,
+    "export_rows": 9802,
+    "nonplaceholder_string_triples": 8772,
+    "quality_approved": false,
+    "raw_sha256": "4a2239ebfc6e4e5bca55ab99fa6e9bda11ace8563f179dd602b76a64b13722dc"
+  }
 }
