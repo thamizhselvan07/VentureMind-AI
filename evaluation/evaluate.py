@@ -48,7 +48,7 @@ def finance_pass(answer, key, finish_reason):
 def read(path, *, exact_decimals=False):
     # Reference decimals must not round through binary float before scoring.
     options = {"parse_float": Decimal} if exact_decimals else {}
-    rows=[json.loads(line, **options) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
+    rows=[json.loads(line, object_pairs_hook=unique_object, parse_constant=reject_constant, **options) for line in Path(path).read_text(encoding="utf-8").splitlines() if line.strip()]
     ids=[r["id"] for r in rows]
     if len(ids)!=len(set(ids)):
         raise ValueError("Duplicate IDs")

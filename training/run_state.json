@@ -26,7 +26,7 @@
     "f2c21726-ed8a-4fe0-b332-2c57ffcf9b79",
     "8cc14931-a46f-4378-b4ca-a5cb9030c52f"
   ],
-  "last_checked_at": "2026-12-11T04:10:00+05:30",
+  "last_checked_at": "2026-12-11T06:12:00+05:30",
   "training_runs_found": 7,
   "preflight": null,
   "blockers": [
@@ -49,7 +49,7 @@
     "reviewed": 0,
     "total": 1000
   },
-  "last_status_report": "training/status/2026-12-11_0410_IST.md",
+  "last_status_report": "training/status/2026-12-11_0612_IST.md",
   "evaluation_scorer_version": "finance-structure-v4",
   "human_review_report_version": "human-review-v1",
   "final_source_candidates": {
@@ -139,5 +139,6 @@
   "v2_row4_review_candidate": "training/correction_candidates/v2_row4_review_v1.json",
   "v2_additional_targeted_review": "training/v2_targeted_review_2026-12-11_0410.json",
   "v2_row6_partial_candidate": "training/correction_candidates/v2_row6_formula_review_v1.json",
-  "v6_row49_partial_candidate": "training/correction_candidates/v6_row49_extraction_review_v1.json"
+  "v6_row49_partial_candidate": "training/correction_candidates/v6_row49_extraction_review_v1.json",
+  "v2_row7_review": "training/v2_row7_review_2026-12-11.json"
 }

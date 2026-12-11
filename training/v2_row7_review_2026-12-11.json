@@ -1,0 +1,40 @@
+{
+  "version": "v2-row7-cashflow-review-v1",
+  "dataset_id": "8cc14931-a46f-4378-b4ca-a5cb9030c52f",
+  "export_line_1based": 7,
+  "export_rows": 200,
+  "export_raw_sha256": "674d1f4c0088c23ee65eae5ebf69fd3cfaa1917d83a5d71f82788a42d7d86b7b",
+  "row_canonical_sha256": "0616e59e010324fd382511e9e21c780c0ffe77380dbfc1d1d55def26615720c8",
+  "fully_read": true,
+  "findings": [
+    {
+      "type": "cashflow_scope_omission",
+      "finding": "Fee200000 and net disbursement9800000 are correct. The -200000 expression measures fee impact relative to zero operating surplus, not total cash movement including10000000 financing inflow. Treating operating profit as operating cash also requires collections/payments, noncash and working-capital assumptions."
+    },
+    {
+      "type": "unsupported_insolvency",
+      "finding": "Opening cash, committed expansion payment amount/date, collections and other obligations are absent. Capacity limits and an upfront fee alone do not establish insolvency. The case-study prompt permits invented assumptions, but they must be explicitly supplied and reconciled."
+    },
+    {
+      "type": "fee_double_count_risk",
+      "finding": "Conclusion says use net disbursement9800000 and deduct fees from opening cash. Applying both to the same reconciliation would count200000 twice. Use gross10000000 minus fee200000 OR net9800000, not both."
+    },
+    {
+      "type": "source_scope",
+      "finding": "Packet B is generated hypothetical evidence, not an externally verified bank statement. Hypothetical scenario creation is authorized by the prompt; distinguish that from verification."
+    }
+  ],
+  "independent_calculations": {
+    "fee": "200000",
+    "net_financing_inflow": "9800000",
+    "assumed_operating_profit": "0",
+    "conditional_total_cash_change_including_loan": "9800000"
+  },
+  "correction_direction": "Explicitly label cash receipts/payments and opening cash; specify a hypothetical10000000 immediate expansion payment only if needed to construct the requested200000 funding shortfall. Mark that as a new assumption, not a source fact. Preserve net/gross fee equivalence and avoid legal insolvency claims.",
+  "decimal_checks_passed": 4,
+  "training_rows_changed": 0,
+  "native_tamil_review": "pending",
+  "human_reviewed_rows": 0,
+  "final_test_accessed": false,
+  "training_ready": false
+}

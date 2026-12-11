@@ -69,6 +69,26 @@ class FinanceScoring(unittest.TestCase):
                     self.assertEqual(report["finance"]["en"], dict(correct=expected, total=1))
                     (root/"review").unlink()
 
+    def test_jsonl_rejects_ambiguous_fields_and_constants(self):
+        cases = [
+            '{"id":"first","id":"second"}',
+            '{"id":"x","value":99,"value":12}',
+            '{"id":"x","metadata":{"source":"a","source":"b"}}',
+            '{"id":"x","value":NaN}',
+            '{"id":"x","value":Infinity}',
+            '{"id":"x","value":-Infinity}',
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp)/"records.jsonl"
+            for exact in (False, True):
+                for record in cases:
+                    with self.subTest(exact=exact, record=record):
+                        path.write_text(record + "\n")
+                        with self.assertRaises(ValueError):
+                            evaluate.read(path, exact_decimals=exact)
+            path.write_text('{"id":"x","text":"தமிழ்"}\n')
+            self.assertEqual(evaluate.read(path)[0]["text"], "தமிழ்")
+
     def test_report_versions_denominators_and_review_preservation(self):
         with tempfile.TemporaryDirectory() as tmp:
             root=Path(tmp)
