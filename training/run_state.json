@@ -29,7 +29,7 @@
     "9f8155c3-7374-4a02-b3af-2ab2440601d4",
     "23f004cd-765a-440a-ba32-c590f9941c64"
   ],
-  "last_checked_at": "2026-12-11T14:10:00+05:30",
+  "last_checked_at": "2026-12-11T16:09:00+05:30",
   "training_runs_found": 8,
   "preflight": null,
   "blockers": [
@@ -52,7 +52,7 @@
     "reviewed": 0,
     "total": 1000
   },
-  "last_status_report": "training/status/2026-12-11_1410_IST.md",
+  "last_status_report": "training/status/2026-12-11_1609_IST.md",
   "evaluation_scorer_version": "finance-structure-v4",
   "human_review_report_version": "human-review-v1",
   "final_source_candidates": {
@@ -72,7 +72,8 @@
     "lexical_overlap_report": "evaluation/final_candidates/overlap_review_2026-12-05_0215.json",
     "lexical_overlap_scope": "Registry v4 and three packets; 41 lexical probes across 1000 recovered rows, zero hits; semantic/family independence not established.",
     "additional_unregistered_source_candidates": [],
-    "v2_lexical_overlap_report": "evaluation/final_candidates/v2_overlap_2026-12-10.json"
+    "v2_lexical_overlap_report": "evaluation/final_candidates/v2_overlap_2026-12-10.json",
+    "v9_lexical_overlap_report": "evaluation/final_candidates/v9_overlap_2026-12-11.json"
   },
   "comparison_metadata_check": "evaluation/check_comparison.py",
   "paired_evaluation_report": "evaluation/paired_report.py",

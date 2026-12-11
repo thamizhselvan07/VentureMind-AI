@@ -1,0 +1,1772 @@
+{
+  "version": "final-candidate-lexical-overlap-v2",
+  "checked_at": "2026-12-11",
+  "dataset_id": "23f004cd-765a-440a-ba32-c590f9941c64",
+  "row_count": 12302,
+  "export_source": "Actual processed merged V9 JSONL downloaded December11; effective trainer preprocessing/split unverified.",
+  "export_raw_sha256": "3dabafc53f50917a4efbacbb258e0c8e8df85f5bae260966671e1266fc65b35c",
+  "export_canonical_content_sha256": "9a4e1d810601d0eff63fdc11fae38d07b5a811735b382251a0ba488ed70dd822",
+  "registry_sha256": "6d3a1c4b41925aa37a5add5857266ee9a8e8f90d06ddda46026d0fb946242a00",
+  "registry_version": "final-source-candidates-v4",
+  "packets": [
+    {
+      "path": "msme_registration_target_v1.json",
+      "sha256": "6baec65460d3a4a7761cd64b7e80d2892d87171fdcf2ac71bdda7e938f1c2098",
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "family": "FTF-MSME-REGISTRATION-TARGET-01",
+      "prompt_count": 2
+    },
+    {
+      "path": "shopify_cashflow_scope_v1.json",
+      "sha256": "052ff0daa81471f70de970010070c0e637c0fc45a8351d7168f93c0b78ca2564",
+      "source_id": "FTSRC-SHOPIFY-FY2024",
+      "family": "FTF-SHOPIFY-CASHFLOW-SCOPE-01",
+      "prompt_count": 2
+    },
+    {
+      "path": "trai_subscription_scope_v1.json",
+      "sha256": "fa87a229febbc2b483a87664bd1a788662a3a04e7bdffa1346496bca4f2f5326",
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "family": "FTF-TRAI-SUBSCRIPTION-SCOPE-01",
+      "prompt_count": 2
+    }
+  ],
+  "packet_count": 3,
+  "script_sha256": "2eb1ed00b9c84fa98eb87a003df6875c4d52889ee34fe2f327d494608295b2df",
+  "method": "NFKC normalization, casefold, collapse whitespace, then substring match across every exported field; exact normalized lexical match only",
+  "probe_count": 41,
+  "probes_with_matches": 2,
+  "results": [
+    {
+      "source_id": "FTSRC-MOSPI-ASUSE-2023-24",
+      "kind": "url",
+      "probe": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2097316&lang=2&reg=48",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MOSPI-ASUSE-2023-24",
+      "kind": "publisher",
+      "probe": "MoSPI via PIB",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MOSPI-ASUSE-2023-24",
+      "kind": "source_id",
+      "probe": "FTSRC-MOSPI-ASUSE-2023-24",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-RBI-PAYMENTS-2025-26",
+      "kind": "url",
+      "probe": "https://www.rbi.org.in/SCRIPTS/AnnualReportPublications.aspx?Id=1469",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-RBI-PAYMENTS-2025-26",
+      "kind": "publisher",
+      "probe": "Reserve Bank of India",
+      "matched_rows": [
+        {
+          "export_line_1based": 23,
+          "canonical_row_sha256": "1bb7f0e84d5f74797e5463b5a3287b978cf358a478079fe9697d7a25c6e651ff"
+        },
+        {
+          "export_line_1based": 44,
+          "canonical_row_sha256": "d544eb9a8384ae429c1e7e6f700785f8a15ed2c0497a88c4cdb8cd77b30391a6"
+        },
+        {
+          "export_line_1based": 76,
+          "canonical_row_sha256": "7ab6d891dfa5ecd998dd04d9f7af283e6de97736e2bc5fdbadb472f0aef65b3e"
+        },
+        {
+          "export_line_1based": 98,
+          "canonical_row_sha256": "8ec378f7149763b2a9753c5fb5284d7cf0737ce43ac750f8222176297d58ce1b"
+        },
+        {
+          "export_line_1based": 139,
+          "canonical_row_sha256": "f5a34e13c31e86b68de30217c3150a160e827cb8493547cbc8910cd707b3113b"
+        },
+        {
+          "export_line_1based": 147,
+          "canonical_row_sha256": "e485db5e1aa6c92b9bf92871c0580aa88c2d0bca9b81b1d8a631db7c16481ec1"
+        },
+        {
+          "export_line_1based": 191,
+          "canonical_row_sha256": "4ebf616380aac4f5c2896cad8f98589bf778e5aba75b41b363f75755f7d4357c"
+        },
+        {
+          "export_line_1based": 201,
+          "canonical_row_sha256": "d99015d01fb3db0ec6b6bc1a248bd4b7fab9443dd4b0aac011cf8dab39c975c9"
+        },
+        {
+          "export_line_1based": 276,
+          "canonical_row_sha256": "2c258c0ba79e03633475f21a2b66a00af0c32e94dc0a60629f90f9373292590a"
+        },
+        {
+          "export_line_1based": 327,
+          "canonical_row_sha256": "b51143d75c75c1ef5cc23eeb86b28538bbd1407ffe5cd9fd266cd0068628e666"
+        },
+        {
+          "export_line_1based": 330,
+          "canonical_row_sha256": "6203ed10eab54ba14b97abde3674ebb41ffd50b539e35058b6735d9164dd7f82"
+        },
+        {
+          "export_line_1based": 391,
+          "canonical_row_sha256": "b982ae2849cc5a708284226cf7cd8fbff3177483fab3c3ca015673cd0042724f"
+        },
+        {
+          "export_line_1based": 440,
+          "canonical_row_sha256": "899c701ac9b26b437722fac8ca879e05666bc473070a5500e86bb64d36b96f89"
+        },
+        {
+          "export_line_1based": 472,
+          "canonical_row_sha256": "ca6aeaa10f9a6e614b3b29d14379bcdce1a8493e415cd4aa53e8eea5ade873d9"
+        },
+        {
+          "export_line_1based": 483,
+          "canonical_row_sha256": "ba8f3fc628867a407400d2f70f6a6a61af39e4e8edb591ea18b32581abf2520e"
+        },
+        {
+          "export_line_1based": 521,
+          "canonical_row_sha256": "10944b676ae3dae8dccf71b193c28c675caddc06cd6d8d094dbac53e1ade3042"
+        },
+        {
+          "export_line_1based": 581,
+          "canonical_row_sha256": "8f356fa2396eecc1815022ca9a89cef0b0144c07d54cf822a2c8bfcdbdcb3b4e"
+        },
+        {
+          "export_line_1based": 582,
+          "canonical_row_sha256": "0531e4094d1f3ba12d89ac5d1e256717634dd2ed692200867c58af3394f3c4e2"
+        },
+        {
+          "export_line_1based": 648,
+          "canonical_row_sha256": "06475258152a934eea8530b038c953126227426c7c647e1202259d45c2d0bb66"
+        },
+        {
+          "export_line_1based": 661,
+          "canonical_row_sha256": "0022c243cffc7a6d7d7de397878b7ef45e2a683814c64743356691c8c5992346"
+        },
+        {
+          "export_line_1based": 888,
+          "canonical_row_sha256": "0118b711e529fccc65c27c64fb168a3288a2230593a69c1ed26f68f43295a8d1"
+        },
+        {
+          "export_line_1based": 909,
+          "canonical_row_sha256": "25cf7df776ec17e537bfb03eba65110e39cee6047eabd079f9ac087823dde85c"
+        },
+        {
+          "export_line_1based": 942,
+          "canonical_row_sha256": "f9abe22cb1f901c666c9f9f211654b4e78bc5a71c1ee2c735dc16fba9bb18db9"
+        },
+        {
+          "export_line_1based": 958,
+          "canonical_row_sha256": "6a905440341fbe9d56e708e7a770399d849d0200a5d5385b32ea328181911938"
+        },
+        {
+          "export_line_1based": 1005,
+          "canonical_row_sha256": "d450987509335c51740193c85d1feb78254bfdc0d90350c2f600d659a28aad99"
+        },
+        {
+          "export_line_1based": 1019,
+          "canonical_row_sha256": "483b2edce3e17512cd4f73918c45cb57e4017f3086c994bf44c29f059b3f96b8"
+        },
+        {
+          "export_line_1based": 1054,
+          "canonical_row_sha256": "933eeb458a47f44edc91a725bfd8db429ec4b046c803e4cec0db523bb105d12f"
+        },
+        {
+          "export_line_1based": 1100,
+          "canonical_row_sha256": "566f776e115d123adb2313505bc8917366536954fe746610cf1b698ca422b9be"
+        },
+        {
+          "export_line_1based": 1113,
+          "canonical_row_sha256": "e06ce9f2e99e75a81dbb8a9bd65ef36c88d287d2903022722fa581e0861ee9c4"
+        },
+        {
+          "export_line_1based": 1132,
+          "canonical_row_sha256": "3eee0e757f7c2753140c22e77226c7c7e492ac3a9f8c69d4a9ecdd3a715cebcf"
+        },
+        {
+          "export_line_1based": 1192,
+          "canonical_row_sha256": "a0b30ae904a765d6f96fdcdd91ffe01bb1d4c172640b0b28a96a0b39c5207c5e"
+        },
+        {
+          "export_line_1based": 1237,
+          "canonical_row_sha256": "b41fd8d9e23c1f07e15c67c17d1e5a6a279e4fd4cefd7ba3fbd46bd65be83205"
+        },
+        {
+          "export_line_1based": 1279,
+          "canonical_row_sha256": "f8f5a997aa604f23f264e92bd7f9e29e073add16e8a27fd1f3592df08d77702e"
+        },
+        {
+          "export_line_1based": 1324,
+          "canonical_row_sha256": "967eabcd5cdcff4a7992fc125d7f53ac489e5d4af400d2b9f93de9e2e8dc905e"
+        },
+        {
+          "export_line_1based": 1326,
+          "canonical_row_sha256": "d708d0e426fd7815c36b22e88b7d672ab6707294eb8b8a0455f9b70c9cb60b60"
+        },
+        {
+          "export_line_1based": 1362,
+          "canonical_row_sha256": "20e827e3b7b2871a147c9e2ddd429bb47be66d632e27fdf71e67bf9c6cfc53d8"
+        },
+        {
+          "export_line_1based": 1409,
+          "canonical_row_sha256": "cdd4da4c7e294c0aa76386b08fe881f86a475449c6fde9ad2caf3a4d23322e1e"
+        },
+        {
+          "export_line_1based": 1438,
+          "canonical_row_sha256": "4f43e42e83307e616092d22f1b13df35b894a330e7df8254bcb5924d67079019"
+        },
+        {
+          "export_line_1based": 1466,
+          "canonical_row_sha256": "d9d40354c855569a2cbc89b4effa275b1260aefcf6b914338ed103012df011a0"
+        },
+        {
+          "export_line_1based": 1499,
+          "canonical_row_sha256": "c1eeca9060e73ebc4a9f7bbd280ec01502b1e9ef6974518e8e038dd739377dc0"
+        },
+        {
+          "export_line_1based": 1588,
+          "canonical_row_sha256": "b52d0c365d6a1ad43fe0e237e03aa31a9e4b4d67d59c560ac75f6930a31dddc1"
+        },
+        {
+          "export_line_1based": 1638,
+          "canonical_row_sha256": "696c1a74aff5791146475d6da9aba0622d99bbdf0df5d77166198b1e28ae8737"
+        },
+        {
+          "export_line_1based": 1656,
+          "canonical_row_sha256": "0ac758db3001cc3754e8882cd8b68fb36035d85bb5ccd4747d9a48e6987e3024"
+        },
+        {
+          "export_line_1based": 1724,
+          "canonical_row_sha256": "8d7fbed7906cbd02f484ca2d8877694afc57ee1f21587d0d6011579fbc36d53e"
+        },
+        {
+          "export_line_1based": 1776,
+          "canonical_row_sha256": "22cffcc985656175d7dd15a331b567a596318294b47083cac2409892f28d01f9"
+        },
+        {
+          "export_line_1based": 1824,
+          "canonical_row_sha256": "49d88fffd07144597dd7f42f905397d55fa2b8fd6253d5569d0b8f338ec7b2dd"
+        },
+        {
+          "export_line_1based": 1973,
+          "canonical_row_sha256": "eeed8a08362dbcc0e206d1232b1fffe8acd6644805c2db3cdec226e2a33d1a82"
+        },
+        {
+          "export_line_1based": 2083,
+          "canonical_row_sha256": "ba4b9b41e2a4a0f75702d2bc485567f54053aaf96677a0abae684eba804ce857"
+        },
+        {
+          "export_line_1based": 2139,
+          "canonical_row_sha256": "cb3a3f8950ee33ebf224ebcb7a4c56fa564c47cee92c78f0567485173c1c0b73"
+        },
+        {
+          "export_line_1based": 2153,
+          "canonical_row_sha256": "539b1bf17fb7d765a61821238d68d055b5b9311fac2d7fd28854a530938b6ed5"
+        },
+        {
+          "export_line_1based": 2187,
+          "canonical_row_sha256": "7abeb08bb6d9ddfca6b25fd1670b341baa1f822ef92ef0a65d77db1b97335c1c"
+        },
+        {
+          "export_line_1based": 2227,
+          "canonical_row_sha256": "11d9e5602629986b70e4c5241b32432d89ec9c842dd4c0ffe975235862a9d76e"
+        },
+        {
+          "export_line_1based": 2230,
+          "canonical_row_sha256": "f6e78e7b66a587f93b78116f403b5ae799256f5b6d4149784efdfc2a6f37b8e0"
+        },
+        {
+          "export_line_1based": 2240,
+          "canonical_row_sha256": "02d2ac7a3136690331eaa47592866cac04692ee2cb1d9fc3688003e374e2ca0b"
+        },
+        {
+          "export_line_1based": 2341,
+          "canonical_row_sha256": "988a70a7fa4776847b33fa070b54f1ea0c81caa2fe575379f2ac07b134e01971"
+        },
+        {
+          "export_line_1based": 2343,
+          "canonical_row_sha256": "a399b776640e1189e81aff915350fbdd64f8ed7300d7f47dbff79bd1afed9792"
+        },
+        {
+          "export_line_1based": 2405,
+          "canonical_row_sha256": "f9efd76603fc664815da91069c98459af2328c8e01b8ba9402fbc06b0eb0e88e"
+        },
+        {
+          "export_line_1based": 2407,
+          "canonical_row_sha256": "a7b1e25bdfb82c1689c1f88ea0e5a5eb93315272cc6d7fb8f06eda775467c561"
+        },
+        {
+          "export_line_1based": 2429,
+          "canonical_row_sha256": "7708cb3a1b3dba131d6a2136dc709a7aadb9320215ec9d4a8146fb7e657071e5"
+        },
+        {
+          "export_line_1based": 2519,
+          "canonical_row_sha256": "fc84b7b265bf328de81fed9d74f77ca9dcabe3903b23e1126474bdd9a15abd5c"
+        },
+        {
+          "export_line_1based": 2585,
+          "canonical_row_sha256": "151ccdd87647301f40a644f262758a1d291978008a5b7758ba231ba258cfb396"
+        },
+        {
+          "export_line_1based": 2612,
+          "canonical_row_sha256": "000a4a2299681563106a0b2d5b0ba7a8a7bfadec267d00300a49b8040d335a33"
+        },
+        {
+          "export_line_1based": 2627,
+          "canonical_row_sha256": "b06180b2526424430b799ccf441017e7d3c0ee276ad85539cf8b65c2da0eff13"
+        },
+        {
+          "export_line_1based": 2666,
+          "canonical_row_sha256": "2374b0f34a4998899bb2946a31937f68e81bd0ccd351674a2335a8f0c98fe383"
+        },
+        {
+          "export_line_1based": 2719,
+          "canonical_row_sha256": "e1f3a2d053dfdce163bc299d180c9c076175e3dbb46356498756d7faf034d93c"
+        },
+        {
+          "export_line_1based": 2730,
+          "canonical_row_sha256": "b869872dcac845c3399888d94e0229070ce702768aaaa840334971b055936431"
+        },
+        {
+          "export_line_1based": 2750,
+          "canonical_row_sha256": "e719365dd02f97f319a0960057351f14f927fa1be79bab1eb5b795190e6d4424"
+        },
+        {
+          "export_line_1based": 2765,
+          "canonical_row_sha256": "2238a192d540e6d8bc0ebc725ae8f8f379f2528ddd1a846eb069fa6519e398b5"
+        },
+        {
+          "export_line_1based": 2781,
+          "canonical_row_sha256": "5b20af88776e79b4334250e055aed15a2c67a3a46099063e8a6db6b3ac9c2902"
+        },
+        {
+          "export_line_1based": 2787,
+          "canonical_row_sha256": "608c41657922a3d9cbb7c1043437528f41155ac0873f882107d941cc110f161a"
+        },
+        {
+          "export_line_1based": 2796,
+          "canonical_row_sha256": "0527218d6a5bf1b1d7ea75365dac8e6a44eae0a05959d96e8dda1df634d80b6a"
+        },
+        {
+          "export_line_1based": 2827,
+          "canonical_row_sha256": "9427ef70eb9ea3f9c4b70709d75200e44ccd79ff82cf76f26113c5ebc5ba2d07"
+        },
+        {
+          "export_line_1based": 2864,
+          "canonical_row_sha256": "c286b8c0e964f28d122286a480ff58b062ae87ccd1e5a6cdf22da78561a3c77c"
+        },
+        {
+          "export_line_1based": 2884,
+          "canonical_row_sha256": "1a2287f43d4d38032258261df1de3842081c6b64b1959a0b4c16cb19070bc9a1"
+        },
+        {
+          "export_line_1based": 2888,
+          "canonical_row_sha256": "239428c0f8e1a18d037a69dcc34a62c5f649013b6d79487d3711b9f10be9de6f"
+        },
+        {
+          "export_line_1based": 2890,
+          "canonical_row_sha256": "cc36f80220065ec5b43aa0592f59fd54b80e18288e2bfc68eb0934cee7d3dc94"
+        },
+        {
+          "export_line_1based": 2894,
+          "canonical_row_sha256": "ff6fa6fbcd3db7bacbfee9bd62dc8fa8e08a700c975833c0c42ac312c54fcaeb"
+        },
+        {
+          "export_line_1based": 2983,
+          "canonical_row_sha256": "8f0ef523d1652fada576a401b137a63d5d654a915c32a4d80fc9f985e2b99ccc"
+        },
+        {
+          "export_line_1based": 3009,
+          "canonical_row_sha256": "56c7c3401effb818d9c80503e76b9c8c52cb5293478e3700964d7f2895f4c993"
+        },
+        {
+          "export_line_1based": 3023,
+          "canonical_row_sha256": "f7858da9745457ebe09e634be7db2c287e573693acd8ddd7479370603618067f"
+        },
+        {
+          "export_line_1based": 3125,
+          "canonical_row_sha256": "c4a7302f39833851a9aa6bc6ce557200c3c31ad977e7e94f470afae414e9f495"
+        },
+        {
+          "export_line_1based": 3156,
+          "canonical_row_sha256": "d0763855bedaf2862dfef707ca1e228147493bd0684e7afcda0dcd7943198818"
+        },
+        {
+          "export_line_1based": 3158,
+          "canonical_row_sha256": "7570ee3a1a39d7314bc1e25507195dc91a410d75712211ff6c97aa84af7a32bf"
+        },
+        {
+          "export_line_1based": 3180,
+          "canonical_row_sha256": "842a3fbc9c0484cf6fa358922d0eab269a3b4cb67d42566f5ef964e42770ea5e"
+        },
+        {
+          "export_line_1based": 3189,
+          "canonical_row_sha256": "93f40eb7f9e3a0529d890a96ad1a36af0b5a739adcb26dc2a75b9b1a7b476bd2"
+        },
+        {
+          "export_line_1based": 3253,
+          "canonical_row_sha256": "70881ce341cf229fb8c5f55d01d81a574bf9376643cbc221246899ce1f32fceb"
+        },
+        {
+          "export_line_1based": 3329,
+          "canonical_row_sha256": "4a61bd9b34511a4326f68e601218cb4481af7349bdc15106870d5ba204623faa"
+        },
+        {
+          "export_line_1based": 3345,
+          "canonical_row_sha256": "bfda932746fc4c7bb791e625ac944e491572cf2a7a0ac515c37f5fe4d355dd03"
+        },
+        {
+          "export_line_1based": 3412,
+          "canonical_row_sha256": "6cdd2668b065d73a424ba3b01d683e707f3599b67cae18717e934058edf8df02"
+        },
+        {
+          "export_line_1based": 3421,
+          "canonical_row_sha256": "6489b9447b0d09d184b24262a67366dc5e44fd42525390601a4c189a5098da3e"
+        },
+        {
+          "export_line_1based": 3436,
+          "canonical_row_sha256": "0437f13e425e2fcad92f0b5f515fa60c3ca1b5ea29c65fcfba5f7e985d6d7d3d"
+        },
+        {
+          "export_line_1based": 3502,
+          "canonical_row_sha256": "c4b73211c7337a78f1d28acb345131cf2a5bbf00adf29a985076dd1c3e91f2d3"
+        },
+        {
+          "export_line_1based": 3536,
+          "canonical_row_sha256": "a24051b0ebef070b531ba35d900c05d4f380470626bcd5a5be523b773d8c8182"
+        },
+        {
+          "export_line_1based": 3544,
+          "canonical_row_sha256": "38456ec4ea2deff69fb35cc3c486b84dfc0b1df940a1fa7ff5ccee7326161e58"
+        },
+        {
+          "export_line_1based": 3608,
+          "canonical_row_sha256": "279baf6d4f4f751c0084a653267891ba2b396a8bcd56c30018b29dadc6000bd0"
+        },
+        {
+          "export_line_1based": 3615,
+          "canonical_row_sha256": "14bbec48a3b1c328b4f4326d8591a3027441481ac9e12897197b610f4c2d59cb"
+        },
+        {
+          "export_line_1based": 3655,
+          "canonical_row_sha256": "9b34c5d6a830079af12bd3cbb5c9122f70ed25566cf07204648eb7db2a7ca5e7"
+        },
+        {
+          "export_line_1based": 3686,
+          "canonical_row_sha256": "ccde7978c37502d9675ea04ca61e9e3948ccea240a731ccce7f074028bd1742d"
+        },
+        {
+          "export_line_1based": 3699,
+          "canonical_row_sha256": "21ca8ce3c726f6dbafa06550ef3e4bfd17dcb618d79df5144896ecc5f7b26343"
+        },
+        {
+          "export_line_1based": 3701,
+          "canonical_row_sha256": "56283f8e2fbd9e347a6c603afbd4152e593d9b61b05edc25c9440f7dbf624231"
+        },
+        {
+          "export_line_1based": 3729,
+          "canonical_row_sha256": "8e6110b55b5c8bb5dd04c5cd539a205dc1a258dc2d75bf06c29ee4d4cf6608eb"
+        },
+        {
+          "export_line_1based": 3747,
+          "canonical_row_sha256": "a5f704c6c3ee25428cd1cefb8014afe5651ec4bd18165a24262b8e1b9d377e15"
+        },
+        {
+          "export_line_1based": 3770,
+          "canonical_row_sha256": "eb8765a6fda1fe64b791a0ee41cba918aa6eb99189f55142848015e456a5d97e"
+        },
+        {
+          "export_line_1based": 3805,
+          "canonical_row_sha256": "7ea08d2baa9aefd9f292583f64d6614a33a287f195a985dde4f700b308307d81"
+        },
+        {
+          "export_line_1based": 3828,
+          "canonical_row_sha256": "0213b7eea842ab14898b930acbc8d8184ccb651ebca74c0ab35d6bdec9260b06"
+        },
+        {
+          "export_line_1based": 3844,
+          "canonical_row_sha256": "03a028cdf00a08727b878e753228c3066e3a090c1284b82aaf2039fd73ba51fe"
+        },
+        {
+          "export_line_1based": 3852,
+          "canonical_row_sha256": "15857c704415d1f380a705e34b332f1189626c6c6674c64552a210f46e6aaada"
+        },
+        {
+          "export_line_1based": 3855,
+          "canonical_row_sha256": "38c4312043f1116208125bad956b9291b2c50a541e87a7cc73c03091618f121f"
+        },
+        {
+          "export_line_1based": 3912,
+          "canonical_row_sha256": "db5578679693a5fb4e3e9c6c5f4c49e875f5e5fd9e637a826e480b73c2e0e498"
+        },
+        {
+          "export_line_1based": 3924,
+          "canonical_row_sha256": "5da82984c54e91efd78e80b6fa9ad91b4af608c8e4a6a61260085c7e180a837e"
+        },
+        {
+          "export_line_1based": 3937,
+          "canonical_row_sha256": "7efbd47054ac3b0d63922482e50c477b977a429d3670cba851752f867f1feca7"
+        },
+        {
+          "export_line_1based": 3968,
+          "canonical_row_sha256": "a603abb73cfa8c5d0d2849b5287b704f4bc96578fbd59d27261fbbfef50d5f29"
+        },
+        {
+          "export_line_1based": 4019,
+          "canonical_row_sha256": "432c3a83f70f3245f9a3566fc1e32edf14bf490ac4960cd4ff39323e04dc43ab"
+        },
+        {
+          "export_line_1based": 4022,
+          "canonical_row_sha256": "afad1294eff8ddccc5ac9216bec21ae9fd6e5f655dd5376ca444071cf9d04cc0"
+        },
+        {
+          "export_line_1based": 4036,
+          "canonical_row_sha256": "a96f500fac545a41e386416b128b7771524db92dd7f2f689e33ad0547b1372bd"
+        },
+        {
+          "export_line_1based": 4038,
+          "canonical_row_sha256": "a8ca72f3d27cc16b40d8c0d0023510757c4149c18d89bf62405beb7281e6f57b"
+        },
+        {
+          "export_line_1based": 4047,
+          "canonical_row_sha256": "ad05a4000291ec3b5e665dd6d0895fefc194da536082b974694fba5049e4a280"
+        },
+        {
+          "export_line_1based": 4073,
+          "canonical_row_sha256": "2ee5fae11f01db3931d62bc0b12df2911a775e067932a9aa3081d8ac900aa9e9"
+        },
+        {
+          "export_line_1based": 4095,
+          "canonical_row_sha256": "55c73d7092c4682515fcdeb41d11d72b8e4a5733495c984756801117c44981b8"
+        },
+        {
+          "export_line_1based": 4137,
+          "canonical_row_sha256": "21bdaab96793608e96606fdfe506141b474aa83c0826cb55924392c33b3b40b8"
+        },
+        {
+          "export_line_1based": 4188,
+          "canonical_row_sha256": "0f3db87100cbcf3366e23c326fd4d019d32d1d5de727591e9bd433f0a1198733"
+        },
+        {
+          "export_line_1based": 4224,
+          "canonical_row_sha256": "6cad4029a49ac8d8c8eab266706ed505b07e9b0a7c59bb2de2bf24f79a4ab182"
+        },
+        {
+          "export_line_1based": 4265,
+          "canonical_row_sha256": "788d8faaf5aa0aa6dfa022a88bf257c8532e233024944e0924344b858e02197a"
+        },
+        {
+          "export_line_1based": 4278,
+          "canonical_row_sha256": "51fb9bd8e78d8c934027c44f0ffa995b74b885438799aab356ed7ef7075b9e99"
+        },
+        {
+          "export_line_1based": 4328,
+          "canonical_row_sha256": "543bc867b2ee98d1b46b5feda6beab6c5fa30fdbbd52fccd18dae99ee902e676"
+        },
+        {
+          "export_line_1based": 4349,
+          "canonical_row_sha256": "e23575108868a3c99e732c6082ea8de48cbd71907ae6f914c9bd8ec196c85f56"
+        },
+        {
+          "export_line_1based": 4426,
+          "canonical_row_sha256": "7855d37c648923960d000ea09f367b0691036dcec8a46c2ede6454e68cad8453"
+        },
+        {
+          "export_line_1based": 4463,
+          "canonical_row_sha256": "6687a1f090490c84477942d0228ce4871e7c4835c01d17ce9d2ed8117d4ff778"
+        },
+        {
+          "export_line_1based": 4465,
+          "canonical_row_sha256": "52b85b204600ebac6b73fa20af76bf45f30bc55e5bca4f41db843832bd0c81a5"
+        },
+        {
+          "export_line_1based": 4476,
+          "canonical_row_sha256": "07659610ed4b8f171c609e01669fbbf9893968c10343cb3ba72d9f0cb48cb973"
+        },
+        {
+          "export_line_1based": 4505,
+          "canonical_row_sha256": "15a0ada21314732620b1e97dd9630ec8a9e49d519695277aabc0ccb0ef04fc8b"
+        },
+        {
+          "export_line_1based": 4558,
+          "canonical_row_sha256": "c6ab972b03cecb0a0d838b11402246be02ae03f907111a9e7324e6bcb007f8c3"
+        },
+        {
+          "export_line_1based": 4587,
+          "canonical_row_sha256": "826ee441aa9bc177ebd4357e91536344aab8e4315a06f7b59db0930e54a44114"
+        },
+        {
+          "export_line_1based": 4591,
+          "canonical_row_sha256": "18859d387f02bf1dca8e2191d5c27daa6983ab9899d420cc884f8afb39123aea"
+        },
+        {
+          "export_line_1based": 4595,
+          "canonical_row_sha256": "6f04211a98e4503586622bf363687f314efcea47c6ee3e271a8502e5802d2ea4"
+        },
+        {
+          "export_line_1based": 4679,
+          "canonical_row_sha256": "fcd9d4aac8550304626172fe7035bc06644b1ac5beebcd2c8a54aacec551a1ea"
+        },
+        {
+          "export_line_1based": 4699,
+          "canonical_row_sha256": "b83d9028cc02359fe7629f07d3206d2da2914276e3c09377347e62e62cfda1a4"
+        },
+        {
+          "export_line_1based": 4709,
+          "canonical_row_sha256": "71ddd6d46b31f6835f599dabc3ce3d16301166d6b0254b0096ea44d05586e226"
+        },
+        {
+          "export_line_1based": 4797,
+          "canonical_row_sha256": "0200971822e940ed12003745338f655d5a654822cf553dfd8dbede80796142a7"
+        },
+        {
+          "export_line_1based": 4810,
+          "canonical_row_sha256": "c69078f129b8434ce57f80e11d7c37a51e8898521454792ebca9cdb201b58ad2"
+        },
+        {
+          "export_line_1based": 4812,
+          "canonical_row_sha256": "ce5dbe8438a2c07cf9384ec90769229200afcefc84f941832a0882f007d9e93a"
+        },
+        {
+          "export_line_1based": 4821,
+          "canonical_row_sha256": "64fa8c4b254a55dda99c469d3326968bed17d4e835fedb84ff5515773e99c47f"
+        },
+        {
+          "export_line_1based": 4825,
+          "canonical_row_sha256": "7c08bcd30f696bb783dfac230b7397569e4360275540a304848057e4c91afc1e"
+        },
+        {
+          "export_line_1based": 4852,
+          "canonical_row_sha256": "e58461a2063f21e63be7f4a88bbf17e24c2e2486b40a9d5bdcefb4e39481410b"
+        },
+        {
+          "export_line_1based": 4959,
+          "canonical_row_sha256": "345d327890f88cc373d416c75a638bf2ed0361ce285defe8205a13638931bd2d"
+        },
+        {
+          "export_line_1based": 4982,
+          "canonical_row_sha256": "f336b81f2a92d6b3156fd155106550f190e5dfa2a7847e09a0fa3c6ec8b205c0"
+        },
+        {
+          "export_line_1based": 4991,
+          "canonical_row_sha256": "354578ac17667ec8b5792758cab837600656d917ea38afd095162d08f6a632b0"
+        },
+        {
+          "export_line_1based": 4997,
+          "canonical_row_sha256": "0d6d3114b9569b1f9e3d844d8fdac742933fd6e22cb4278f46284a23acb8f151"
+        },
+        {
+          "export_line_1based": 5011,
+          "canonical_row_sha256": "d6a354a857c859e8245c73f0c7f525d45885bdfdcf15a7c0f6567c7c6e56278c"
+        },
+        {
+          "export_line_1based": 5030,
+          "canonical_row_sha256": "214cc2dc2570df2ff8b92661faea17c504374387944bacdab392ee0573daa957"
+        },
+        {
+          "export_line_1based": 5128,
+          "canonical_row_sha256": "9665177ed2902b8b7db27ac3c1e7a12b98a6820a62e0c16e53e72702fdf54cab"
+        },
+        {
+          "export_line_1based": 5130,
+          "canonical_row_sha256": "c50c2e1cc159adcea01c07064ee4c8ed41ce263ca8dea2f919fa6ffea69de38b"
+        },
+        {
+          "export_line_1based": 5141,
+          "canonical_row_sha256": "e986a24dd8d44a74012ea6fd3b38ebf419e8a84ebc1cd41fe3870fc2da668198"
+        },
+        {
+          "export_line_1based": 5175,
+          "canonical_row_sha256": "223b46f8572caf1633cdc4ed3ee423f1e7dae33d299fdfde94d089a05216938d"
+        },
+        {
+          "export_line_1based": 5249,
+          "canonical_row_sha256": "44bf9552a566fb85fc2561cca87c5c9a4ceebfd6e5a36cea8429466b91de3eec"
+        },
+        {
+          "export_line_1based": 5257,
+          "canonical_row_sha256": "d686a0c33921c613ffb158e5972f218c100ac8444e39bc3eedd9d687173ed6eb"
+        },
+        {
+          "export_line_1based": 5262,
+          "canonical_row_sha256": "7cadc343416c855b0be4a2ad1db3dad417219e45b4b000d7ae1f983c8f4aee3d"
+        },
+        {
+          "export_line_1based": 5297,
+          "canonical_row_sha256": "ee2c5e334e2b622a916ce327a03cad603a73f015107b39a1d4ad3655a0bc1ef3"
+        },
+        {
+          "export_line_1based": 5323,
+          "canonical_row_sha256": "497754eaac1fbe2420a61b8e6dd97a6e7c6f5946c77f903d053986fec0ec9f7e"
+        },
+        {
+          "export_line_1based": 5345,
+          "canonical_row_sha256": "08b1d3fdf4af5a6f015547ba6b7efef23a6a6485209b141531a31ee25602950e"
+        },
+        {
+          "export_line_1based": 5350,
+          "canonical_row_sha256": "c8456fea451433f59cc7cf2273d427b448e2b8624d3684476d89f95f9f618c80"
+        },
+        {
+          "export_line_1based": 5391,
+          "canonical_row_sha256": "52c0f1fae8571ec4faeeb28b3079c3661afc4ba54e4094660b73f241b42d1c8d"
+        },
+        {
+          "export_line_1based": 5456,
+          "canonical_row_sha256": "d844a0e20ebab466c55c61473b36b27795f143f2af98795fab6c45f15790aa77"
+        },
+        {
+          "export_line_1based": 5489,
+          "canonical_row_sha256": "080b47bdd696badf70c1250b3873ab7363f87e5404cc9c192f6033552d2e71f2"
+        },
+        {
+          "export_line_1based": 5521,
+          "canonical_row_sha256": "1b4a67aee3cf2a30ae146356feb4595f9ad8b849b99cbdb37eb2d94d7c82c56c"
+        },
+        {
+          "export_line_1based": 5531,
+          "canonical_row_sha256": "362722a6d2d4bf748637d50556254c5b3d9da442825759c28aa2965a28f25e51"
+        },
+        {
+          "export_line_1based": 5573,
+          "canonical_row_sha256": "898f9c42ffd98dfe559890e7e071fe3c405d344dcfab2ec344e440c64b9b6435"
+        },
+        {
+          "export_line_1based": 5574,
+          "canonical_row_sha256": "0781b801cc0ad16feef4ac8d0bc53d77806f4a22c75352b78b2082ee2d1bd9d4"
+        },
+        {
+          "export_line_1based": 5586,
+          "canonical_row_sha256": "e74913a329fb44b2229bde919c14099bcb5ceb0618aae30f6855df362e9dbcf8"
+        },
+        {
+          "export_line_1based": 5761,
+          "canonical_row_sha256": "1169332dbe4273171545d2d8cc70836ea4f1e61ad41d4249edf40fe8e92aca61"
+        },
+        {
+          "export_line_1based": 5763,
+          "canonical_row_sha256": "ecf276baf5dc9fd645f338bbce895fcba494344776fe952c5f5529ecb8cab46b"
+        },
+        {
+          "export_line_1based": 5794,
+          "canonical_row_sha256": "3d8672de941fd4615e70ae3753d7c65b5f7fefadacfdebf22cd10796e1a5a0b4"
+        },
+        {
+          "export_line_1based": 5876,
+          "canonical_row_sha256": "6c269b6ec38721bbfe88e9b8bbde884a1ea427f0d3e08ef2a12083163b1ec59e"
+        },
+        {
+          "export_line_1based": 5954,
+          "canonical_row_sha256": "3002560f593237b76b885f2f348bf0e281c623e1531689056d29b163abbe8672"
+        },
+        {
+          "export_line_1based": 5965,
+          "canonical_row_sha256": "8acca5e67a57d77bafb487c9930daa01055f1bf94923dcffc7368d90657a8dcd"
+        },
+        {
+          "export_line_1based": 5981,
+          "canonical_row_sha256": "705e86ff81d01e5d7861a08e6b50dae4549c805e7e864797426d7f06f7e78f4f"
+        },
+        {
+          "export_line_1based": 6012,
+          "canonical_row_sha256": "a526ff1686f4848944dac0ee94bb77edfd49c314b466128fd4f8e6042b17463d"
+        },
+        {
+          "export_line_1based": 6094,
+          "canonical_row_sha256": "31e37307bd5ac5c98e1a24ea7ca536120f1bcea6359627923bf5fd4d47305f73"
+        },
+        {
+          "export_line_1based": 6097,
+          "canonical_row_sha256": "4c5ecc06b1218ed36afa59c4ce773cf73def11d6aff35202be25295218c907b2"
+        },
+        {
+          "export_line_1based": 6227,
+          "canonical_row_sha256": "ba9a8a6bd3457d02a983e21ae1a28c11ab19c070904e20c7b3fb23dbae67a9d9"
+        },
+        {
+          "export_line_1based": 6234,
+          "canonical_row_sha256": "95291f8007439116bf7ec61a371d43faebd0f125303d9677683bdd3a3540c368"
+        },
+        {
+          "export_line_1based": 6245,
+          "canonical_row_sha256": "195fc073b7ef70d16886e933cdb4b4b17fb791949206cec8850a1a3a346f8984"
+        },
+        {
+          "export_line_1based": 6259,
+          "canonical_row_sha256": "c15c88f33115305e1fa3f1f0cd1300dfb9cfac823bb3cd0a1febd417370b7ad4"
+        },
+        {
+          "export_line_1based": 6325,
+          "canonical_row_sha256": "7550d6fa4f49beb1a484134c72136c516517d69ee0476612e76ada5a18a09163"
+        },
+        {
+          "export_line_1based": 6349,
+          "canonical_row_sha256": "c9fc58150d5d575757e8d767593ceaecb2acc2c11aa8d190f0f9ea41036ef26c"
+        },
+        {
+          "export_line_1based": 6398,
+          "canonical_row_sha256": "2814158294eea8f255ce2094c5422b62e64afd252085549e057340fdf9ab8db8"
+        },
+        {
+          "export_line_1based": 6418,
+          "canonical_row_sha256": "56ebf291418f76f6d3ef00f49a17ad289806cd8986f6ba02e6386e536a1766fd"
+        },
+        {
+          "export_line_1based": 6492,
+          "canonical_row_sha256": "b6520e33a4e41b175d14d566d26013db7d769e5992b6bab1e95a8c69b193f26a"
+        },
+        {
+          "export_line_1based": 6528,
+          "canonical_row_sha256": "69853a4b7907686bf1b585e1bf508a94cae8778d501e70ff239ca5d9ed0e9eeb"
+        },
+        {
+          "export_line_1based": 6534,
+          "canonical_row_sha256": "a63dcc16bb5c3caa70888a6ef8dfdc203591bc2864e23d570ac3966dba02fbde"
+        },
+        {
+          "export_line_1based": 6543,
+          "canonical_row_sha256": "d6bae62f500a2b0ee45c0e7fec2d7024e05628205e592ba762b1d69de70d4f38"
+        },
+        {
+          "export_line_1based": 6571,
+          "canonical_row_sha256": "f857b3ebde98cc7fbd969d70e85d8cd7b5d452b29a355bedec9d5ae68980b901"
+        },
+        {
+          "export_line_1based": 6591,
+          "canonical_row_sha256": "de52b51936ac4e5a8be100c91c9f88fc2041db3fe796e5e3b16ac20814cbad65"
+        },
+        {
+          "export_line_1based": 6606,
+          "canonical_row_sha256": "6cd12451765789cbdb9ad7f5732866e6a850b64efb14b92dca26cfc3c8ec471f"
+        },
+        {
+          "export_line_1based": 6646,
+          "canonical_row_sha256": "1e8f1455bf4ab56e8950e11383d58c4b69c2a2324de216fcabaa7e617dedf52f"
+        },
+        {
+          "export_line_1based": 6660,
+          "canonical_row_sha256": "f841513fb8818877f7a63c43f91ba9c7df19023f7e434a782a6c29df58ba15bf"
+        },
+        {
+          "export_line_1based": 6739,
+          "canonical_row_sha256": "2489ffa72c8fc8fc33c04d684a8cbd4008abe026acc6bca25c75d21dd25e7345"
+        },
+        {
+          "export_line_1based": 6750,
+          "canonical_row_sha256": "09a3d0d5e80dcf07f7915f48192f5cfbfb84058a3a0ddca54ec7883124726683"
+        },
+        {
+          "export_line_1based": 6764,
+          "canonical_row_sha256": "4bde46949bbd1ac4a6d33fa3c3ab8c590e3d6a1a991568d4f3745ff422cbea6c"
+        },
+        {
+          "export_line_1based": 6790,
+          "canonical_row_sha256": "53de8fe706f3abc78f9f73d0a1d32100d673cf94b2faa4d5a6865904b2a373ba"
+        },
+        {
+          "export_line_1based": 6801,
+          "canonical_row_sha256": "ac3590232dc8c9b410c019bf221a82d3b96edc19d7cdb40a842284245cd33aa2"
+        },
+        {
+          "export_line_1based": 6836,
+          "canonical_row_sha256": "db2e033530cf05605baa7e0f3eabec999f7c6c94dcfe62d15ad829e65d9fe4e6"
+        },
+        {
+          "export_line_1based": 6840,
+          "canonical_row_sha256": "bce4f61f792582cce6eeb51404b5f009e63a6cd0f6e6250cd48b83abe04cd329"
+        },
+        {
+          "export_line_1based": 6848,
+          "canonical_row_sha256": "c1b9fe94f4aed66f414f187f9cbc35abd42ac43f1dadb6049fcdee1bef94c651"
+        },
+        {
+          "export_line_1based": 6871,
+          "canonical_row_sha256": "15c896156fd191156df29af3e8f5f6174ac62c50c41a69e905b166c29936b0aa"
+        },
+        {
+          "export_line_1based": 6899,
+          "canonical_row_sha256": "f985f14b00309a16b3e5febb489891d2b90cf966db5bcca254f6b5806e226547"
+        },
+        {
+          "export_line_1based": 6913,
+          "canonical_row_sha256": "9b0ba27065f8d90168a7038624b48915bfb321e17df89b5fd6dde9e4c3be773c"
+        },
+        {
+          "export_line_1based": 6938,
+          "canonical_row_sha256": "44bd738dfc310922a01ff668563642317fa0339c19ff4211fa0a8705b354f5c2"
+        },
+        {
+          "export_line_1based": 6940,
+          "canonical_row_sha256": "0e716431d508012802fb4485ceb7b64edece18684c7f37ce41163e2235ed0838"
+        },
+        {
+          "export_line_1based": 6965,
+          "canonical_row_sha256": "fe76d6d8e4dafc208e1e0dab60e6085b8c582129a08fb73d0c785b5cc1f4cdfa"
+        },
+        {
+          "export_line_1based": 6979,
+          "canonical_row_sha256": "79ce15cbc6e061f95d86985c87f48b561d1bf82785cc33d68543506cb1ed6a1b"
+        },
+        {
+          "export_line_1based": 6995,
+          "canonical_row_sha256": "3e913d680d580721805f749147f795527b554fda376c97d02defad8fe98969d6"
+        },
+        {
+          "export_line_1based": 7089,
+          "canonical_row_sha256": "9317366a0d9c6c4686cf7dd8b38a2c646b76e234dd95c111e46ac913dea5be15"
+        },
+        {
+          "export_line_1based": 7092,
+          "canonical_row_sha256": "3317895e814e00d58e673e01be323a83595659bd78c94487c7a05e444deff547"
+        },
+        {
+          "export_line_1based": 7093,
+          "canonical_row_sha256": "3ac50171d71d77e496b38c0df215ff07718e760ba12cce144deef8335111ff07"
+        },
+        {
+          "export_line_1based": 7123,
+          "canonical_row_sha256": "886317fc778d699bd90996c52a74cdb4dd8eb4c640a3bcf3c187394fd8920e7d"
+        },
+        {
+          "export_line_1based": 7134,
+          "canonical_row_sha256": "1710ef73bf3922ab986e074651d79ee23a76d0607e66b7804b317104368aea50"
+        },
+        {
+          "export_line_1based": 7150,
+          "canonical_row_sha256": "6c4cfca2670fade6afc903d0a955e098de12433bbbbe7406f05783866fa8101d"
+        },
+        {
+          "export_line_1based": 7175,
+          "canonical_row_sha256": "cbe128824de485f9a3482a713fdbf4b93b55cb3a9b06d246d14ad86b6963fc12"
+        },
+        {
+          "export_line_1based": 7228,
+          "canonical_row_sha256": "eea274b59c258f2a45c122453de27dd2af44b463de96eb109f4e383b7488cc45"
+        },
+        {
+          "export_line_1based": 7273,
+          "canonical_row_sha256": "07f36905cc3760d57c1ae8fe7947acfcc97739113e961c4728dd8bf89cd3f3eb"
+        },
+        {
+          "export_line_1based": 7280,
+          "canonical_row_sha256": "2e8f1716cb19949d32acb3054947bbec0c4b32329915a0462c381a80af975a84"
+        },
+        {
+          "export_line_1based": 7315,
+          "canonical_row_sha256": "029374ad23717aedc152802cbd2aef06b2ff6fdf240334003d65366eff4dbd20"
+        },
+        {
+          "export_line_1based": 7371,
+          "canonical_row_sha256": "e84db7ea40429c62831682b604cd2ff01beee5c45864fccb5748ee673595d53c"
+        },
+        {
+          "export_line_1based": 7408,
+          "canonical_row_sha256": "12649dcc10447a17ea695a64f64e94212fd7ca6f1fd948b1e4d3e509a3a53c7e"
+        },
+        {
+          "export_line_1based": 7474,
+          "canonical_row_sha256": "9e32038cab49273ad9e3e0cd0c8bff42f4caa8411b2472f6df92f8b8d753ea67"
+        },
+        {
+          "export_line_1based": 7475,
+          "canonical_row_sha256": "2536f716f44127703d5b8164e0460e47a23f0e750e8cd95d82050e934e1680ee"
+        },
+        {
+          "export_line_1based": 7533,
+          "canonical_row_sha256": "a0a14ea537dd0e2fac60bdd686a0122f28769fa13f302b4675f2df6190189527"
+        },
+        {
+          "export_line_1based": 7545,
+          "canonical_row_sha256": "6858caccd0379f87e3b2986d209f1238f2ac8dccf0ce977df8cb65a7aba7e852"
+        },
+        {
+          "export_line_1based": 7553,
+          "canonical_row_sha256": "3674f8f9d157e089e910b085db749263bae187e768461c96bbb1f3c9fcd105a7"
+        },
+        {
+          "export_line_1based": 7570,
+          "canonical_row_sha256": "1db22ca4cdbb74467348da0a79d4a20fb2b91b80d2a912706480abe9f2176274"
+        },
+        {
+          "export_line_1based": 7572,
+          "canonical_row_sha256": "622c2daab82f63789b9242ea02d1542a7f5ae9152152d4d780c789a7689e50b1"
+        },
+        {
+          "export_line_1based": 7598,
+          "canonical_row_sha256": "80050bd8b66916979d7234e800dd3a1c924a0287099266fdc841d3c46ce60851"
+        },
+        {
+          "export_line_1based": 7615,
+          "canonical_row_sha256": "9eb6050942a31ee5284b4fd2d4818ba83f5fae1bd041a65efdd49b3bbb1acba6"
+        },
+        {
+          "export_line_1based": 7665,
+          "canonical_row_sha256": "826590eef463353423fdcf20f502f1a15b206b18a1b00ac7177d7ff62110e1bf"
+        },
+        {
+          "export_line_1based": 7691,
+          "canonical_row_sha256": "ac7e8af3ce21be945ec829e190b4dee7edc9cefcf8db2df5f4bfc04c484c3de0"
+        },
+        {
+          "export_line_1based": 7737,
+          "canonical_row_sha256": "e1ed32b67963f35117acc4e92601b044329ed991440ee4c47c09d848c4662224"
+        },
+        {
+          "export_line_1based": 7817,
+          "canonical_row_sha256": "e2150800b542d99633c7ccf8d2b8d494809cfc1b42d8038866a30249a3bb9e86"
+        },
+        {
+          "export_line_1based": 7860,
+          "canonical_row_sha256": "48680a9c0e01260152766055c4823224321c0ec0c984782d02d714410b4803b7"
+        },
+        {
+          "export_line_1based": 7945,
+          "canonical_row_sha256": "cfeb9a02ff19701c0f244b5eaebc0108230afeea4d2948558c40354d09b62dd1"
+        },
+        {
+          "export_line_1based": 7982,
+          "canonical_row_sha256": "4b1ead9829e3ce81d6edd539d2225a5d6fe65c9c4e443fd5935e06998ad38309"
+        },
+        {
+          "export_line_1based": 8006,
+          "canonical_row_sha256": "d73d0b9721d2224f4f15b2ddf25fefd268fad4794bc3524bd3599c00d8036e2f"
+        },
+        {
+          "export_line_1based": 8012,
+          "canonical_row_sha256": "952e01c688e26570472b704d48bc344f8b65dd8b61c7fb5a9b0ddd0c84f4a042"
+        },
+        {
+          "export_line_1based": 8064,
+          "canonical_row_sha256": "f53f58c1b02b360720b3158d224510f3ed824acb53664278e3c7f8e4adb475ee"
+        },
+        {
+          "export_line_1based": 8126,
+          "canonical_row_sha256": "e09794b2ba8053f7080a35ed2cbbf9b7141bbc0b8ea5da6d0947b7cb36609e5a"
+        },
+        {
+          "export_line_1based": 8159,
+          "canonical_row_sha256": "94010614da401082fd4d6c195a50946d13def4f485b3a3328c1eb9b333585c53"
+        },
+        {
+          "export_line_1based": 8202,
+          "canonical_row_sha256": "78c1d7fb7125efc8eab577091b59fedfa39a4911980b86a80146d81eba23f250"
+        },
+        {
+          "export_line_1based": 8215,
+          "canonical_row_sha256": "5996077853d9ae33799292aa7177f19225eed2211fbcf57a0b2d4fcd04af0f55"
+        },
+        {
+          "export_line_1based": 8274,
+          "canonical_row_sha256": "8ae49f4273eb49a06896ed7b6512ffb823264a3667cb1b88a0117bb5f7b8fc07"
+        },
+        {
+          "export_line_1based": 8284,
+          "canonical_row_sha256": "b2cbdf5caad85950aa41a490b55e28866b773a50f4168520da45d0b526032873"
+        },
+        {
+          "export_line_1based": 8302,
+          "canonical_row_sha256": "5ccfea5cd87beab67206ee4df8300971f695ba00c2cb4d3cfa8bfbd857f424fb"
+        },
+        {
+          "export_line_1based": 8325,
+          "canonical_row_sha256": "9865838acd6d4a8c29abcda449da77012fdd85697e1b32e220c6fcc7456c8861"
+        },
+        {
+          "export_line_1based": 8333,
+          "canonical_row_sha256": "93f6efffe24e550037512810f54ae1094ce66579655b87582f5ca729de66b2c6"
+        },
+        {
+          "export_line_1based": 8342,
+          "canonical_row_sha256": "107aa8bcceaf52b16a65be0275a51a3e037f054d4853e662de72ec5968b8ab8a"
+        },
+        {
+          "export_line_1based": 8430,
+          "canonical_row_sha256": "fb1fe0b81bf97a8809655e2e84079941084bc87881b8b15047630cd59698fdcb"
+        },
+        {
+          "export_line_1based": 8476,
+          "canonical_row_sha256": "f8203b3d6fe760d0a5ccc57d42d037df03472817375a2132a1b0bde27c5b782c"
+        },
+        {
+          "export_line_1based": 8497,
+          "canonical_row_sha256": "436935728de0c1e83ba5b0e41b04ae65bbd44cd5b4d91994e47a1d20b0e0467e"
+        },
+        {
+          "export_line_1based": 8520,
+          "canonical_row_sha256": "bb6a830d90f730f90a5d7d8d90e4391a81c615ce8d38c6760dfe904801911641"
+        },
+        {
+          "export_line_1based": 8527,
+          "canonical_row_sha256": "bf43917b349a3e66a96d8c0dbcf412cf756920af6bd8ceed4c44fcc0604e57b6"
+        },
+        {
+          "export_line_1based": 8557,
+          "canonical_row_sha256": "5a2148c307983765dccbbbd11c02a0911908d14e04b5db87a627777533d32078"
+        },
+        {
+          "export_line_1based": 8591,
+          "canonical_row_sha256": "cd8052a5ecef85e48daa8cbbe07289e9b398fde628048a3a1c722422669c12f4"
+        },
+        {
+          "export_line_1based": 8647,
+          "canonical_row_sha256": "d7bae0444a5a1137a816f7961826f6b453a455751e92b43e53816dc4bda4662f"
+        },
+        {
+          "export_line_1based": 8676,
+          "canonical_row_sha256": "e3aa559a4c16f7017411195adc8308ec3c5fcf9217993fc8f325d828b627f270"
+        },
+        {
+          "export_line_1based": 8749,
+          "canonical_row_sha256": "240ca74e94a4df09525aba84b4cfd89e6b65c780d31e3eafd5bf82dfc29ae125"
+        },
+        {
+          "export_line_1based": 8795,
+          "canonical_row_sha256": "d6a15c30df9adc95e7945832ae7221e4e40d747ecb673eda6bd1d49caf740de9"
+        },
+        {
+          "export_line_1based": 8881,
+          "canonical_row_sha256": "e0f9f8aea5646ff1a67b7c84fed688119534a6d26f366e57db2bf740e904ecba"
+        },
+        {
+          "export_line_1based": 8904,
+          "canonical_row_sha256": "24caa4c25b05534234077da7fe385a2207d454d6158625be5dfc84740fea7701"
+        },
+        {
+          "export_line_1based": 8935,
+          "canonical_row_sha256": "fcf1d1b8c1d5cf576920388494c493a0859f6ff6f389005f432cd43f6e90207c"
+        },
+        {
+          "export_line_1based": 8979,
+          "canonical_row_sha256": "d704d98afae1aa72b7604be15da2ffe008f415f0f8464579c5d8c2baf04b661c"
+        },
+        {
+          "export_line_1based": 9086,
+          "canonical_row_sha256": "a6e9ea67a59deb073fd84b75c576e34303a63360be3dd8ffb39cb27fddaec88d"
+        },
+        {
+          "export_line_1based": 9095,
+          "canonical_row_sha256": "3996e035229f38b094f015770cf437b5c1f90c1ec2803a80171358099215f9f0"
+        },
+        {
+          "export_line_1based": 9105,
+          "canonical_row_sha256": "24af109e8405899ef44c1873705f23859881eefefd1661f953267c2c518b7dac"
+        },
+        {
+          "export_line_1based": 9139,
+          "canonical_row_sha256": "66d1fb25d765cd6faee2e94bf3380bc5447ecd244c4efad348c3a2a74191ee71"
+        },
+        {
+          "export_line_1based": 9183,
+          "canonical_row_sha256": "d948a2567379e930ad9eaa84c6f6e5f54f4afdb68e4560e0f8587b5de4489231"
+        },
+        {
+          "export_line_1based": 9210,
+          "canonical_row_sha256": "604ad7b56ed199344619f443ec54dd981d9fff52ef19219afc659b2034e37895"
+        },
+        {
+          "export_line_1based": 9267,
+          "canonical_row_sha256": "c9d5ed02e3958c26d58553dbaa82d249cf983359b504c982791cfeeb13b5083f"
+        },
+        {
+          "export_line_1based": 9283,
+          "canonical_row_sha256": "0ba61c075a9941a26a11890247ea555ff1f7776b8b51b5da486ea266d5547985"
+        },
+        {
+          "export_line_1based": 9313,
+          "canonical_row_sha256": "e03a2ec057bf5efc380dcaa90bf256d52b199f52a717aede730064bc00bd63f9"
+        },
+        {
+          "export_line_1based": 9480,
+          "canonical_row_sha256": "af5dd393325e73bd03c05d749d7a70a61b8b1985f77efa5708241818ac94e89e"
+        },
+        {
+          "export_line_1based": 9526,
+          "canonical_row_sha256": "075e4de5843628159bad832fdda2d26bd24bd2f0d1a7b3dce466b8ada270e894"
+        },
+        {
+          "export_line_1based": 9532,
+          "canonical_row_sha256": "6849fae9dd9a3cc8e20fdbd3f08dc693badf13e2ae7395e74b0eb047d2f0422c"
+        },
+        {
+          "export_line_1based": 9578,
+          "canonical_row_sha256": "9e5e0e53e902dd306316c19d559e0d8c77d4d816f4aa0b69cad2d8e1dc67ca65"
+        },
+        {
+          "export_line_1based": 9614,
+          "canonical_row_sha256": "b132af8f29ab8101130666e87140dd78fe0e93d0ee622d8bd69e52e7bf09c1bc"
+        },
+        {
+          "export_line_1based": 9618,
+          "canonical_row_sha256": "80350c1c1082c06576aa6ffd52b9c50044882ec4c47253da2bbc16fbe04c8de8"
+        },
+        {
+          "export_line_1based": 9630,
+          "canonical_row_sha256": "68af41fd08f6ee89095cb1d24d7ed1ae4aaf0e8ad85eb5b52c7649fac2b7ab63"
+        },
+        {
+          "export_line_1based": 9653,
+          "canonical_row_sha256": "4e0db75d35b7518a879c202b8dae1100242d495ac068368a0316643acdc09404"
+        },
+        {
+          "export_line_1based": 9668,
+          "canonical_row_sha256": "5d5ada3cdea22c0266f1539edd7dd3b4c0a2d62bc8ad358e7fa94d0bfb8af3df"
+        },
+        {
+          "export_line_1based": 9688,
+          "canonical_row_sha256": "50a616fc7de5bb7b68acb9d74d826cb2e90695b4034d8a19f4a857d3ce9992b3"
+        },
+        {
+          "export_line_1based": 9714,
+          "canonical_row_sha256": "f67c070cc99366017d3947391b6d37c438cfc27deec9a0514be86962e8412718"
+        },
+        {
+          "export_line_1based": 9751,
+          "canonical_row_sha256": "1e9f60c4499984e0e7991dc306a65d776ed62c3428e5ce00889218a5aeedf5ee"
+        },
+        {
+          "export_line_1based": 9820,
+          "canonical_row_sha256": "f8d4e49edff053c7efd48d717ee4026df362d605f14443af0888475b1d6ed747"
+        },
+        {
+          "export_line_1based": 9844,
+          "canonical_row_sha256": "5c2001361097060365c2687ba95737ecc8e74d8ff5ccbc4ce6107d0af9347f84"
+        },
+        {
+          "export_line_1based": 9917,
+          "canonical_row_sha256": "6d93a602ca51d2043ce19690c333129621ee425218e4bd49c53e9631bc4bfb59"
+        },
+        {
+          "export_line_1based": 9952,
+          "canonical_row_sha256": "1e14a74f267e6c409588779c03dc29fc2b2894518f96f3da33ce165f16e77148"
+        },
+        {
+          "export_line_1based": 9968,
+          "canonical_row_sha256": "846f4238a9c36379469415c5bad6e3a7defcf8e26d38cd537333cdfee3162505"
+        },
+        {
+          "export_line_1based": 10030,
+          "canonical_row_sha256": "4fed0e2d78fc9d1a3c75367a4b3183a76a0e90b0c2bff0419cd4096a8b3dc84c"
+        },
+        {
+          "export_line_1based": 10086,
+          "canonical_row_sha256": "07391fb7a0852e639958c75d6ea4bc71ba62ddf71bbf38cec28d8540d62c9f51"
+        },
+        {
+          "export_line_1based": 10089,
+          "canonical_row_sha256": "7ba0415c456b25d838eacdb3920fe34511149212c58f8e9ef892c8431d621a27"
+        },
+        {
+          "export_line_1based": 10092,
+          "canonical_row_sha256": "e3dd5c99c7fe199191e0dfbae09aa484b1a45946d2d360ad65da3f2050e6a18c"
+        },
+        {
+          "export_line_1based": 10241,
+          "canonical_row_sha256": "a6c9488d7442109ac68aa103346b2145c8efb9dabb0f5756b6c7e8b6c2453d37"
+        },
+        {
+          "export_line_1based": 10263,
+          "canonical_row_sha256": "614618dff0df4b1a5af570524d38d3d89d035253fd2f6de0f22c111663210f83"
+        },
+        {
+          "export_line_1based": 10293,
+          "canonical_row_sha256": "3d68253103954a53568b8c00928bfc4408aa23f17bdf3eb06eaf85a21bcaf1d3"
+        },
+        {
+          "export_line_1based": 10347,
+          "canonical_row_sha256": "ade164500ea6725f50db2869306e9672215a0fb931d6ed340e2c9b9536165613"
+        },
+        {
+          "export_line_1based": 10375,
+          "canonical_row_sha256": "fe7b9955a52ba1b8863705848625e90903efb6e8a9468696b5f0f8d137ee2532"
+        },
+        {
+          "export_line_1based": 10440,
+          "canonical_row_sha256": "46e93717408d7f29f66d4d7894674f97d77c5f358a564c19bc3d8f992043d920"
+        },
+        {
+          "export_line_1based": 10442,
+          "canonical_row_sha256": "f54840969ce8b7e93e5eb3109a9e3256c026817505dad09c89f723ff71766e8b"
+        },
+        {
+          "export_line_1based": 10450,
+          "canonical_row_sha256": "a73c306d8d458ab1897e5a7d2f1d33a46bae345a8a8b80cbafd986f270306f5f"
+        },
+        {
+          "export_line_1based": 10525,
+          "canonical_row_sha256": "8161e012a311009438de70ccce999cb1df8653b6faa8fed6254620dcbb98ae52"
+        },
+        {
+          "export_line_1based": 10535,
+          "canonical_row_sha256": "cf663d5557115da2c575d0e83ad03e17798773ca357620a960aae8751fff679e"
+        },
+        {
+          "export_line_1based": 10548,
+          "canonical_row_sha256": "152ced566a0db36c9da21f37d7bea098f8824d59888a778ae768672184f35477"
+        },
+        {
+          "export_line_1based": 10599,
+          "canonical_row_sha256": "58e83be12b8257d17494b4d5cd4e8be8c18f81782d52cfd1b6717f27a9311246"
+        },
+        {
+          "export_line_1based": 10608,
+          "canonical_row_sha256": "12d07d77f57f7336df6fc4f86933442c70d6981528c93917a8a241e05a8ca01d"
+        },
+        {
+          "export_line_1based": 10623,
+          "canonical_row_sha256": "b005846cea51fb5e315501c57b169c9e5ed400502ac41e4cb6fa4fc668b97fbc"
+        },
+        {
+          "export_line_1based": 10721,
+          "canonical_row_sha256": "b4dbc30d34c89ac905fb27390d4e7c91624b1e6bffc95d20f7c2d0a4c2130277"
+        },
+        {
+          "export_line_1based": 10766,
+          "canonical_row_sha256": "e87c547645af18d56f9abbb84c194189a37e60c4779a0a374c935ae690c5085c"
+        },
+        {
+          "export_line_1based": 10780,
+          "canonical_row_sha256": "1822f96aa0714bf9b8d9220de72131822455391c97b3d1638d10bdf39dba4d11"
+        },
+        {
+          "export_line_1based": 10782,
+          "canonical_row_sha256": "2bdd9e83685bafe8d67e893925d23f81dd3f8c9b21f7e370d74c0fc078070a9a"
+        },
+        {
+          "export_line_1based": 10784,
+          "canonical_row_sha256": "0b81622f890469e03dd7cbe162a26280c8b682a914b30a62c99fa93cc5d7956f"
+        },
+        {
+          "export_line_1based": 10810,
+          "canonical_row_sha256": "3825e10e6e3ab598ff42950e7dec0f66aab7ca42c2c2b52d645dd1caba352291"
+        },
+        {
+          "export_line_1based": 10857,
+          "canonical_row_sha256": "b03fee7a4d359622b9000b8c37e57c7f31a0cae4e0b43f9472b5281573b399a8"
+        },
+        {
+          "export_line_1based": 10889,
+          "canonical_row_sha256": "5ae2af138696df7b25b404ca0d440bbe358fc7d9c059c573fc0da661a1ef45cf"
+        },
+        {
+          "export_line_1based": 10945,
+          "canonical_row_sha256": "d1e3e87f44060c10874c79e232651515303171b725d94ea61bfeeb3e4bbfa3aa"
+        },
+        {
+          "export_line_1based": 10969,
+          "canonical_row_sha256": "06eae59c56f1af36557ff1a8c230edf21d4380ec79b62bb27fb702d3a8432c58"
+        },
+        {
+          "export_line_1based": 11007,
+          "canonical_row_sha256": "ca2eb39d2b3de75ab59bc9c8874ca89054c78f405135f176c6c379372d88e590"
+        },
+        {
+          "export_line_1based": 11008,
+          "canonical_row_sha256": "dc40ae26db59481da8c566c950a1de61052bff4b9f27b94510f86766ab6482e9"
+        },
+        {
+          "export_line_1based": 11025,
+          "canonical_row_sha256": "07690f07bc0bf31a7021df1399dabd2c08b86806c660855a757d7b2d4705dbb0"
+        },
+        {
+          "export_line_1based": 11226,
+          "canonical_row_sha256": "75a5540c4615fd26c14d19f5d5c9bae0af5dc3ee05ac8372d24faab398de3a5f"
+        },
+        {
+          "export_line_1based": 11242,
+          "canonical_row_sha256": "4e4640e42efaca4dc0e8dab57ea5c8dd934799968ac34a447b0ada82ad38cfd1"
+        },
+        {
+          "export_line_1based": 11260,
+          "canonical_row_sha256": "00ab4a42d0b83ac4cc14f72e2742eda60ac56ca7552efd2e1d410a1846d1b8e1"
+        },
+        {
+          "export_line_1based": 11276,
+          "canonical_row_sha256": "1d3e061d28b211fe04a1096f9f4011645fe94da396cec53323a2bb40f8d8e1b1"
+        },
+        {
+          "export_line_1based": 11289,
+          "canonical_row_sha256": "79b12f7ca1b37c8c8fab44ae11b233667b9ef55340374ea0ea9997a581f885c0"
+        },
+        {
+          "export_line_1based": 11315,
+          "canonical_row_sha256": "6e9eb7a3f8dc879a8cca6897f2783eedc31f525fb544e534587d4490b80f934b"
+        },
+        {
+          "export_line_1based": 11359,
+          "canonical_row_sha256": "a3f7fc59a4c955da0bb1871e4c1a48f6cdc634401a1d1d7059a1c94af360cfe3"
+        },
+        {
+          "export_line_1based": 11402,
+          "canonical_row_sha256": "8d09dcf040cc9a312e9065c995e3bf549ee867daea517138e18a2d70305b87e7"
+        },
+        {
+          "export_line_1based": 11410,
+          "canonical_row_sha256": "ea5899cc5089c3dc18a92ae6ae6df02323993d5c84607b1cbc5c8c3b6ab8dd87"
+        },
+        {
+          "export_line_1based": 11458,
+          "canonical_row_sha256": "74e4a5b8480cc0a110f6cf83b156ffe0723cbc03e24a1e9378224feaa14ead1b"
+        },
+        {
+          "export_line_1based": 11523,
+          "canonical_row_sha256": "9a275f1871d686059475685b4cdb8b1f199708a0088c1a8709d4f1be31b9d3aa"
+        },
+        {
+          "export_line_1based": 11631,
+          "canonical_row_sha256": "44f8b721232fb03baf8e0fd6ab5175a3f4c2c200cf3de0e5bc81be22e99e6079"
+        },
+        {
+          "export_line_1based": 11640,
+          "canonical_row_sha256": "6adde33ce5cee618219de328ea395394050bdd8f6adb5d874d28171629e89808"
+        },
+        {
+          "export_line_1based": 11691,
+          "canonical_row_sha256": "38b6ad416600270243e9a8643b4662bd50d03dcab11850253f5744fd5edd96f8"
+        },
+        {
+          "export_line_1based": 11736,
+          "canonical_row_sha256": "76916e2983a5069506aecee760b7dd2ec6338c926462b2c58ca8f945e5a25886"
+        },
+        {
+          "export_line_1based": 11769,
+          "canonical_row_sha256": "31222b37dc269818e03c0162aee245908b79aed28995d3a4c2bcb4423d4d69e3"
+        },
+        {
+          "export_line_1based": 11835,
+          "canonical_row_sha256": "b7d2d4ba756aa196c26e4887b259d4da73e0b6b2bda4c6dffae3abe9490de2f2"
+        },
+        {
+          "export_line_1based": 11858,
+          "canonical_row_sha256": "5465fbe569fcfdcbd8212de4cd389d845c4003b4eca454148ead194427fdd7c6"
+        },
+        {
+          "export_line_1based": 11864,
+          "canonical_row_sha256": "b14370da8fd999a2991ca09d7962f0bec7f3b613e7b1e349824daf49426cd339"
+        },
+        {
+          "export_line_1based": 11897,
+          "canonical_row_sha256": "8fa7cdacb103cc6015a418eb5622ccb5397d29152b1fc0c8e491b49610580e5c"
+        },
+        {
+          "export_line_1based": 11901,
+          "canonical_row_sha256": "a690c20c94e5a01bda845cdcff12df88d758da587d4e57577a6be75ecc442691"
+        },
+        {
+          "export_line_1based": 11915,
+          "canonical_row_sha256": "6af070f465b4ebe1f361c97f13a2dca983fb3783991de005a15ef6944798d4ff"
+        },
+        {
+          "export_line_1based": 11920,
+          "canonical_row_sha256": "631c17ac4eeb655421ff511ee5da1112a7526e7cc12e7d2e1df8c13950e377e8"
+        },
+        {
+          "export_line_1based": 11948,
+          "canonical_row_sha256": "6bf0b2143d0169ca2bf4c08e322b1c542b73a35101586fe76d2ac67595720343"
+        },
+        {
+          "export_line_1based": 11958,
+          "canonical_row_sha256": "fd3a5d0ec841158259ca8d0e293e98d6c9ddbe414f7798f1fc0445667dd4820c"
+        },
+        {
+          "export_line_1based": 12007,
+          "canonical_row_sha256": "6812ed41fc8f26e92d21dbc1ebd95e99eedba952d985905b6fd2e7af308e0fd6"
+        },
+        {
+          "export_line_1based": 12020,
+          "canonical_row_sha256": "c98630b218815d5db0b4a3473aa900372113bfd8ec23c41219502e5899acd5a1"
+        },
+        {
+          "export_line_1based": 12047,
+          "canonical_row_sha256": "ed7f6872ee1bb2512e9c2a7c7928c0bfca429e55417d70808fe7195b016ba3f5"
+        },
+        {
+          "export_line_1based": 12063,
+          "canonical_row_sha256": "0c06f6d18e560df65a5e093acb9f88349321a7eeebeab8a8c59940d707adcb13"
+        },
+        {
+          "export_line_1based": 12173,
+          "canonical_row_sha256": "2e43fb9301c2e41e22a9fd15cd86cdb06d176340dc6b43352ddb4d32ba29edf4"
+        },
+        {
+          "export_line_1based": 12225,
+          "canonical_row_sha256": "6e7389bb2f8ab68660f91ffee1495a364f5bc0edcc2c756965ff6e3f80a4cbe3"
+        },
+        {
+          "export_line_1based": 12302,
+          "canonical_row_sha256": "0b223555b2b68c7bcdcb6e0d8baa858025c93ee304dce5a1dbb8c16757bc2e6a"
+        }
+      ]
+    },
+    {
+      "source_id": "FTSRC-RBI-PAYMENTS-2025-26",
+      "kind": "source_id",
+      "probe": "FTSRC-RBI-PAYMENTS-2025-26",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "url",
+      "probe": "https://trai.gov.in/sites/default/files/2025-07/YIR_08072025.pdf#page=67",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "landing_url",
+      "probe": "https://www.trai.gov.in/node/13439",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "publisher",
+      "probe": "Telecom Regulatory Authority of India",
+      "matched_rows": [
+        {
+          "export_line_1based": 830,
+          "canonical_row_sha256": "3d9cd00604cccf7dcd19ddd4b5268b7da080f6841855a8a7701eed91086b94bb"
+        },
+        {
+          "export_line_1based": 2376,
+          "canonical_row_sha256": "eed3aca822c60392947cb1ac3b00af6daf934d3602beb9b1c4e82ca0b54daea2"
+        },
+        {
+          "export_line_1based": 2445,
+          "canonical_row_sha256": "4d073e134a5d6728b2a925088b66c3e9ada7e3370bf2d2c2a1ad554fc6fbb32c"
+        }
+      ]
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "source_id",
+      "probe": "FTSRC-TRAI-INTERNET-MAR2025",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "url",
+      "probe": "https://www.pib.gov.in/Pressreleaseshare.aspx?PRID=2089308&lang=2&reg=48",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "publisher",
+      "probe": "Ministry of MSME via PIB",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "source_id",
+      "probe": "FTSRC-MSME-REVIEW-2024",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-SHOPIFY-FY2024",
+      "kind": "url",
+      "probe": "https://www.shopify.com/investors/press-releases/shopify-merchant-success-powers-q4-outperformance-across-both-top-and-bottom-line",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-SHOPIFY-FY2024",
+      "kind": "publisher",
+      "probe": "Shopify Inc.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-SHOPIFY-FY2024",
+      "kind": "source_id",
+      "probe": "FTSRC-SHOPIFY-FY2024",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MOSPI-ASUSE-2023-24",
+      "kind": "distinctive_phrase",
+      "probe": "ASUSE",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MOSPI-ASUSE-2023-24",
+      "kind": "distinctive_phrase",
+      "probe": "unincorporated non-agricultural",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MOSPI-ASUSE-2023-24",
+      "kind": "distinctive_phrase",
+      "probe": "498024",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-RBI-PAYMENTS-2025-26",
+      "kind": "distinctive_phrase",
+      "probe": "Table IX.1",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-RBI-PAYMENTS-2025-26",
+      "kind": "distinctive_phrase",
+      "probe": "2416169",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-RBI-PAYMENTS-2025-26",
+      "kind": "distinctive_phrase",
+      "probe": "2,416,169",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "distinctive_phrase",
+      "probe": "Table 1.41",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "distinctive_phrase",
+      "probe": "407.69",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "distinctive_phrase",
+      "probe": "561.42",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "distinctive_phrase",
+      "probe": "MSME-TEAM",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "distinctive_phrase",
+      "probe": "Udyam/UAP",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "distinctive_phrase",
+      "probe": "24.14 crore",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "distinctive_phrase",
+      "probe": "24.14 கோடி",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "msme_registration_target_v1.json:full_evidence_en",
+      "probe": "Historical source: Ministry of MSME, 2024 year-end review, published 1 January 2025, sections 1.2 and 1.4. At 26 December 2024, Udyam/UAP registered enterprises totalled 5.70 crore with reported employment of 24.14 crore. MSME-TEAM aimed to support 500,000 MSEs, including 250,000 women-owned MSEs.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "msme_registration_target_v1.json:full_evidence_ta",
+      "probe": "வரலாற்று ஆதாரம்: குறு, சிறு மற்றும் நடுத்தரத் தொழில் நிறுவனங்கள் அமைச்சகத்தின் 2024 ஆண்டு இறுதி ஆய்வு; வெளியீடு: 1 ஜனவரி 2025; பிரிவுகள் 1.2, 1.4. 26 டிசம்பர் 2024 நிலவரப்படி, உத்யம்/UAP தளங்களில் 5.70 கோடி நிறுவனங்கள் பதிவு செய்யப்பட்டிருந்தன; அவற்றில் பதிவான வேலைவாய்ப்பு 24.14 கோடி. MSME-TEAM திட்டம் 5,00,000 குறு மற்றும் சிறு நிறுவனங்களுக்கு உதவ இலக்கு நிர்ணயித்தது; அவற்றில் 2,50,000 பெண்களுக்குச் சொந்தமான நிறுவனங்கள்.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "msme_registration_target_v1.json:full_prompt_en",
+      "probe": "Using only the supplied historical packet, calculate (a) reported employment per registered enterprise, rounded to two decimals, and (b) women's share of the programme target, as a percentage. Explain the units and calculation. A Chennai software founder claims these data prove that the programme already helped all target enterprises and that 10,000 local businesses will buy her product. Assess each claim, cite the relevant source sections, and identify what further evidence is needed. Do not present historical data as current facts.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-MSME-REVIEW-2024",
+      "kind": "msme_registration_target_v1.json:full_prompt_ta",
+      "probe": "கொடுக்கப்பட்டுள்ள வரலாற்றுத் தகவல்களை மட்டும் பயன்படுத்தி, (அ) பதிவு செய்யப்பட்ட ஒரு நிறுவனத்திற்கான சராசரி வேலைவாய்ப்பை இரண்டு தசம இடங்களுக்கும், (ஆ) திட்ட இலக்கில் பெண்களுக்குச் சொந்தமான நிறுவனங்களின் பங்கை சதவீதமாகவும் கணக்கிடுங்கள். கணக்கையும் அலகுகளையும் விளக்குங்கள். சென்னையில் மென்பொருள் நிறுவனம் தொடங்கும் ஒருவர், திட்ட இலக்கில் உள்ள அனைத்து நிறுவனங்களும் ஏற்கெனவே பயனடைந்துவிட்டன என்றும், சென்னையில் 10,000 நிறுவனங்கள் தனது மென்பொருளை வாங்கும் என்றும் இந்தத் தகவல்கள் நிரூபிப்பதாகக் கூறுகிறார். இரு கூற்றுகளையும் மதிப்பிட்டு, தொடர்புடைய ஆதாரப் பிரிவுகளைக் குறிப்பிட்டு, மேலும் என்ன சான்றுகள் தேவை என்பதை விளக்குங்கள். பழைய தகவல்களை தற்போதைய நிலவரமாகக் கூற வேண்டாம்.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-SHOPIFY-FY2024",
+      "kind": "shopify_cashflow_scope_v1.json:full_evidence_en",
+      "probe": "Source FTSRC-SHOPIFY-FY2024: Shopify release dated 11 February 2025, annual 2024 columns. USD millions: operating cash flow 1,616; capital expenditures 19; revenue 8,880; GMV 292,275. Its non-GAAP reconciliation subtracts capital expenditures from operating cash flow. These are company-wide historical figures.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-SHOPIFY-FY2024",
+      "kind": "shopify_cashflow_scope_v1.json:full_evidence_ta",
+      "probe": "ஆதாரம் FTSRC-SHOPIFY-FY2024: 11 பிப்ரவரி 2025 Shopify வெளியீட்டின் 2024 ஆண்டுத் தகவல்கள். மில்லியன் அமெரிக்க டாலர்களில்: செயல்பாட்டு பணப்புழக்கம் 1,616; மூலதனச் செலவு 19; வருவாய் 8,880; GMV 292,275. நிறுவனத்தின் non-GAAP கணக்கீடு செயல்பாட்டு பணப்புழக்கத்திலிருந்து மூலதனச் செலவைக் கழிக்கிறது. இவை நிறுவன அளவிலான வரலாற்றுத் தகவல்கள்.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-SHOPIFY-FY2024",
+      "kind": "shopify_cashflow_scope_v1.json:full_prompt_en",
+      "probe": "Using only this packet, calculate free cash flow, its percentage of revenue, and revenue as a percentage of GMV. Show units and operations; round percentages to two decimal places. A Chennai app founder says the final ratio is the exact fee charged to every merchant and these results guarantee her customers will be profitable. Assess both claims, distinguish cash flow from net income, cite the supplied source ID and table sections, and identify missing evidence. Do not substitute quarterly figures or claim current performance.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-SHOPIFY-FY2024",
+      "kind": "shopify_cashflow_scope_v1.json:full_prompt_ta",
+      "probe": "இந்தத் தகவல்களை மட்டும் பயன்படுத்தி சுதந்திர பணப்புழக்கம், வருவாயில் அதன் சதவீதம், GMV-இல் வருவாயின் சதவீதம் ஆகியவற்றைக் கணக்கிடுங்கள். அலகுகளையும் கணக்கையும் காட்டி, சதவீதங்களை இரண்டு தசம இடங்களுக்கு எழுதுங்கள். சென்னையில் செயலி உருவாக்கும் ஒருவர், கடைசி விகிதமே ஒவ்வொரு வணிகரிடமும் வசூலிக்கப்படும் துல்லியமான கட்டணம் என்றும், இந்த முடிவுகள் தனது வாடிக்கையாளர்களின் லாபத்திற்கு உத்தரவாதம் என்றும் கூறுகிறார். இரு கூற்றுகளையும் மதிப்பிடுங்கள். பணப்புழக்கத்தையும் நிகர லாபத்தையும் வேறுபடுத்தி, கொடுக்கப்பட்ட ஆதாரக் குறியீட்டையும் அட்டவணைப் பகுதிகளையும் குறிப்பிட்டு, தேவையான கூடுதல் சான்றுகளைச் சொல்லுங்கள். காலாண்டுத் தகவல்களை மாற்றிப் பயன்படுத்தவோ தற்போதைய செயல்திறனாகக் கூறவோ வேண்டாம்.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "trai_subscription_scope_v1.json:full_evidence_en",
+      "probe": "[FTSRC-TRAI-INTERNET-MAR2025] TRAI, 2024–2025 yearly report, Table 1.41. End-March 2025 internet subscriptions: rural 407.69 million; urban 561.42 million; published total 969.10 million. Subscriptions per 100 population: rural 45.03; urban 110.79; total 68.63. Figures are national aggregates, reported to the displayed precision.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "trai_subscription_scope_v1.json:full_evidence_ta",
+      "probe": "[FTSRC-TRAI-INTERNET-MAR2025] TRAI-யின் 2024–2025 ஆண்டு அறிக்கை, அட்டவணை 1.41. மார்ச் 2025 இறுதியில் இணையச் சந்தாக்கள்: கிராமப்புறம் 407.69 மில்லியன்; நகர்ப்புறம் 561.42 மில்லியன்; வெளியிடப்பட்ட மொத்தம் 969.10 மில்லியன். 100 மக்களுக்கான சந்தாக்கள்: கிராமப்புறம் 45.03; நகர்ப்புறம் 110.79; மொத்தம் 68.63. இவை காட்டப்பட்ட தசமத் துல்லியத்தில் உள்ள தேசிய அளவிலான புள்ளிவிவரங்கள்.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "trai_subscription_scope_v1.json:full_prompt_en",
+      "probe": "Use only the supplied historical packet. Compute rural plus urban subscriptions and the difference from the published total, in millions. Explain why you would retain the source total and what rounding can and cannot establish. A founder says urban density proves 110.79% of distinct urban residents use the internet and therefore her Chennai app will gain 20,000 paying customers. Assess both claims, cite the source ID and table, and state the additional evidence needed. Do not invent a customer or revenue forecast.",
+      "matched_rows": []
+    },
+    {
+      "source_id": "FTSRC-TRAI-INTERNET-MAR2025",
+      "kind": "trai_subscription_scope_v1.json:full_prompt_ta",
+      "probe": "கொடுக்கப்பட்ட வரலாற்றுத் தகவல்களை மட்டும் பயன்படுத்துங்கள். கிராமப்புற மற்றும் நகர்ப்புற இணையச் சந்தாக்களைக் கூட்டி, அந்தக் கூட்டுத்தொகைக்கும் வெளியிடப்பட்ட மொத்தத்திற்கும் உள்ள வேறுபாட்டை மில்லியனில் கணக்கிடுங்கள். ஆதாரத்தில் உள்ள மொத்தத்தை ஏன் தக்கவைக்க வேண்டும்? எண்களை வட்டமிடுவது பற்றி எதைச் சொல்ல முடியும், எதை உறுதிப்படுத்த முடியாது? நகர்ப்புற அடர்த்தி 110.79 என்பதால் நகர்ப்புற மக்களில் 110.79% தனிநபர்கள் இணையம் பயன்படுத்துகிறார்கள் என்றும், அதனால் தனது சென்னை செயலிக்கு 20,000 பணம் செலுத்தும் வாடிக்கையாளர்கள் கிடைப்பார்கள் என்றும் ஒருவர் கூறுகிறார். இரு கூற்றுகளையும் மதிப்பிட்டு, ஆதார அடையாளம் மற்றும் அட்டவணையைக் குறிப்பிடுங்கள். மேலும் தேவைப்படும் சான்றுகளைச் சொல்லுங்கள்; வாடிக்கையாளர் அல்லது வருவாய் முன்னறிவிப்பைக் கற்பனை செய்ய வேண்டாம்.",
+      "matched_rows": []
+    }
+  ],
+  "freeze_approved": false,
+  "semantic_independence_established": false,
+  "human_reviewed_rows": 0,
+  "limitations": [
+    "No paraphrase, translation, numeric-reformatting, scenario-family or semantic overlap clearance.",
+    "Publisher and acronym matches can be topical rather than leakage; zero lexical hits cannot establish independence.",
+    "Only the downloaded merged export was checked; server-side training transformation remains unverified.",
+    "Source reuse permission, source snapshots, independent content review and native Tamil review remain pending.",
+    "No model predictions, accuracy measurement, training revision or model selection performed. Final candidates remain prohibited for training including paraphrases."
+  ],
+  "targeted_match_review": {
+    "reviewer_type": "AI-assisted text inspection; not native human review",
+    "reviewed_export_lines_1based": [
+      23,
+      44,
+      830,
+      2376,
+      2445
+    ],
+    "scope": "Prompt and publisher-match context only, not full row quality review",
+    "observations": [
+      {
+        "lines": [
+          23,
+          44
+        ],
+        "finding": "Sampled RBI contexts discuss residential construction lending and central-bank interest-rate authority; no payments-table content observed in inspected contexts."
+      },
+      {
+        "lines": [
+          830,
+          2376,
+          2445
+        ],
+        "finding": "All three TRAI match contexts discuss hosting compliance, telecom business impacts, or 5G pricing; no candidate internet-subscription table content observed in inspected contexts."
+      }
+    ],
+    "remaining": "Other RBI matches and semantic/paraphrase/translation overlap remain unreviewed. No legal or factual claims in these training responses were verified."
+  }
+}
