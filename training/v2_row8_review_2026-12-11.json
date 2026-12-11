@@ -1,0 +1,29 @@
+{
+  "version": "v2-row8-targeted-review-v1",
+  "dataset_id": "8cc14931-a46f-4378-b4ca-a5cb9030c52f",
+  "export_line_1based": 8,
+  "export_raw_sha256": "674d1f4c0088c23ee65eae5ebf69fd3cfaa1917d83a5d71f82788a42d7d86b7b",
+  "row_sha256": "043dbca4d6c51ea273ad1a2af0e1dce180bda1f478d1623bedb1263a6f315835",
+  "fully_read": true,
+  "findings": [
+    "English immediate-expense loss75000 is arithmetically correct; stated105000 leaves unexplained30000. Tamil omits that reconciliation and the75000 result.",
+    "Both languages assert the named fictional packet has no competitor entry although packet contents are not supplied. Say the claim cannot be verified from the supplied information.",
+    "Q3 sales are compared to monthly capacity/fixed costs without resolving the period. Break-even6000 and capacity8000 require matched period assumptions.",
+    "Unconditional do not halt production recommendation exceeds evidence; positive contribution alone does not settle demand, cash constraints, avoidable fixed costs or operational risk.",
+    "Accountant statement operating at a loss is consistent with operating loss30000; it does not by itself establish confusion about contribution."
+  ],
+  "calculations": {
+    "contribution_per_kg": "30",
+    "operating_loss": "30000",
+    "conditional_immediate_fee_expense_loss": "75000",
+    "unexplained_reported_loss_gap": "30000",
+    "recurring_break_even_kg": "6000",
+    "fee_inclusive_same_period_threshold_kg": "7500"
+  },
+  "decimal_checks_passed": 6,
+  "changed_training_rows": 0,
+  "training_ready": false,
+  "native_tamil_review": "pending",
+  "human_reviewed_rows": 0,
+  "final_test_accessed": false
+}
