@@ -49,15 +49,39 @@ class DashboardHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", "no-store")
         self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_api_origin_headers()
         self.end_headers()
         self.wfile.write(data)
 
     def json_response(self, status, payload):
         self.respond(status, json.dumps(payload, ensure_ascii=False).encode("utf-8"), "application/json")
 
+    def send_api_origin_headers(self):
+        if urlsplit(self.path).path not in {"/api/dashboard", "/api/report"}:
+            return
+        self.send_header("Vary", "Origin")
+        origin = self.headers.get("Origin")
+        if origin and origin == self.server.frontend_origin:
+            self.send_header("Access-Control-Allow-Origin", origin)
+
+    def do_OPTIONS(self):
+        if urlsplit(self.path).path != "/api/report":
+            self.json_response(404, {"error": "Page not found."})
+            return
+        if not self.server.frontend_origin or self.headers.get("Origin") != self.server.frontend_origin:
+            self.json_response(403, {"error": "Frontend origin is not allowed."})
+            return
+        self.send_response(204)
+        self.send_api_origin_headers()
+        self.send_header("Access-Control-Allow-Methods", "POST")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type")
+        self.end_headers()
+
     def do_GET(self):
         path = urlsplit(self.path).path
-        if path in ASSETS:
+        if path == "/health":
+            self.json_response(200, {"status": "ok"})
+        elif path in ASSETS:
             filename, content_type = ASSETS[path]
             self.respond(200, (STATIC / filename).read_bytes(), content_type)
         elif path == "/api/dashboard":
@@ -126,16 +150,24 @@ class DashboardHandler(BaseHTTPRequestHandler):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--port", type=int, default=8080)
+    parser.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"))
+    parser.add_argument("--port", type=int, default=os.environ.get("PORT", "8080"))
     args = parser.parse_args()
     endpoint = os.environ.get("MODEL_ENDPOINT", "").strip()
     if endpoint and (urlsplit(endpoint).scheme not in {"http", "https"} or not urlsplit(endpoint).hostname):
         parser.error("MODEL_ENDPOINT must be an HTTP or HTTPS URL.")
-    with ThreadingHTTPServer(("127.0.0.1", args.port), DashboardHandler) as server:
+    frontend_origin = os.environ.get("FRONTEND_ORIGIN", "").strip()
+    if frontend_origin:
+        parsed = urlsplit(frontend_origin)
+        if (parsed.scheme != "https" or not parsed.hostname or parsed.username or parsed.password
+                or frontend_origin != f"https://{parsed.netloc}"):
+            parser.error("FRONTEND_ORIGIN must be an HTTPS origin without a trailing slash.")
+    with ThreadingHTTPServer((args.host, args.port), DashboardHandler) as server:
+        server.frontend_origin = frontend_origin
         server.endpoint = endpoint
         server.model = os.environ.get("MODEL_NAME", "VentureMind")
         server.catalog = load_catalog()
-        print(f"VentureMind dashboard: http://127.0.0.1:{server.server_port}", flush=True)
+        print(f"VentureMind dashboard: http://{args.host}:{server.server_port}", flush=True)
         server.serve_forever()
 
 

@@ -1,3 +1,4 @@
+const apiOrigin = document.querySelector('meta[name="venturemind-api-origin"]').content;
 const byId = (id) => document.getElementById(id);
 const form = byId("brief");
 const generate = byId("generate");
@@ -12,7 +13,7 @@ function showFeedback(message, error = false) {
 }
 
 async function request(path, options) {
-    const response = await fetch(path, options);
+    const response = await fetch(apiOrigin + path, options);
     const payload = await response.json();
     if (!response.ok) throw new Error(payload.error || "The request could not be completed.");
     return payload;
