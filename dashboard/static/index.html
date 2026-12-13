@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VentureMind AI</title>
+    <link rel="stylesheet" href="/dashboard.css">
+    <script src="/dashboard.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="shell bar-content">
+            <a class="brand" href="/">VentureMind <span>AI</span></a>
+            <span class="connection" id="connection" role="status">Checking model setup…</span>
+        </div>
+    </header>
+    <main class="shell">
+        <div class="intro">
+            <h1>Business strategy workspace</h1>
+            <p>Turn a business question and supporting evidence into an actionable plan in English or Tamil.</p>
+        </div>
+        <div class="workspace">
+            <section class="panel" aria-labelledby="brief-title">
+                <h2 id="brief-title">Research brief</h2>
+                <form id="brief">
+                    <label for="question">Business question</label>
+                    <textarea id="question" required maxlength="2000" rows="4" placeholder="How can I validate a ₹50,000 startup idea in Chennai?"></textarea>
+                    <label for="language">Report language</label>
+                    <select id="language">
+                        <option value="en">English</option>
+                        <option value="ta" lang="ta">தமிழ்</option>
+                    </select>
+                    <label for="evidence">Supporting evidence <span class="optional">Optional</span></label>
+                    <textarea id="evidence" maxlength="8000" rows="3" placeholder="Paste figures, source links, or verified excerpts."></textarea>
+                    <details>
+                        <summary>Saved references</summary>
+                        <p class="hint">Historical references. Check their dates and limitations before use.</p>
+                        <div id="sources"></div>
+                    </details>
+                    <button id="generate" type="submit" disabled>Generate report</button>
+                    <p id="feedback" class="feedback" role="status" hidden></p>
+                </form>
+            </section>
+            <section class="panel report-panel" aria-labelledby="report-title">
+                <div class="report-heading">
+                    <h2 id="report-title">Strategy report</h2>
+                    <button id="download" class="secondary" type="button" hidden>Download Markdown</button>
+                </div>
+                <p id="empty" class="empty">Your report will appear here after you submit a brief.</p>
+                <article id="report" tabindex="0" hidden></article>
+            </section>
+        </div>
+    </main>
+</body>
+</html>
