@@ -1,8 +1,44 @@
-# VentureMind AI · V11
+<div align="center">
 
-**Business planning in English and Tamil for first-time founders.**
+# VentureMind AI | V11
 
-[**Open the dashboard**](https://venturemind-ai-orpin.vercel.app/) · [**Try the Hugging Face Space**](https://huggingface.co/spaces/Thamizhselvan06/VentureMind-V11) · [**Explore the V11 adapter**](https://huggingface.co/Thamizhselvan06/adaption_venturemind_v11_dataset_draf)
+### From business ideas to testable decisions — in English and Tamil
+
+![Base model](https://img.shields.io/badge/Base-Qwen3.5--4B-6554C0)
+![Preference pairs](https://img.shields.io/badge/Processed_pairs-12%2C548-007F86)
+![Win rate](https://img.shields.io/badge/AutoScientist_win_rate-68.56%25-176B45)
+![Languages](https://img.shields.io/badge/Languages-English%20%7C%20Tamil-2457A7)
+
+[**Live dashboard**](https://venturemind-ai-orpin.vercel.app/) · [**Interactive model demo**](https://huggingface.co/spaces/Thamizhselvan06/VentureMind-V11) · [**Download adapter**](https://huggingface.co/Thamizhselvan06/adaption_venturemind_v11_dataset_draf)
+
+</div>
+
+## Why VentureMind?
+
+Early-stage founders often need to validate demand, estimate unit economics and plan a low-cost experiment before they can afford professional business research. Language barriers can make that process harder. VentureMind adapts a compact open-weight model to support these decisions in English and Tamil, with an emphasis on supplied evidence, explicit assumptions and actionable next steps.
+
+| Capability | Founder outcome |
+| --- | --- |
+| Idea validation | Identify assumptions and design customer discovery |
+| Market and competitor analysis | Organize supplied evidence and identify missing information |
+| Financial planning | Estimate contribution margins, break-even and pricing scenarios |
+| Execution strategy | Propose MVP experiments and measurable milestones |
+| Bilingual interface | Ask questions and request reports in English or Tamil |
+
+## Explore the release
+
+| Resource | Link |
+| --- | --- |
+| Web application | [Vercel dashboard](https://venturemind-ai-orpin.vercel.app/) |
+| Model inference | [Hugging Face Space](https://huggingface.co/spaces/Thamizhselvan06/VentureMind-V11) |
+| Model weights | [Pinned V11 LoRA adapter](https://huggingface.co/Thamizhselvan06/adaption_venturemind_v11_dataset_draf/tree/f6fa5b1b91864d84c2cc289fa64f6489ff148f19) |
+| Training evidence | [AutoScientist export](https://huggingface.co/Thamizhselvan06/adaption_venturemind_v11_dataset_draf/blob/f6fa5b1b91864d84c2cc289fa64f6489ff148f19/README.md) |
+| Kaggle | Publication URL not yet confirmed |
+| Technical documentation | [Model card](docs/model_card.md) · [Dataset card](docs/dataset_card.md) |
+
+## What makes the adaptation distinctive
+
+V11 combines business-focused preference alignment, bilingual scenarios and an evidence-aware application. The selected AutoScientist iteration uses LoRA with DPO and an RPO term, rather than training a model from scratch. The public interface makes the adapter accessible without requiring users to provision their own GPU.
 
 A founder in Chennai has ₹50,000 and three shop owners interested in a stock-counting service. **Is that enough demand to start?** VentureMind helps the founder calculate how many paid visits would cover costs and design a small trial before committing the budget.
 
@@ -32,8 +68,9 @@ Open the [dashboard](https://venturemind-ai-orpin.vercel.app/), choose a report 
 
 ```mermaid
 flowchart TB
-    pairs["12,548 preference pairs"] --> train["Adaption AutoScientist"]
-    train -->|DPO| adapter["V11 LoRA adapter"]
+    sources["V6 + V10 exports + new bilingual cases"] --> pairs["Normalize and deduplicate: 12,548 processed pairs"]
+    pairs --> train["Adaption AutoScientist · 3 iterations"]
+    train -->|DPO + RPO| adapter["V11 LoRA adapter"]
     adapter --> space["Hugging Face Space · Gradio on ZeroGPU"]
     base["Qwen3.5-4B"] --> space
     brief["Question + optional evidence"] --> ui["Vercel dashboard"]
@@ -63,6 +100,26 @@ A preference pair presents the same question with two candidate answers. For a s
 Both figures measure preference wins. Independent English and Tamil task accuracy remains unmeasured. The repository includes **200 development prompts across 20 scenario families**, with 40 finance cases that have machine-checkable answers. The [model card](docs/model_card.md#observed-behavior-and-limits) documents an incomplete calculation and an unsupported claim from a live test.
 
 [Model card and run details](docs/model_card.md) · [Data sources and checks](docs/dataset_card.md) · [Training curves](https://huggingface.co/Thamizhselvan06/adaption_venturemind_v11_dataset_draf/blob/f6fa5b1b91864d84c2cc289fa64f6489ff148f19/training-metrics.png) · [Review rubric](evaluation/rubric.md)
+
+### Training configuration and provenance
+
+| Setting | Selected V11 configuration |
+| --- | --- |
+| Experiment ID | `41bf209a-4637-4f87-b257-79ae6b861f33` |
+| Dataset ID | `07577459-03ab-49be-978b-d460d62502ca` |
+| Base | Qwen/Qwen3.5-4B |
+| LoRA rank / alpha | 16 / 32 |
+| Learning rate | 5e-5 |
+| DPO beta / RPO alpha | 0.1 / 0.1 |
+| Epochs / iterations | 1 per selected configuration / 3 completed |
+| Processed input pairs | 12,548 |
+| Exported training rows | 12,154 (394-row difference not explained by available records) |
+
+![AutoScientist training curves](https://huggingface.co/Thamizhselvan06/adaption_venturemind_v11_dataset_draf/resolve/f6fa5b1b91864d84c2cc289fa64f6489ff148f19/training-metrics.png)
+
+![AutoScientist preference win rates](https://huggingface.co/Thamizhselvan06/adaption_venturemind_v11_dataset_draf/resolve/f6fa5b1b91864d84c2cc289fa64f6489ff148f19/win-rates.png)
+
+The charts are exported training evidence, not independent benchmark results. See the model card for the pinned base and adapter revisions, checksum, limitations and evaluation scope.
 
 ## Run locally
 
@@ -113,3 +170,11 @@ python -m unittest discover -s training
 The [evaluation suite](evaluation/evaluate.py) checks structured finance answers, including value, unit and completion status. Human review covers reasoning, evidence, Tamil fluency and whether a proposed experiment would help a founder make a decision. For a controlled comparison, serve the base, prompted base and V11 under matched conditions.
 
 [Comparison protocol](evaluation/matched_comparison.md) · [Paired analysis](evaluation/paired_report.md) · [Human review guide](evaluation/human_review_protocol.md) · [Evaluation notebook](notebooks/inference.ipynb)
+
+## Responsible use and next steps
+
+VentureMind is a research prototype, not a financial advisor or a substitute for customer validation. The hosted demo does not browse the live web. Verify calculations, sources and assumptions; avoid submitting confidential business data. Independent bilingual evaluation, native-speaker review and semantic leakage checks remain priorities. Check the model card and inherited data terms before redistribution.
+
+## Author and acknowledgments
+
+Developed by [Thamizhselvan Gopi](https://github.com/thamizhselvan07). Built with Qwen, Adaption AutoScientist, Hugging Face, Gradio, Flask and Vercel.
