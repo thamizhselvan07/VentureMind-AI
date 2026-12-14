@@ -1,19 +1,10 @@
 """Run with streamlit run app.py. Uses a separately served model endpoint."""
 import json
 import os
-import re
 from pathlib import Path
 from urllib.request import Request, urlopen
 from evaluation.evaluate import BLUEPRINT
-
-
-# This checks URL provenance, not whether a source entails the model's claim.
-URL_PATTERN = re.compile(r"https?://[^\s<>\[\]{}\"']+", re.IGNORECASE)
-
-
-def evidence_urls(text):
-    """Recognize ordinary prose/Markdown URLs without weakening path matching."""
-    return {match.rstrip(".,;:!?)") for match in URL_PATTERN.findall(text)}
+from dashboard.reporting import evidence_urls
 
 
 def checked_answer(result, evidence):

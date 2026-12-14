@@ -35,9 +35,12 @@ function showExperiment(experiment) {
 
 async function loadDashboard() {
     try {
-        const { configured, model, sources, experiment } = await request("/api/dashboard");
+        const { configured, model, sources, experiment, question_limit, evidence_limit } = await request("/api/dashboard");
         byId("connection").textContent = configured ? "Model configured · " + model : "Model setup required";
         showExperiment(experiment);
+        if (question_limit) byId("question").maxLength = question_limit;
+        if (evidence_limit) byId("evidence").maxLength = evidence_limit;
+        byId("sources").closest("details").hidden = sources.length === 0;
         for (const source of sources) {
             const row = document.createElement("div");
             row.className = "source";
@@ -73,7 +76,7 @@ form.addEventListener("submit", async (event) => {
     report.hidden = true;
     download.hidden = true;
     byId("empty").hidden = false;
-    byId("empty").textContent = "Preparing your strategy report…";
+    byId("empty").textContent = "Preparing your strategy report. The free inference queue may take a minute…";
     showFeedback("Generating report…");
     try {
         const payload = await request("/api/report", {
