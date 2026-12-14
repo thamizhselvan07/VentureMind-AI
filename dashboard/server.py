@@ -19,6 +19,16 @@ ASSETS = {
 }
 MAX_BODY = 64 * 1024
 LANGUAGES = {"en": "English", "ta": "Tamil"}
+# Adaption AutoScientist result for the completed V11 experiment.
+V11_EXPERIMENT = {
+    "version": "V11",
+    "id": "41bf209a-4637-4f87-b257-79ae6b861f33",
+    "status": "succeeded",
+    "base_model": "Qwen/Qwen3.5-4B",
+    "best_win_rate": 0.6856,
+    "iterations_completed": 3,
+    "max_iterations": 3,
+}
 
 
 def generate_report(endpoint, model, question, language, evidence):
@@ -89,6 +99,7 @@ class DashboardHandler(BaseHTTPRequestHandler):
                 "configured": bool(self.server.endpoint),
                 "model": self.server.model if self.server.endpoint else None,
                 "sources": self.server.catalog,
+                "experiment": V11_EXPERIMENT,
             })
         else:
             self.json_response(404, {"error": "Page not found."})

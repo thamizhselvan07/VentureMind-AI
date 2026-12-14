@@ -19,10 +19,25 @@ async function request(path, options) {
     return payload;
 }
 
+function showExperiment(experiment) {
+    if (!experiment) return;
+    byId("experiment-title").textContent = experiment.version + " training experiment";
+    byId("experiment-id").textContent = experiment.id;
+    byId("experiment-status").textContent = experiment.status === "succeeded" ? "Completed" : experiment.status;
+    byId("experiment-model").textContent = experiment.base_model;
+    byId("experiment-win-rate").textContent = new Intl.NumberFormat("en-IN", {
+        style: "percent",
+        minimumFractionDigits: 2,
+    }).format(experiment.best_win_rate);
+    byId("experiment-iterations").textContent = experiment.iterations_completed + " / " + experiment.max_iterations;
+    byId("experiment").hidden = false;
+}
+
 async function loadDashboard() {
     try {
-        const { configured, model, sources } = await request("/api/dashboard");
+        const { configured, model, sources, experiment } = await request("/api/dashboard");
         byId("connection").textContent = configured ? "Model configured · " + model : "Model setup required";
+        showExperiment(experiment);
         for (const source of sources) {
             const row = document.createElement("div");
             row.className = "source";
