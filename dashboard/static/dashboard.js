@@ -1,3 +1,4 @@
+const apiOrigin = document.querySelector('meta[name="venturemind-api-origin"]').content;
 const byId = (id) => document.getElementById(id);
 const form = byId("brief");
 const generate = byId("generate");
@@ -12,16 +13,31 @@ function showFeedback(message, error = false) {
 }
 
 async function request(path, options) {
-    const response = await fetch(path, options);
+    const response = await fetch(apiOrigin + path, options);
     const payload = await response.json();
     if (!response.ok) throw new Error(payload.error || "The request could not be completed.");
     return payload;
 }
 
+function showExperiment(experiment) {
+    if (!experiment) return;
+    byId("experiment-title").textContent = experiment.version + " training experiment";
+    byId("experiment-id").textContent = experiment.id;
+    byId("experiment-status").textContent = experiment.status === "succeeded" ? "Completed" : experiment.status;
+    byId("experiment-model").textContent = experiment.base_model;
+    byId("experiment-win-rate").textContent = new Intl.NumberFormat("en-IN", {
+        style: "percent",
+        minimumFractionDigits: 2,
+    }).format(experiment.best_win_rate);
+    byId("experiment-iterations").textContent = experiment.iterations_completed + " / " + experiment.max_iterations;
+    byId("experiment").hidden = false;
+}
+
 async function loadDashboard() {
     try {
-        const { configured, model, sources } = await request("/api/dashboard");
+        const { configured, model, sources, experiment } = await request("/api/dashboard");
         byId("connection").textContent = configured ? "Model configured · " + model : "Model setup required";
+        showExperiment(experiment);
         for (const source of sources) {
             const row = document.createElement("div");
             row.className = "source";

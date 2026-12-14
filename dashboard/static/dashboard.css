@@ -21,6 +21,10 @@ h2 { font-size: 1.15rem; margin: 0; }
 .intro p { margin: 0; max-width: 36rem; }
 .workspace { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1rem; margin-bottom: 2rem; }
 .panel { border: 1px solid #d9e5df; border-radius: .9rem; padding: clamp(1rem, 3vw, 1.5rem); background: white; }
+.experiment { margin-bottom: 1rem; }
+.experiment dl { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; margin: .75rem 0 0; }
+.experiment dt { color: #49635d; font-size: .85rem; }
+.experiment dd { margin: 0; overflow-wrap: anywhere; }
 form { display: grid; gap: .5rem; margin-top: .85rem; }
 label { font-weight: 650; }
 .optional { font-size: .8rem; font-weight: 400; color: #49635d; margin-left: .35rem; }
