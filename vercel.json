@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "flask",
+  "functions": {
+    "dashboard/vercel_app.py": {
+      "maxDuration": 100,
+      "includeFiles": "dashboard/static/**"
+    }
+  }
+}

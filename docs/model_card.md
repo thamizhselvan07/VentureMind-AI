@@ -1,25 +1,60 @@
-# VentureMind model status — December 10, 2026
+# VentureMind V11 model card
 
-Adaption's live run listing reports seven completed training runs, all with `download_available=true`. Download availability is a service flag: checkpoint bytes, exact parent/tokenizer revisions, model loading and release reproduction have not been verified here. No checkpoint is promoted as release-ready.
+VentureMind V11 helps founders turn a business question and supplied evidence into a plan they can test. The demo accepts English and Tamil and uses one adapter for both languages. It can suggest interview questions, trial budgets, pricing assumptions and ways to measure demand.
 
-| Experiment label | Model | Dataset ID | Run ID | Platform best win rate |
-| --- | --- | --- | --- | ---: |
-| V1 | Qwen/Qwen3.5-4B | b4514dcf-d90e-496b-9703-3b1a5482f631 | d7fb4b0f-95c4-4aba-92d1-f7d10384875b | 11.62% |
-| V3 | Qwen/Qwen3.5-4B | f2c21726-ed8a-4fe0-b332-2c57ffcf9b79 | 6b98c5bb-34b0-4d58-84a2-2c0a793cd846 | 30.93% |
-| V4 | Qwen/Qwen3.5-4B | 00665a62-4381-4e5e-b81e-2a2e637e3285 | 0f2cb09c-2034-4d80-856f-10b96d8a998e | 28.50% |
-| V5 | Qwen/Qwen3.5-4B | ed238b56-2790-457e-8dbd-7ac4e85c8b1b | cc5893ba-1e8d-428b-a515-ad7ce259e30a | 57.71% |
-| V6 | Qwen/Qwen3.5-4B | ccf30488-3f21-4e60-958c-9a2b06f9c276 | 3345d106-914a-4420-8fb9-57031c773c91 | 64.63% |
-| V7 | Qwen/Qwen3.5-9B | 346293d2-5c00-402c-a6fd-38d08e35d87f | 3960dfef-a1b8-4eef-970d-27b7b9c84873 | 55.69% |
-| V8 | Qwen/Qwen3.5-4B | 62b1f5b1-d867-449f-9236-48549c26e4dc | 9d43e8aa-5377-44fe-89e3-972405eaa910 | 53.48% |
+[Dashboard](https://venturemind-ai-orpin.vercel.app/) · [Gradio Space](https://huggingface.co/spaces/Thamizhselvan06/VentureMind-V11) · [Published adapter](https://huggingface.co/Thamizhselvan06/adaption_venturemind_v11_dataset_draf) · [Dataset card](dataset_card.md)
 
-These experiment labels distinguish runs; V6 uses the dataset named V5 bilingual contrastive alignment (augmented). V2 is the targeted repair dataset, not a separately listed trained checkpoint. Dataset identifiers do not prove the exact effective train/evaluation splits or parent-child lineage.
+## Release identity
 
-V6 has the highest reported platform score in this listing, 64.63%, which is 20.37 percentage points below the separate 85% platform target. It is a candidate for checkpoint verification, not a verified best model. V7 and V8 report lower scores, but evaluation packets and denominators may differ; these figures cannot establish a regression, improvement over V1 or a matched ranking. The connector does not expose the score's numerator, denominator, English/Tamil breakdown or exact evaluator details. No independently measured 85% task-accuracy result is available, so the independent accuracy gap cannot be quantified.
+| Component | Pinned revision |
+| --- | --- |
+| Base model and tokenizer | [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B/tree/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a) · `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a` |
+| V11 LoRA weights | [Thamizhselvan06/adaption_venturemind_v11_dataset_draf](https://huggingface.co/Thamizhselvan06/adaption_venturemind_v11_dataset_draf/tree/f6fa5b1b91864d84c2cc289fa64f6489ff148f19) · `f6fa5b1b91864d84c2cc289fa64f6489ff148f19` |
+| Inference code | [Space app.py](https://huggingface.co/spaces/Thamizhselvan06/VentureMind-V11/blob/1ce4e4d2ac5e7b80f13ccb123a193cd96d3ff69a/app.py) · `1ce4e4d2ac5e7b80f13ccb123a193cd96d3ff69a` |
 
-V6 and V8 are alignment runs on Qwen/Qwen3.5-4B, with one AutoScientist iteration, LoRA rank 32/alpha 64, two epochs, learning rate 1e-5 and DPO beta 0.1. V7 uses Qwen/Qwen3.5-9B, one iteration, rank 16/alpha 32 and one epoch at learning rate 1e-5/beta 0.1. These are recorded run settings, not a recommendation or evidence that more epochs, rank or parameters improve quality. V3 completed two iterations; that differs from the local single-iteration policy, and retrospective preflight compliance is unverified.
+The Space pins these revisions for inference. The AutoScientist record identifies the training parent by model name only. The published artifact is an adapter and requires the base weights. The adapter card lists its license as `other`. The base model lists Apache 2.0. Check the applicable terms before redistributing either artifact.
 
-Compare the exact training parent, strongly prompted parent and tuned checkpoint with matched evidence, runtime, quantization, decoding and hardware. Independent trained-model accuracy with numerator/denominator, English/Tamil results, human review and paired regressions remain pending. Historical 4-bit base pilot only: 4/12 strict-format passes (English 1/6, Tamil 3/6; six paired families), retaining its original scoring provenance. It is neither tuned-model nor overall accuracy and is not a matched baseline for these later runs.
+### Verify the weights
 
-Release requires checkpoint byte hashes, exact parent/tokenizer revisions, license and identity permission checks, a clean load/reproduction test, actual dataset content/provenance and leakage review, and independent measured evaluation. Final-source candidates remain unfrozen and prohibited from training, including translations and paraphrases. No published model-weight artifact has been verified here. Actual Adaption credits used/remaining and ChatGPT credit balance are unavailable; historical estimates or voucher quotes are not verified charges.
+The V11 `adapter_model.safetensors` file is 84,972,248 bytes. The following command downloads the pinned adapter and verifies the SHA-256 digest measured on 14 December 2026.
 
-Stop paid optimization by December 14, 2026 at 23:59 Asia/Calcutta. Use December 15 for final reporting and release preparation; the user-supplied final submission deadline is December 17. Further runs require substantive error-driven revisions, actual row and human language review, independent evaluation protection, credit verification and cost quotes under the experiment policy. A scheduled check never justifies duplicate training or bypassing an unmet gate.
+```bash
+curl -fL https://huggingface.co/Thamizhselvan06/adaption_venturemind_v11_dataset_draf/resolve/f6fa5b1b91864d84c2cc289fa64f6489ff148f19/adapter_model.safetensors -o venturemind-v11.safetensors
+echo "ba614bf89477d315f0bf260e944c8a1be425586644506e62c1c26400f4cdbfbb  venturemind-v11.safetensors" | sha256sum --check
+```
+
+## Training
+
+Adaption AutoScientist completed three alignment iterations on 13 December 2026. The run used direct preference optimization (DPO) with LoRA. For each prompt, DPO uses a preferred and a rejected response to update the model's relative preference for those answers. The adapter targets attention and feed-forward projections.
+
+| Best iteration settings | Value |
+| --- | --- |
+| Experiment | `41bf209a-4637-4f87-b257-79ae6b861f33` |
+| Dataset | `07577459-03ab-49be-978b-d460d62502ca` |
+| Prompt and response columns | `original_prompt`, `chosen`, `rejected` |
+| LoRA rank / alpha | 16 / 32 |
+| Learning rate / schedule | 0.00005 / cosine |
+| DPO beta / RPO alpha | 0.1 / 0.1 |
+| Epochs in the selected configuration | 1 |
+| Precision | BF16 mixed-precision training, FP32 adapter weights |
+
+[AutoScientist export and configuration](https://huggingface.co/Thamizhselvan06/adaption_venturemind_v11_dataset_draf/blob/f6fa5b1b91864d84c2cc289fa64f6489ff148f19/README.md) · [Training curves](https://huggingface.co/Thamizhselvan06/adaption_venturemind_v11_dataset_draf/blob/f6fa5b1b91864d84c2cc289fa64f6489ff148f19/training-metrics.png)
+
+## What the scores measure
+
+| Evaluation | Result | Interpretation |
+| --- | ---: | --- |
+| AutoScientist on the project dataset | **68.56%** | Best recorded win rate over three iterations. The [exported chart](https://huggingface.co/Thamizhselvan06/adaption_venturemind_v11_dataset_draf/blob/f6fa5b1b91864d84c2cc289fa64f6489ff148f19/win-rates.png) rounds the adapted and base shares to 69% and 31%. |
+| Broader corporate-business comparison | **52%** | The [published card](https://huggingface.co/Thamizhselvan06/adaption_venturemind_v11_dataset_draf#model-evaluation) reports the win rate against the base model for this domain. |
+
+The two evaluations use different question sets. Neither published result includes the number of judged pairs or a language breakdown. A matched, independent comparison of the base, prompted base and V11 is still pending. The [review protocol](../evaluation/human_review_protocol.md) covers grounding, calculation quality, Tamil fluency and feasibility.
+
+The [earlier 4-bit base pilot](../evaluation/results/analysis.md) passed 4 of 12 strict-format checks across six bilingual families. It used a different checkpoint and scoring setup. Only the historical pilot produced those English (1/6) and Tamil (3/6) counts.
+
+## Observed behavior and limits
+
+In an English Space smoke test, the model proposed a phased trial for a stock-counting service. It also asserted an unsupported inventory-loss percentage and ran out of output space before finishing the requested break-even calculation. The deployed Space uses greedy decoding with a 650-token output cap. Ask for one decision at a time and check the arithmetic against the supplied figures.
+
+The web API filters new URLs, but the model can still invent facts or misread a price as a contribution margin. A founder should verify material claims and test willingness to pay before acting. Native-speaker assessment of V11's Tamil output is pending.
+
+[Historical V1–V8 run record](https://github.com/thamizhselvan07/VentureMind-AI/blob/0fbb228b6a89f7afb50bd899709ff65c76a36182/docs/model_card.md) · [Matched evaluation procedure](../evaluation/matched_comparison.md) · [Back to the project](../README.md)

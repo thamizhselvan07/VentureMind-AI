@@ -2,6 +2,7 @@
 !app.py
 !dashboard/
 !dashboard/server.py
+!dashboard/reporting.py
 !dashboard/static/
 !dashboard/static/index.html
 !dashboard/static/dashboard.css

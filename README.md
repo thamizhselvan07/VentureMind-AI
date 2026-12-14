@@ -1,75 +1,115 @@
-# VentureMind AI
+# VentureMind AI · V11
 
-Evidence-grounded business planning for English- and Tamil-speaking entrepreneurs. VentureMind distinguishes observed evidence, scenario assumptions and estimates. The pilot development set includes cash runway, break-even, conversion, retained deposits and underdetermined market claims.
+**Business planning in English and Tamil for first-time founders.**
 
-## Run the dashboard
+[**Open the dashboard**](https://venturemind-ai-orpin.vercel.app/) · [**Try the Hugging Face Space**](https://huggingface.co/spaces/Thamizhselvan06/VentureMind-V11) · [**Explore the V11 adapter**](https://huggingface.co/Thamizhselvan06/adaption_venturemind_v11_dataset_draf)
 
-The dashboard serves a browser frontend and Python JSON API on the same local address.
-It supports English and Tamil strategy reports, manual evidence, optional historical references,
-and Markdown download. It uses Python 3.10+ with no extra packages.
+A founder in Chennai has ₹50,000 and three shop owners interested in a stock-counting service. **Is that enough demand to start?** VentureMind helps the founder calculate how many paid visits would cover costs and design a small trial before committing the budget.
 
-```sh
+V11 adapts **Qwen3.5-4B** with **Adaption AutoScientist**. The public release includes the LoRA weights, a working Gradio Space, a web dashboard with Markdown export and a bilingual evaluation suite.
+
+## Try the same decision in two languages
+
+Open the [dashboard](https://venturemind-ai-orpin.vercel.app/), choose a report language and paste one of these questions. Add the matching figures under **Supporting evidence**, then select **Generate report**. You can save the result with **Download Markdown**.
+
+**English**
+
+> I have ₹50,000 to start a stock-counting service for small shops in Chennai. First show how many paid visits would cover monthly costs. Then suggest a two-week test and a rule for deciding whether to continue.
+
+**தமிழ்**
+
+> சென்னையில் சிறு கடைகளின் சரக்கிருப்பைச் சரிபார்க்கும் சேவையை ₹50,000 முதலீட்டில் தொடங்க விரும்புகிறேன். மாதச் செலவை ஈடுகட்ட எத்தனை முறை கட்டணத்துக்குச் சேவை வழங்க வேண்டும் என்பதை முதலில் கணக்கிடுங்கள். இரண்டு வாரங்களில் தேவையை எப்படிச் சோதிப்பது? எந்த முடிவு கிடைத்தால் தொழிலைத் தொடரலாம்?
+
+| Hypothetical evidence | தமிழ் |
+| --- | --- |
+| Monthly fixed costs are ₹6,500. Each visit earns ₹1,500 and costs ₹500. Three shop owners expressed interest. Nobody has paid yet. | மாதந்தோறும் நிலையான செலவு ₹6,500. ஒவ்வொரு முறை கடைக்குச் செல்லும்போதும் கிடைக்கும் கட்டணம் ₹1,500. அதற்கான செலவு ₹500. மூன்று கடைக்காரர்கள் ஆர்வம் தெரிவித்துள்ளனர். இதுவரை யாரும் பணம் செலுத்தவில்லை. |
+
+**Check the answer by hand.** Each visit contributes ₹1,000. Six visits leave a ₹500 shortfall. **Seven paid visits** cover the monthly costs and leave ₹500. Three owners expressed interest, but the founder still has zero paid bookings. The trial should measure how many owners book at the quoted price.
+
+**Try a price cut.** Change only the fee to ₹1,000. Each visit now contributes ₹500, so the founder needs **13 visits** a month. This gives you a quick way to check whether the model uses the figures you supplied in either language.
+
+## Architecture
+
+```mermaid
+flowchart TB
+    pairs["12,548 preference pairs"] --> train["Adaption AutoScientist"]
+    train -->|DPO| adapter["V11 LoRA adapter"]
+    adapter --> space["Hugging Face Space · Gradio on ZeroGPU"]
+    base["Qwen3.5-4B"] --> space
+    brief["Question + optional evidence"] --> ui["Vercel dashboard"]
+    ui -->|POST /api/report| api["Flask API on Vercel"]
+    api -->|Submit job| space
+    space -->|Completed report| check["Check text and source URLs"]
+    check --> report["Read or download Markdown"]
+    classDef model fill:#d9f5eb,stroke:#2b8064,color:#123c32
+    classDef web fill:#e7efff,stroke:#5075a9,color:#183a66
+    class train,adapter,space model
+    class ui,api,check,report web
+```
+
+The Space loads the base model and merges the adapter at startup. For each brief, the dashboard API validates the inputs, submits a Gradio job and reads its event stream. It rejects empty reports and URLs absent from the supplied evidence. A matching URL alone cannot verify a claim. The hosted app relies on the material you paste and does no live web research.
+
+[Dashboard API](dashboard/vercel_app.py) · [Gradio client and checks](dashboard/reporting.py) · [Deployed inference code](https://huggingface.co/spaces/Thamizhselvan06/VentureMind-V11/blob/main/app.py)
+
+## How V11 was trained and evaluated
+
+A preference pair presents the same question with two candidate answers. For a service charging ₹650 per visit with ₹410 in variable costs, the preferred answer divides fixed costs by **₹240 contribution per visit**. The rejected answer divides by the full ₹650 fee. V11 uses direct preference optimization (DPO) to train on contrasts like this.
+
+| Measure | Result | Scope |
+| --- | ---: | --- |
+| Best AutoScientist win rate | **68.56%** | Best of three completed iterations on the project dataset |
+| Corporate-business win rate | **52%** | Separate domain comparison against the base model on the published model card |
+
+Both figures measure preference wins. Independent English and Tamil task accuracy remains unmeasured. The repository includes **200 development prompts across 20 scenario families**, with 40 finance cases that have machine-checkable answers. The [model card](docs/model_card.md#observed-behavior-and-limits) documents an incomplete calculation and an unsupported claim from a live test.
+
+[Model card and run details](docs/model_card.md) · [Data sources and checks](docs/dataset_card.md) · [Training curves](https://huggingface.co/Thamizhselvan06/adaption_venturemind_v11_dataset_draf/blob/f6fa5b1b91864d84c2cc289fa64f6489ff148f19/training-metrics.png) · [Review rubric](evaluation/rubric.md)
+
+## Run locally
+
+The local dashboard uses Python 3.12 and the standard library. The public V11 Space handles inference, so you can run the interface without downloading model weights.
+
+```bash
+git clone https://github.com/thamizhselvan07/VentureMind-AI.git
+cd VentureMind-AI
+export MODEL_NAME="VentureMind V11"
+export MODEL_ENDPOINT="https://thamizhselvan06-venturemind-v11.hf.space/gradio_api/call/v2/generate_report"
 python -m dashboard.server
 ```
 
-Open [http://127.0.0.1:8080](http://127.0.0.1:8080). To enable report generation,
-run the dashboard with an OpenAI-compatible chat completions endpoint and the served model name:
+Open [localhost on port 8080](http://127.0.0.1:8080). The local app also offers optional [historical references](research/evidence_catalog.json). The public dashboard accepts pasted evidence. Both send submitted text to the configured model.
 
-```sh
-MODEL_ENDPOINT=http://127.0.0.1:8000/v1/chat/completions \
-MODEL_NAME=VentureMind python -m dashboard.server
+<details>
+<summary><strong>API and deployment</strong></summary>
+
+The [live configuration endpoint](https://venturemind-ai-orpin.vercel.app/api/dashboard) reports the selected model, input limits and experiment metadata. It does not generate a report.
+
+```bash
+curl -sS http://127.0.0.1:8080/api/report \
+  -H 'Content-Type: application/json' \
+  -d '{"question":"How many visits cover monthly costs?","language":"en","evidence":"Fixed costs ₹6500 per month. Contribution ₹1000 per visit."}'
 ```
 
-Set `MODEL_API_KEY` in the server environment only if the endpoint requires it.
-Reports are generated by the configured model when you submit a brief. A metered
-provider may charge for those requests. The dashboard listens on localhost and
-does not need Adaption credentials or launch training.
+The API returns a JSON object with a `report` string. Use `en` or `ta`. V11 accepts up to 1,200 characters for the question and 2,400 for combined evidence. Requests share a ZeroGPU queue. If it is busy, open the [Space](https://huggingface.co/spaces/Thamizhselvan06/VentureMind-V11) directly and sign in.
 
-### Host on Vercel and Railway
+**Vercel** serves the frontend and Flask API together. The [Python entrypoint](pyproject.toml) is `dashboard.vercel_app:app`. Set the two environment variables above in production. The deployment uses [vercel.json](vercel.json), [dashboard/reporting.py](dashboard/reporting.py), [dashboard/vercel_app.py](dashboard/vercel_app.py) and the HTML, CSS and JavaScript in [dashboard/static](dashboard/static).
 
-- **Railway API:** Deploy the repository root using the included Dockerfile and
-  Railway configuration. Generate a public service domain and confirm that
-  `/health` returns `{"status":"ok"}`. Railway supplies `PORT`.
-- **Vercel frontend:** Import the repository and set the project root to
-  `dashboard/static`. Set `RAILWAY_API_ORIGIN` to the Railway service's HTTPS
-  origin, without a trailing slash, and deploy. The build embeds this public URL.
-- **Allow the frontend:** In Railway, set `FRONTEND_ORIGIN` to the Vercel site's
-  HTTPS origin, without a trailing slash. The setting authorizes that origin for
-  browser requests. Update it if the Vercel site moves.
-- **Model inference:** The hosted dashboard can show setup status and references
-  without a model. Before enabling a metered inference endpoint, put the service
-  behind access controls and set a provider spending limit. Keep any model API
-  key in Railway variables, never in the Vercel frontend.
+**Self-hosting** works with the [Dockerfile](Dockerfile). To use the optional Railway configuration, deploy from the repository root and set the model variables there. For a separate static frontend, build from `dashboard/static` with `RAILWAY_API_ORIGIN` set to the API origin and set `FRONTEND_ORIGIN` on the server to the HTTPS frontend origin. Omit trailing slashes.
 
-## Reproduce the development baseline
+The local server can also connect to an OpenAI-compatible chat completions URL. Set `MODEL_NAME` to that server's model identifier and keep any required `MODEL_API_KEY` on the server. Restrict access and set a spending limit before connecting a metered provider.
 
-Serve the exact training parent on a compatible OpenAI-style inference endpoint. From the repository root, run:
+</details>
 
-```sh
-python evaluation/pilot.py run outputs-base.jsonl --model Qwen/Qwen3.5-4B
-python evaluation/pilot.py score outputs-base.jsonl
+## Verify the project
+
+Run these checks from the repository root. They use local data and simulated inference responses.
+
+```bash
+python scripts/validate.py
+python -m unittest test_app
+python -m unittest discover -s evaluation
+python -m unittest discover -s training
 ```
 
-The client defaults to localhost:8000 and accepts --endpoint. Use a new output path for each run. The scorer checks structured numerical answers. Human review covers grounding, financial reasoning, natural Tamil and feasibility. Raw outputs and configuration are necessary to substantiate model comparisons.
+The [evaluation suite](evaluation/evaluate.py) checks structured finance answers, including value, unit and completion status. Human review covers reasoning, evidence, Tamil fluency and whether a proposed experiment would help a founder make a decision. For a controlled comparison, serve the base, prompted base and V11 under matched conditions.
 
-## Data boundaries
-
-Training and development are separate. The research catalog documents geographic scope, reuse decisions and limitations. All pilot transaction data are fictional. No independently measured benchmark improvement is claimed.
-
-## Current release status
-
-**December 7, 2026:** Adaption reports completed V1, V3, V4 and V5 training runs. V5 DPO alignment is the leading platform-reported candidate (57.71% win rate versus 11.62% V1, 30.93% V3 and 28.50% V4). The expanded V5 preference dataset reports 12,048 rows. These are dataset-derived platform metrics, not independent task accuracy; comparisons are not matched. The 85% target is unmet. See [latest training reconciliation](training/status/2026-12-07_v5_alignment.md) for run IDs, limitations and next steps. No trained weights or final model release have been verified.
-
-The repository has 12 local training seeds, 12 development prompts and 200 evaluation prompts across 20 related scenario families. Adaption reports the larger dataset completed with 1,000 rows, independently recounted from a recovered historical export. Targeted audits found arithmetic, provenance and language defects; no release quality clearance is claimed. The first Qwen3.5-4B LoRA run succeeded on December 4, 2026 (run d7fb4b0f-95c4-4aba-92d1-f7d10384875b). Checkpoint download/loading, matched model evaluation and release remain pending. The evaluation collection requires independent source-packet expansion and human Tamil review before strong generalization claims.
-
-Validate data and scoring with `python scripts/validate.py`. Start the report interface with `streamlit run app.py` after installing requirements and serving a model. MODEL_ENDPOINT and MODEL_NAME select the server and its model name. The app optionally includes user-selected records from the historical local evidence catalog, preserving source IDs, dates, limitations and reuse terms. No sources are selected by default; reference-only entries are discovery leads, not live-verified numerical evidence. Final-evaluation packets are never loaded by the app.
-
-## Automation
-
-The connected project continuation checks the existing run every two hours through the configured December 15, 2026 end. The first run completed one Qwen3.5-4B LoRA iteration; scheduled checks never authorize duplicate or subsequent training. Any later run requires the substantive dataset, measured development-error, source/leakage and credit gates in training/improvement_policy.md. The completion target is December 15, ahead of the user-supplied December 17 submission deadline. The SDK continuation can also be run with `python training/continue.py` when ADAPTION_API_KEY is present in the environment. It blocks new launches without recorded preflight evidence; an approved launch spends training credits and records the returned run ID. Repeated invocation reuses the recorded run or idempotency key.
-
-Download a successful checkpoint using `python training/download.py RUN_ID`. Final release requires inspecting the exact base revision and license, loading the exported checkpoint and comparing all three systems with matching settings. Account access for Hugging Face and Kaggle publication is still required.
-
-## First measured development result
-
-The Q4_K_M CPU base checkpoint passed 4/12 strict-format development checks, with English 1/6 and Tamil 3/6. Raw answers, runtime settings and a breakdown of schema and arithmetic problems are in evaluation/results. These are six bilingual case pairs. A correct value can coexist with a flawed explanation. This preliminary result provides no fine-tuning improvement claim.
+[Comparison protocol](evaluation/matched_comparison.md) · [Paired analysis](evaluation/paired_report.md) · [Human review guide](evaluation/human_review_protocol.md) · [Evaluation notebook](notebooks/inference.ipynb)
